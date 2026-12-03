@@ -537,12 +537,12 @@
     },
     {
       "id": "q13",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
       "points": 1,
-      "text": "Can a non-stationary random process (such as a random walk or a signal with time-varying variance $\\sigma^2[n]$) ever be mean-ergodic?",
+      "text": "Can a non-stationary random process (such as a signal with time-varying mean $\\mu[n]$) ever be mean-ergodic?",
       "parts": [
         {
           "label": "A",
@@ -573,12 +573,12 @@
           "correct": [
             "c"
           ],
-          "solution": "In the course, ergodicity is defined for **stationary** processes: a process is mean-ergodic if the time average of one realization converges to the (constant) ensemble mean. The course notes state explicitly that non-stationary processes (Wiener process, transient Langevin velocity, $X[n] = \\sigma[n]F[n] + \\mu[n]$) are **never** ergodic: a single time average is one number, while the ensemble statistics of a non-stationary process change with time. **C** is the expected answer.\n\n- **A**, **B**, **D**: record length, Gaussianity and the sampling rate do not turn a non-stationary process into an ergodic one."
+          "solution": "In the course, ergodicity is defined for **stationary** processes: a process is mean-ergodic if the time average of one realization converges to the (constant) ensemble mean. The course notes state explicitly that non-stationary processes (Wiener process, transient Langevin velocity, $X[n] = \\sigma[n]F[n] + \\mu[n]$) are **never** ergodic: a single time average is one number, while the ensemble mean $\\mu[n]$ of a process like the one in the question changes with time, so no single time average can equal it. **C** is the expected answer.\n\n- **A**, **B**, **D**: record length, Gaussianity and the sampling rate do not turn a non-stationary process into an ergodic one."
         }
       ],
       "source": "SPMA mock compendium, Mock Exam 2, Question 13",
       "solution_author": "ai",
-      "admin_notes": "Course convention, not a universal theorem: the course notes (master theory notes, 'Exam Trap: Non-Stationary ⇒ Non-Ergodic') say non-stationary processes are never ergodic, so C is the course answer. Strictly, a process with constant mean and time-varying variance (e.g. X[n] = μ + σ[n]F[n] with bounded σ[n], the stem's own example) has a sample mean that does converge to μ, so option C's reason ('an ensemble mean that changes across time') does not apply to it. Consider rewording the stem to 'a time-varying mean μ[n]' or noting the convention."
+      "admin_notes": "Course convention, not a universal theorem: the course notes (master theory notes, 'Exam Trap: Non-Stationary ⇒ Non-Ergodic') say non-stationary processes are never ergodic, so C is the course answer. Strictly, a process with constant mean and time-varying variance (e.g. X[n] = μ + σ[n]F[n] with bounded σ[n], the stem's own example) has a sample mean that does converge to μ, so option C's reason ('an ensemble mean that changes across time') does not apply to it. Stem reworded by the admin's decision (the PDF says 'a random walk or a signal with time-varying variance σ²[n]'; both have a constant mean, so C's reason did not apply to them) so that C's reason applies to the example."
     },
     {
       "id": "q14",
