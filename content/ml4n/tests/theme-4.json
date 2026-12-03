@@ -1,0 +1,724 @@
+{
+  "id": "theme-4",
+  "kind": "practice",
+  "title": "ML4N Theme 4: Non-Linear Models",
+  "duration_min": 90,
+  "total_points": 39,
+  "source_pdf": "ML4N_TEMI_TEMATICI.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "decision-trees"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "A Decision Tree with maximum depth (pure leaves) has high bias and low variance.",
+              "answer": false,
+              "explanation": "It is the opposite: a fully grown tree fits every training sample (low bias) but changes a lot with small changes of the data (**high variance**): it overfits."
+            },
+            {
+              "text": "In k-Nearest Neighbors, a very small value of $k$ (e.g., $k = 1$) makes the model sensitive to noise (Overfitting).",
+              "answer": true,
+              "explanation": "With $k = 1$ each prediction copies the label of a single neighbour, so one noisy point creates an island of wrong predictions around it: a very irregular boundary, i.e. overfitting."
+            },
+            {
+              "text": "Random Forests reduce the variance of the individual trees by training them on bootstrapped subsets of the data (Bagging).",
+              "answer": true,
+              "explanation": "Each tree is trained on a bootstrap sample (sampling with replacement) and the predictions are averaged/voted: averaging many high-variance, partly independent trees reduces the variance. (Random Forests add random feature selection at each split to decorrelate the trees even more.)"
+            },
+            {
+              "text": "The Naive Bayes classifier assumes that all features are mutually independent given the class label.",
+              "answer": true,
+              "explanation": "This is the \\\"naive\\\" assumption: $P(x_1, \\dots, x_d \\mid y) = \\prod_j P(x_j \\mid y)$ (conditional independence given the class)."
+            },
+            {
+              "text": "k-NN is a \"Lazy Learner\" because it does not build an explicit model during the training phase.",
+              "answer": true,
+              "explanation": "Training just stores the dataset; all the work (computing distances, finding neighbours) is done at prediction time."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "decision-trees",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Information Gain can never be negative.",
+              "answer": true,
+              "explanation": "$IG = H(S) - \\sum_k \\frac{|S_k|}{|S|}H(S_k) \\ge 0$: since entropy is concave, the weighted average entropy of the children can never exceed the entropy of the parent. A split can be useless ($IG = 0$) but never harmful."
+            },
+            {
+              "text": "In a Random Forest, selecting a random subset of features at each split increases the correlation between the trees.",
+              "answer": false,
+              "explanation": "It **decreases** the correlation: without it, every tree would split on the same strong features and look alike. Less correlated trees make averaging more effective at reducing variance."
+            },
+            {
+              "text": "Gini Impurity reaches its maximum value (0.5 for binary classification) when the node is perfectly pure.",
+              "answer": false,
+              "explanation": "A pure node has Gini $= 1 - 1^2 = 0$, the **minimum**. The maximum $0.5$ is reached for a 50/50 node: $1 - 0.5^2 - 0.5^2 = 0.5$."
+            },
+            {
+              "text": "Weighted k-NN assigns higher influence to neighbors that are closer to the query point.",
+              "answer": true,
+              "explanation": "Each neighbour's vote is weighted by a decreasing function of its distance, e.g. $w_i = 1/d_i$ (see Exercise 7)."
+            },
+            {
+              "text": "Pruning is a technique used in Decision Trees to increase the training accuracy.",
+              "answer": false,
+              "explanation": "Pruning removes branches, so the training accuracy usually goes **down**. Its goal is to reduce overfitting and improve accuracy on **unseen** data."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Euclidean distance is always suitable for high-dimensional sparse data (e.g., text vectors).",
+              "answer": false,
+              "explanation": "In high dimensions Euclidean distances concentrate (all points look roughly equally far apart) and with sparse vectors they are dominated by document length / number of non-zeros. For text, **cosine** similarity is usually preferred."
+            },
+            {
+              "text": "Gradient Boosting trains trees sequentially, where each tree attempts to correct the errors of the previous ones.",
+              "answer": true,
+              "explanation": "Each new tree is fitted to the residuals (more generally, the negative gradient of the loss) of the current ensemble and added with a learning rate: training is sequential, unlike bagging."
+            },
+            {
+              "text": "In a Decision Tree for regression, the prediction of a leaf is typically the mean value of the samples in that leaf.",
+              "answer": true,
+              "explanation": "The mean minimises the squared error within the leaf, so it is the standard leaf prediction for regression trees (the median is used with the absolute error)."
+            },
+            {
+              "text": "Naive Bayes requires a large amount of training data to estimate the parameters (likelihoods) compared to Logistic Regression.",
+              "answer": false,
+              "explanation": "Thanks to the independence assumption, Naive Bayes only estimates one-dimensional distributions per feature and class, so it needs **little** data and converges faster than logistic regression (which, however, usually reaches a lower error when data is plentiful)."
+            },
+            {
+              "text": "Leave-One-Out Cross-Validation is particularly computationally expensive for k-NN compared to other models.",
+              "answer": false,
+              "explanation": "For most models LOOCV means training $N$ models, which is very expensive. k-NN has no training phase: LOOCV only requires, for each sample, finding its neighbours among the other $N - 1$ samples (one pairwise-distance computation), so it is comparatively **cheap** (see Exercise 10)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5 is debatable: False is based on k-NN having no training phase (LOOCV for k-NN costs the same as one pass of pairwise distances). One could argue k-NN prediction itself is expensive. Statement 4: False follows Ng & Jordan (Naive Bayes needs less data). Please confirm both."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "decision-trees"
+      ],
+      "points": 5,
+      "text": "**Entropy & Information Gain.** Consider a root node $S$ containing 8 samples:\n\n- 4 samples of Class $+$\n- 4 samples of Class $-$\n\nWe consider splitting this node on a binary feature $F$. The split produces:\n\n- **Left Child ($S_L$):** 3 samples ($+$), 1 sample ($-$)\n- **Right Child ($S_R$):** 1 sample ($+$), 3 samples ($-$)\n\nFormulas: $H(S) = -p_+\\log_2(p_+) - p_-\\log_2(p_-)$. $\\quad IG(S, F) = H(S) - \\left(\\frac{|S_L|}{|S|}H(S_L) + \\frac{|S_R|}{|S|}H(S_R)\\right)$.\n\n(Use: $\\log_2(0.5) = -1$, $\\log_2(0.25) = -2$, $\\log_2(0.75) \\approx -0.41$.)",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Entropy of the Parent Node** $H(S)$.",
+          "numeric": [
+            {
+              "label": "H(S)",
+              "value": 1
+            }
+          ],
+          "solution": "$p_+ = p_- = 4/8 = 0.5$:\n\n$$H(S) = -0.5\\cdot(-1) - 0.5\\cdot(-1) = 1$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Entropy of the Left Child** $H(S_L)$.",
+          "numeric": [
+            {
+              "label": "H(S_L)",
+              "value": 0.811278
+            }
+          ],
+          "solution": "$p_+ = 3/4 = 0.75$, $p_- = 1/4 = 0.25$:\n\n$$H(S_L) = -0.75\\log_2 0.75 - 0.25\\log_2 0.25 \\approx -0.75\\cdot(-0.41) + 0.25\\cdot 2 = 0.3075 + 0.5 = 0.8075$$\n\n(With the exact $\\log_2 0.75 = -0.415$: $H(S_L) = 0.811$.)"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Entropy of the Right Child** $H(S_R)$.",
+          "numeric": [
+            {
+              "label": "H(S_R)",
+              "value": 0.811278
+            }
+          ],
+          "solution": "$p_+ = 0.25$, $p_- = 0.75$: the same proportions swapped, so $H(S_R) = H(S_L) \\approx 0.81$."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the **Information Gain** of the split.",
+          "numeric": [
+            {
+              "label": "IG(S, F)",
+              "value": 0.188722,
+              "abs_tol": 0.005
+            }
+          ],
+          "solution": "Both children have $4$ of the $8$ samples:\n\n$$IG = 1 - \\left(\\tfrac{4}{8}\\cdot 0.811 + \\tfrac{4}{8}\\cdot 0.811\\right) = 1 - 0.811 = 0.189$$\n\n(With the PDF's approximation $\\log_2 0.75 \\approx -0.41$ you get $1 - 0.8075 = 0.1925$; both are accepted.)"
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 4 parts. Expected values use exact logs (H = 0.8113, IG = 0.1887). The PDF's approximation log2(0.75) ≈ -0.41 gives 0.8075 / 0.1925: accepted by the default 2% tolerance for the entropies and by abs_tol 0.005 for IG."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "decision-trees"
+      ],
+      "points": 4,
+      "text": "**Gini Impurity Calculation.** Consider a node with the following distribution of 3 classes (A, B, C):\n\n$$N_{samples} = 10 \\qquad \\text{Counts: } A = 6,\\ B = 3,\\ C = 1$$\n\nThe formula for Gini Impurity is $I_G = 1 - \\sum_{i=1}^{C} p_i^2$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the proportion $p_A, p_B, p_C$.",
+          "numeric": [
+            {
+              "label": "p_A",
+              "value": 0.6
+            },
+            {
+              "label": "p_B",
+              "value": 0.3
+            },
+            {
+              "label": "p_C",
+              "value": 0.1
+            }
+          ],
+          "solution": "$p_A = 6/10 = 0.6$, $p_B = 3/10 = 0.3$, $p_C = 1/10 = 0.1$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the sum of squares of the proportions.",
+          "numeric": [
+            {
+              "label": "Σ pᵢ²",
+              "value": 0.46
+            }
+          ],
+          "solution": "$$0.6^2 + 0.3^2 + 0.1^2 = 0.36 + 0.09 + 0.01 = 0.46$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the **Gini Impurity** of the node.",
+          "numeric": [
+            {
+              "label": "I_G",
+              "value": 0.54
+            }
+          ],
+          "solution": "$$I_G = 1 - 0.46 = 0.54$$\n\n(For 3 classes the maximum is $1 - 3\\cdot(1/3)^2 = 2/3 \\approx 0.667$, reached with equal proportions.)"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "What would be the Gini Impurity if the node contained only Class A (pure)?",
+          "numeric": [
+            {
+              "label": "I_G (pure node)",
+              "value": 0,
+              "abs_tol": 1e-06
+            }
+          ],
+          "solution": "$p_A = 1$, $p_B = p_C = 0$: $I_G = 1 - 1^2 = 0$. A pure node has zero impurity."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "models",
+        "distance-similarity"
+      ],
+      "points": 5,
+      "text": "**k-NN Classification (Manhattan).** You are given a training dataset with 2 features $(x_1, x_2)$ and a binary label $y$:\n\n| Point | $x_1$ | $x_2$ | $y$ |\n|:---:|---:|---:|---:|\n| P1 | 1 | 1 | +1 |\n| P2 | 1 | 2 | +1 |\n| P3 | 4 | 4 | −1 |\n| P4 | 5 | 5 | −1 |\n| P5 | 3 | 2 | +1 |\n\nQuery point: $Q = (4, 3)$. Metric: **Manhattan Distance** $d(a, b) = |a_1 - b_1| + |a_2 - b_2|$. Parameter: $k = 3$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the Manhattan distance from $Q$ to **all** 5 training points.",
+          "numeric": [
+            {
+              "label": "d(Q, P1)",
+              "value": 5
+            },
+            {
+              "label": "d(Q, P2)",
+              "value": 4
+            },
+            {
+              "label": "d(Q, P3)",
+              "value": 1
+            },
+            {
+              "label": "d(Q, P4)",
+              "value": 3
+            },
+            {
+              "label": "d(Q, P5)",
+              "value": 2
+            }
+          ],
+          "solution": "- $d(Q, P1) = |4-1| + |3-1| = 3 + 2 = 5$\n- $d(Q, P2) = |4-1| + |3-2| = 3 + 1 = 4$\n- $d(Q, P3) = |4-4| + |3-4| = 0 + 1 = 1$\n- $d(Q, P4) = |4-5| + |3-5| = 1 + 2 = 3$\n- $d(Q, P5) = |4-3| + |3-2| = 1 + 1 = 2$"
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "Identify the **3 Nearest Neighbors**. Select all of them.",
+          "multiple": true,
+          "options": [
+            {
+              "id": "p1",
+              "text": "P1"
+            },
+            {
+              "id": "p2",
+              "text": "P2"
+            },
+            {
+              "id": "p3",
+              "text": "P3"
+            },
+            {
+              "id": "p4",
+              "text": "P4"
+            },
+            {
+              "id": "p5",
+              "text": "P5"
+            }
+          ],
+          "correct": [
+            "p3",
+            "p4",
+            "p5"
+          ],
+          "solution": "Sorted distances: P3 (1), P5 (2), P4 (3), P2 (4), P1 (5). The 3 nearest are **P3, P5, P4** (no ties)."
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Determine the predicted class for $Q$ using **Majority Voting**.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "pos",
+              "text": "$+1$"
+            },
+            {
+              "id": "neg",
+              "text": "$-1$"
+            }
+          ],
+          "correct": [
+            "neg"
+          ],
+          "solution": "Labels of the neighbours: P3 → $-1$, P5 → $+1$, P4 → $-1$. Two votes for $-1$ against one for $+1$: the prediction is **$-1$**."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "models"
+      ],
+      "points": 4,
+      "text": "**Weighted k-NN Regression.** You want to predict a continuous value $y$ for a query point $x_q$. You have identified the 2 nearest neighbors:\n\n- Neighbor 1: Distance $d_1 = 2$, Target $y_1 = 10$\n- Neighbor 2: Distance $d_2 = 4$, Target $y_2 = 20$\n\nYou use **Inverse Distance Weighting**: $w_i = \\dfrac{1}{d_i}$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the weight $w_1$ and $w_2$.",
+          "numeric": [
+            {
+              "label": "w₁",
+              "value": 0.5
+            },
+            {
+              "label": "w₂",
+              "value": 0.25
+            }
+          ],
+          "solution": "$w_1 = 1/2 = 0.5$, $w_2 = 1/4 = 0.25$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the sum of weights $W = w_1 + w_2$.",
+          "numeric": [
+            {
+              "label": "W",
+              "value": 0.75
+            }
+          ],
+          "solution": "$$W = 0.5 + 0.25 = 0.75$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the weighted prediction $\\hat y = \\dfrac{w_1y_1 + w_2y_2}{W}$.",
+          "numeric": [
+            {
+              "label": "ŷ",
+              "value": 13.333333
+            }
+          ],
+          "solution": "$$\\hat y = \\frac{0.5\\cdot 10 + 0.25\\cdot 20}{0.75} = \\frac{5 + 5}{0.75} = \\frac{40}{3} \\approx 13.33$$"
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "Compare this to the simple (unweighted) average. Is the weighted prediction closer to $y_1$ or $y_2$?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "y1",
+              "text": "Closer to $y_1 = 10$"
+            },
+            {
+              "id": "y2",
+              "text": "Closer to $y_2 = 20$"
+            }
+          ],
+          "correct": [
+            "y1"
+          ],
+          "solution": "Unweighted average: $\\frac{10 + 20}{2} = 15$. The weighted prediction $13.33$ is pulled towards **$y_1 = 10$**, because neighbour 1 is twice as close and so has twice the weight ($w_1 = 2w_2$)."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "models",
+        "probability"
+      ],
+      "points": 5,
+      "text": "**Naive Bayes from Scratch.** Dataset (4 samples). Feature $X$ (Binary: 0/1), Feature $Z$ (Binary: 0/1), Label $Y$ (Binary: A/B).\n\n| X | Z | Y |\n|:---:|:---:|:---:|\n| 1 | 1 | A |\n| 1 | 0 | A |\n| 0 | 1 | B |\n| 0 | 0 | B |\n\nYou want to classify a new sample: $X = 1$, $Z = 1$. (Do not use Laplace smoothing for simplicity, unless probability is 0.)",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Priors**: $P(Y = A)$ and $P(Y = B)$.",
+          "numeric": [
+            {
+              "label": "P(Y = A)",
+              "value": 0.5
+            },
+            {
+              "label": "P(Y = B)",
+              "value": 0.5
+            }
+          ],
+          "solution": "2 samples of each class out of 4: $P(A) = P(B) = 2/4 = 0.5$."
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Calculate the **Likelihoods** for Class A: $P(X = 1 \\mid A)$ and $P(Z = 1 \\mid A)$.",
+          "solution": "Class A rows: $(1,1)$ and $(1,0)$.\n\n- $P(X = 1 \\mid A) = 2/2 = 1$\n- $P(Z = 1 \\mid A) = 1/2 = 0.5$\n\n(With Laplace smoothing, $\\alpha = 1$, two values per feature: $P(X=1 \\mid A) = \\frac{2+1}{2+2} = 0.75$, $P(Z=1 \\mid A) = \\frac{1+1}{2+2} = 0.5$.)"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Calculate the **Likelihoods** for Class B: $P(X = 1 \\mid B)$ and $P(Z = 1 \\mid B)$.",
+          "solution": "Class B rows: $(0,1)$ and $(0,0)$.\n\n- $P(X = 1 \\mid B) = 0/2 = 0$\n- $P(Z = 1 \\mid B) = 1/2 = 0.5$\n\n$P(X = 1 \\mid B) = 0$ is exactly the case the text mentions (\\\"unless probability is 0\\\"). With Laplace smoothing ($\\alpha = 1$): $P(X=1 \\mid B) = \\frac{0+1}{2+2} = 0.25$, $P(Z=1 \\mid B) = \\frac{1+1}{2+2} = 0.5$."
+        },
+        {
+          "label": "4",
+          "type": "open",
+          "text": "Compute the **Unnormalized Posterior** for both classes:\n\n$$\\text{Score}(A) = P(A)\\cdot P(X = 1 \\mid A)\\cdot P(Z = 1 \\mid A)$$\n\n$$\\text{Score}(B) = P(B)\\cdot P(X = 1 \\mid B)\\cdot P(Z = 1 \\mid B)$$",
+          "solution": "**Without smoothing:**\n\n$$\\text{Score}(A) = 0.5\\cdot 1\\cdot 0.5 = 0.25 \\qquad \\text{Score}(B) = 0.5\\cdot 0\\cdot 0.5 = 0$$\n\n**With Laplace smoothing** ($\\alpha = 1$ on all likelihoods):\n\n$$\\text{Score}(A) = 0.5\\cdot 0.75\\cdot 0.5 = 0.1875 \\qquad \\text{Score}(B) = 0.5\\cdot 0.25\\cdot 0.5 = 0.0625$$\n\nWithout smoothing, the single zero likelihood wipes out class B completely, whatever the other features say: this is why smoothing is used. (Normalised posteriors: $P(A \\mid x) = 1$ without smoothing, $0.75$ with smoothing.)"
+        },
+        {
+          "label": "5",
+          "type": "choice",
+          "text": "Which class is chosen?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Class A"
+            },
+            {
+              "id": "b",
+              "text": "Class B"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "**Class A**: it has the larger score both without smoothing ($0.25 > 0$) and with Laplace smoothing ($0.1875 > 0.0625$). This makes sense: in the training data $X = 1$ appears only with class A."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 5 parts. The PDF says 'Do not use Laplace smoothing for simplicity, unless probability is 0', and P(X=1|B) = 0 occurs: it is unclear whether smoothing should then be applied (and to which probabilities). Parts 2–4 are open (self-assessed) and the solution gives both versions; the final class (A) is the same either way."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "models"
+      ],
+      "points": 4,
+      "text": "**Ensemble Voting (Soft vs Hard).** You have a Random Forest with 3 trees. For a binary classification problem (Class 0 or 1), they output the following probabilities $P(y = 1 \\mid x)$:\n\n- Tree 1: $0.9$\n- Tree 2: $0.4$\n- Tree 3: $0.4$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "**Hard Voting:** Determine the class predicted by each tree (Threshold 0.5) and find the majority class.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "c0",
+              "text": "Class 0"
+            },
+            {
+              "id": "c1",
+              "text": "Class 1"
+            }
+          ],
+          "correct": [
+            "c0"
+          ],
+          "solution": "Tree 1: $0.9 \\ge 0.5 \\to 1$; Tree 2: $0.4 < 0.5 \\to 0$; Tree 3: $0.4 < 0.5 \\to 0$.\n\nVotes: two for class 0, one for class 1 → majority **class 0**."
+        },
+        {
+          "label": "2a",
+          "type": "numeric",
+          "text": "**Soft Voting:** Calculate the average probability $\\bar P = \\frac{1}{3}\\sum P_i$.",
+          "numeric": [
+            {
+              "label": "P̄",
+              "value": 0.566667
+            }
+          ],
+          "solution": "$$\\bar P = \\frac{0.9 + 0.4 + 0.4}{3} = \\frac{1.7}{3} \\approx 0.567$$"
+        },
+        {
+          "label": "2b",
+          "type": "choice",
+          "text": "Determine the class based on this average (Threshold 0.5).",
+          "multiple": false,
+          "options": [
+            {
+              "id": "c0",
+              "text": "Class 0"
+            },
+            {
+              "id": "c1",
+              "text": "Class 1"
+            }
+          ],
+          "correct": [
+            "c1"
+          ],
+          "solution": "$\\bar P \\approx 0.567 \\ge 0.5$ → **class 1**."
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Do the two methods agree in this case?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "yes",
+              "text": "Yes"
+            },
+            {
+              "id": "no",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "no"
+          ],
+          "solution": "**No.** Hard voting gives class 0, soft voting gives class 1. Hard voting only counts votes and ignores *how confident* each tree is: tree 1 is very sure of class 1 ($0.9$), while trees 2 and 3 only slightly prefer class 0 ($0.4$). Soft voting takes that confidence into account."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts. PDF part 2 was split into 2a (numeric average) and 2b (class from soft voting)."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "data-split",
+        "models"
+      ],
+      "points": 3,
+      "text": "**1-NN Leave-One-Out CV.** Consider a dataset of 3 points on a line:\n\n- $x_1 = 1$ (Class A)\n- $x_2 = 3$ (Class B)\n- $x_3 = 4$ (Class A)\n\nPerform **Leave-One-Out Cross-Validation (LOOCV)** with a **1-NN** classifier. For each sample, treat it as the Test set and the other two as the Training set.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "Leave out $x_1$. Nearest neighbor in $\\{x_2, x_3\\}$? Predicted Class? Is it correct?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$x_2$, Class B, wrong"
+            },
+            {
+              "id": "b",
+              "text": "$x_2$, Class B, correct"
+            },
+            {
+              "id": "c",
+              "text": "$x_3$, Class A, correct"
+            },
+            {
+              "id": "d",
+              "text": "$x_3$, Class A, wrong"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "$|1 - 3| = 2$, $|1 - 4| = 3$: nearest is $x_2$ → predicted **B**, true class A → **wrong**."
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "Leave out $x_2$. Nearest neighbor in $\\{x_1, x_3\\}$? Predicted Class? Is it correct?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$x_1$, Class A, wrong"
+            },
+            {
+              "id": "b",
+              "text": "$x_1$, Class A, correct"
+            },
+            {
+              "id": "c",
+              "text": "$x_3$, Class A, correct"
+            },
+            {
+              "id": "d",
+              "text": "$x_3$, Class A, wrong"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "solution": "$|3 - 1| = 2$, $|3 - 4| = 1$: nearest is $x_3$ → predicted **A**, true class B → **wrong**."
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Leave out $x_3$. Nearest neighbor in $\\{x_1, x_2\\}$? Predicted Class? Is it correct?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$x_1$, Class A, correct"
+            },
+            {
+              "id": "b",
+              "text": "$x_1$, Class A, wrong"
+            },
+            {
+              "id": "c",
+              "text": "$x_2$, Class B, correct"
+            },
+            {
+              "id": "d",
+              "text": "$x_2$, Class B, wrong"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "solution": "$|4 - 1| = 3$, $|4 - 3| = 1$: nearest is $x_2$ → predicted **B**, true class A → **wrong**."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the final **Accuracy** (Percentage of correct predictions).",
+          "numeric": [
+            {
+              "label": "Accuracy",
+              "value": 0,
+              "abs_tol": 0.5,
+              "unit": "%"
+            }
+          ],
+          "solution": "$$\\text{Accuracy} = \\frac{0}{3} = 0\\%$$\n\nEvery left-out point is closest to a point of the other class: 1-NN generalises badly on this tiny dataset, and LOOCV reveals it. Note how cheap LOOCV is for k-NN: no model is retrained, we only look for the nearest remaining point."
+        }
+      ],
+      "source": "ML4N Theme 4, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the 4 parts. Parts 1–3 were turned into single-choice questions (neighbour, class and correctness combined in each option). LOOCV has no dedicated topic: filed under data-split (validation) + models."
+    }
+  ]
+}

@@ -1,0 +1,712 @@
+{
+  "id": "theme-5",
+  "kind": "practice",
+  "title": "ML4N Theme 5: Unsupervised Clustering",
+  "duration_min": 90,
+  "total_points": 40,
+  "source_pdf": "ML4N_TEMI_TEMATICI.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "K-Means is guaranteed to converge to the global optimum regardless of the initialization of centroids.",
+              "answer": false,
+              "explanation": "K-Means always converges (the SSE decreases at every step and there are finitely many partitions), but only to a **local** optimum that depends on the initial centroids. That is why it is run several times (`n_init`) or initialised with K-Means++."
+            },
+            {
+              "text": "In K-Means++, the initialization strategy chooses the first centroid randomly and subsequent centroids based on a probability proportional to the squared distance from the nearest existing centroid.",
+              "answer": true,
+              "explanation": "This is exactly the K-Means++ seeding: first centroid uniformly at random, then each new centroid is sampled with probability $\\propto D(x)^2$, the squared distance to the closest centroid already chosen."
+            },
+            {
+              "text": "The Within-Cluster Sum of Squares (WCSS or SSE) is a monotonically decreasing function with respect to the number of clusters K.",
+              "answer": true,
+              "explanation": "The **optimal** SSE can only go down (or stay equal) when $K$ grows: with one more centroid you can always keep the old solution and place the new centroid on a point, which cannot increase the SSE. This is what the elbow method relies on. (Strictly it is non-increasing, and a single K-Means run stuck in a bad local optimum may break it in practice.)"
+            },
+            {
+              "text": "K-Means performs well with non-convex cluster shapes (e.g., concentric circles).",
+              "answer": false,
+              "explanation": "K-Means assigns each point to the nearest centroid, so its clusters are convex (Voronoi cells) and roughly spherical. It fails on concentric circles or moons; DBSCAN or spectral clustering handle these shapes."
+            },
+            {
+              "text": "Assigning every single point to its own cluster (i.e., $K = N$) results in an SSE of 0.",
+              "answer": true,
+              "explanation": "Each centroid coincides with its only point, so every term $(x - \\mu)^2$ is 0 and the SSE is 0. This is why minimising SSE alone cannot choose $K$."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Statement 3: answer True refers to the optimal SSE (non-increasing in K). A pedantic reading (strictly decreasing, or single K-Means runs with local optima) could argue False. Please confirm."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "In Agglomerative Hierarchical Clustering, we start with one single cluster containing all points and split it recursively.",
+              "answer": false,
+              "explanation": "That describes **divisive** (top-down) clustering. Agglomerative (bottom-up) clustering starts with every point in its own cluster and repeatedly merges the two closest clusters."
+            },
+            {
+              "text": "Single Linkage tends to produce long, chain-like clusters (the \"chaining effect\").",
+              "answer": true,
+              "explanation": "Single linkage uses the minimum distance between clusters, so a chain of close points is enough to merge two otherwise distant groups: this is the chaining effect."
+            },
+            {
+              "text": "Complete Linkage defines the distance between two clusters as the average distance between all pairs of points.",
+              "answer": false,
+              "explanation": "Complete linkage uses the **maximum** pairwise distance. The average of all pairwise distances is **average linkage** (UPGMA)."
+            },
+            {
+              "text": "A Dendrogram can be cut at different levels to obtain different numbers of clusters.",
+              "answer": true,
+              "explanation": "Cutting the dendrogram with a horizontal line at height $h$ gives the clusters that exist at that merge distance: a lower cut gives more clusters, a higher cut fewer."
+            },
+            {
+              "text": "The computational complexity of standard Hierarchical Clustering is generally lower than K-Means for very large datasets.",
+              "answer": false,
+              "explanation": "Standard agglomerative clustering needs the $N \\times N$ distance matrix ($O(N^2)$ memory) and $O(N^2 \\log N)$ to $O(N^3)$ time. K-Means costs $O(N K d)$ per iteration, linear in $N$, so it scales much better."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "DBSCAN requires the user to specify the number of clusters K in advance.",
+              "answer": false,
+              "explanation": "DBSCAN needs only $\\epsilon$ and $MinPts$; the number of clusters comes out of the density structure of the data."
+            },
+            {
+              "text": "A \"Core Point\" in DBSCAN must have at least $MinPts$ neighbors within radius $\\epsilon$ (including itself).",
+              "answer": true,
+              "explanation": "Definition of core point: $|N_\\epsilon(p)| \\ge MinPts$, where the $\\epsilon$-neighbourhood includes $p$ itself (the same convention as `min_samples` in scikit-learn)."
+            },
+            {
+              "text": "Gaussian Mixture Models (GMM) assign each point to exactly one cluster with 100% certainty (Hard Clustering).",
+              "answer": false,
+              "explanation": "GMM is a **soft** clustering method: each point gets a responsibility $\\gamma_k(x)$ (posterior probability) for every component. A hard label can be obtained afterwards by taking the argmax."
+            },
+            {
+              "text": "The Silhouette Coefficient ranges from -1 to +1, where -1 indicates perfect clustering.",
+              "answer": false,
+              "explanation": "The range $[-1, 1]$ is correct, but **+1** means well clustered; values near $-1$ mean the point is probably in the wrong cluster, and values near 0 mean it lies between two clusters."
+            },
+            {
+              "text": "GMM assumes that the data within each cluster follows a Normal distribution.",
+              "answer": true,
+              "explanation": "Each component of a Gaussian mixture is a (multivariate) Normal distribution $\\mathcal{N}(\\mu_k, \\Sigma_k)$, weighted by $\\pi_k$."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "clustering"
+      ],
+      "points": 5,
+      "text": "**K-Means Iteration (From Scratch)**\n\nConsider the following 1D dataset of 5 points:\n\n$$X = \\{2, 3, 4, 10, 12\\}$$\n\nWe want to perform **K-Means** with $K = 2$. Initialization:\n\n- Centroid $\\mu_1 = 2$\n- Centroid $\\mu_2 = 12$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "**Assignment Step:** Calculate the distance of each point to $\\mu_1$ and $\\mu_2$. Assign each point to the nearest centroid. List the points in Cluster 1 and Cluster 2.",
+          "solution": "Distances $|x - \\mu|$:\n\n| $x$ | $d(x, \\mu_1=2)$ | $d(x, \\mu_2=12)$ | Cluster |\n|---:|---:|---:|:---:|\n| 2 | 0 | 10 | 1 |\n| 3 | 1 | 9 | 1 |\n| 4 | 2 | 8 | 1 |\n| 10 | 8 | 2 | 2 |\n| 12 | 10 | 0 | 2 |\n\n**Cluster 1** $= \\{2, 3, 4\\}$, **Cluster 2** $= \\{10, 12\\}$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "**Update Step:** Calculate the new centroids $\\mu'_1$ and $\\mu'_2$ (arithmetic mean of points in the cluster).",
+          "numeric": [
+            {
+              "label": "μ'₁",
+              "value": 3
+            },
+            {
+              "label": "μ'₂",
+              "value": 11
+            }
+          ],
+          "solution": "$$\\mu'_1 = \\frac{2+3+4}{3} = 3 \\qquad \\mu'_2 = \\frac{10+12}{2} = 11$$"
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "**Second Assignment Step:** Using the new centroids $\\mu'_1$ and $\\mu'_2$, re-assign the points. Do the clusters change?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, the clusters change"
+            },
+            {
+              "id": "b",
+              "text": "No, the clusters stay the same (the algorithm has converged)"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Distances to $\\mu'_1 = 3$: $1, 0, 1, 7, 9$. Distances to $\\mu'_2 = 11$: $9, 8, 7, 1, 1$.\n\nPoints 2, 3, 4 are still closer to $\\mu'_1$ and points 10, 12 to $\\mu'_2$: the assignment is **unchanged**, so the centroids will not move any more and K-Means has **converged**."
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "**Hierarchical Clustering (Single Linkage)**\n\nGiven the following distance matrix between 4 points (A, B, C, D):\n\n| | A | B | C | D |\n|:---:|---:|---:|---:|---:|\n| **A** | 0 | 3 | 10 | 12 |\n| **B** | 3 | 0 | 9 | 11 |\n| **C** | 10 | 9 | 0 | 2 |\n| **D** | 12 | 11 | 2 | 0 |\n\nWe perform **Agglomerative Clustering** with **Single Linkage** (min distance).",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "Identify the pair of points with the minimum distance and merge them into a new cluster. Call it $C_1$.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "A and B"
+            },
+            {
+              "id": "b",
+              "text": "A and C"
+            },
+            {
+              "id": "c",
+              "text": "B and C"
+            },
+            {
+              "id": "d",
+              "text": "C and D"
+            },
+            {
+              "id": "e",
+              "text": "B and D"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "solution": "The smallest off-diagonal entry is $d(C, D) = 2$, so the first merge is $C_1 = \\{C, D\\}$ at height 2."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the distance between the new cluster $C_1$ and the remaining points using Single Linkage logic: $d(C_1, x) = \\min(d(u, x), d(v, x))$ where $u, v \\in C_1$.",
+          "numeric": [
+            {
+              "label": "d(C₁, A)",
+              "value": 10
+            },
+            {
+              "label": "d(C₁, B)",
+              "value": 9
+            }
+          ],
+          "solution": "$$d(C_1, A) = \\min(d(C,A), d(D,A)) = \\min(10, 12) = 10$$\n$$d(C_1, B) = \\min(d(C,B), d(D,B)) = \\min(9, 11) = 9$$\n\nUpdated matrix:\n\n| | A | B | $C_1$ |\n|:---:|---:|---:|---:|\n| **A** | 0 | 3 | 10 |\n| **B** | 3 | 0 | 9 |\n| **$C_1$** | 10 | 9 | 0 |"
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Perform the next merge.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "A and B, at distance 3"
+            },
+            {
+              "id": "b",
+              "text": "B and $C_1$, at distance 9"
+            },
+            {
+              "id": "c",
+              "text": "A and $C_1$, at distance 10"
+            },
+            {
+              "id": "d",
+              "text": "A and B, at distance 9"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "In the updated matrix the minimum is $d(A, B) = 3$, so the second merge is $C_2 = \\{A, B\\}$ at height 3.\n\nThe last merge joins $C_2$ and $C_1$ at\n$$d(C_2, C_1) = \\min(d(A, C_1), d(B, C_1)) = \\min(10, 9) = 9.$$"
+        },
+        {
+          "label": "4",
+          "type": "open",
+          "text": "Draw the final **Dendrogram**.",
+          "solution": "Leaves in the order C, D, A, B (any order that keeps merged leaves adjacent is fine):\n\n- C and D joined by a link at height **2**;\n- A and B joined by a link at height **3**;\n- the two groups $\\{C, D\\}$ and $\\{A, B\\}$ joined at height **9**.\n\n```text\nheight\n  9 |      ______________\n    |     |              |\n  3 |     |           ___|___\n  2 |  ___|___       |       |\n    |  |      |      |       |\n    |  C      D      A       B\n```\n\n(Merge heights checked with `scipy.cluster.hierarchy.linkage(..., 'single')`: 2, 3, 9.)"
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "**Complete Linkage Logic**\n\nConsider two clusters $C_X$ and $C_Y$:\n\n$$C_X = \\{1, 5\\} \\qquad C_Y = \\{10, 15\\}$$\n\nPoints are in 1D. Distance metric is Euclidean ($|a - b|$).",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "List all pairwise distances between points in $C_X$ and points in $C_Y$. (There are $2 \\times 2 = 4$ distances.)",
+          "numeric": [
+            {
+              "label": "d(1, 10)",
+              "value": 9
+            },
+            {
+              "label": "d(1, 15)",
+              "value": 14
+            },
+            {
+              "label": "d(5, 10)",
+              "value": 5
+            },
+            {
+              "label": "d(5, 15)",
+              "value": 10
+            }
+          ],
+          "solution": "$$|1-10| = 9,\\quad |1-15| = 14,\\quad |5-10| = 5,\\quad |5-15| = 10$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the distance between clusters $D(C_X, C_Y)$ using **Single Linkage** (Min).",
+          "numeric": [
+            {
+              "label": "D single",
+              "value": 5
+            }
+          ],
+          "solution": "$D_{single} = \\min(9, 14, 5, 10) = 5$ (pair 5–10)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the distance between clusters $D(C_X, C_Y)$ using **Complete Linkage** (Max).",
+          "numeric": [
+            {
+              "label": "D complete",
+              "value": 14
+            }
+          ],
+          "solution": "$D_{complete} = \\max(9, 14, 5, 10) = 14$ (pair 1–15)."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the distance between clusters $D(C_X, C_Y)$ using **Average Linkage**.",
+          "numeric": [
+            {
+              "label": "D average",
+              "value": 9.5
+            }
+          ],
+          "solution": "$$D_{average} = \\frac{9 + 14 + 5 + 10}{4} = \\frac{38}{4} = 9.5$$"
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 5,
+      "text": "**DBSCAN Point Classification**\n\nConsider the 2D dataset:\n\n$$P_1 = (1, 1),\\; P_2 = (1, 2),\\; P_3 = (2, 1),\\; P_4 = (5, 5),\\; P_5 = (5, 6),\\; P_6 = (10, 10)$$\n\nParameters: $\\epsilon = 1.5$ (Euclidean distance), $MinPts = 3$ (point itself included).\n\nNote distances: $d(P_1, P_2) = 1$, $d(P_1, P_3) = 1$, $d(P_2, P_3) = \\sqrt{2} \\approx 1.41$, $d(P_4, P_5) = 1$. All other distances $> 1.5$.",
+      "parts": [
+        {
+          "label": "1a",
+          "type": "numeric",
+          "text": "For $P_1$, count the points within radius $\\epsilon$ (the point itself included, as for $MinPts$).",
+          "numeric": [
+            {
+              "label": "Points in the ε-neighbourhood of P₁",
+              "value": 3
+            }
+          ],
+          "solution": "$N_\\epsilon(P_1) = \\{P_1, P_2, P_3\\}$ since $d(P_1,P_2) = d(P_1,P_3) = 1 \\le 1.5$: **3 points** (2 neighbours plus $P_1$ itself)."
+        },
+        {
+          "label": "1b",
+          "type": "choice",
+          "text": "Is $P_1$ a Core Point?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes"
+            },
+            {
+              "id": "b",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "$|N_\\epsilon(P_1)| = 3 \\ge MinPts = 3$, so $P_1$ is a **core point**. (The same holds for $P_2$ and $P_3$, which also have 3 points within 1.5, so $\\{P_1, P_2, P_3\\}$ is a cluster.)"
+        },
+        {
+          "label": "2a",
+          "type": "numeric",
+          "text": "For $P_4$, count the points within radius $\\epsilon$ (the point itself included).",
+          "numeric": [
+            {
+              "label": "Points in the ε-neighbourhood of P₄",
+              "value": 2
+            }
+          ],
+          "solution": "$N_\\epsilon(P_4) = \\{P_4, P_5\\}$: **2 points**."
+        },
+        {
+          "label": "2b",
+          "type": "choice",
+          "text": "Is $P_4$ a Core Point?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes"
+            },
+            {
+              "id": "b",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "$2 < MinPts = 3$, so $P_4$ is **not** a core point."
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Is $P_4$ reachable from any Core Point? Based on this, is it a Border Point or Noise?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Reachable from a core point: Border Point"
+            },
+            {
+              "id": "b",
+              "text": "Not reachable from any core point: Noise"
+            },
+            {
+              "id": "c",
+              "text": "Reachable from a core point: Noise"
+            },
+            {
+              "id": "d",
+              "text": "Not reachable from any core point: Border Point"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "The only point within $\\epsilon$ of $P_4$ is $P_5$, and $P_5$ is not a core point either ($N_\\epsilon(P_5) = \\{P_4, P_5\\}$, 2 points). No core point has $P_4$ in its neighbourhood, so $P_4$ is **not** density-reachable and is labelled **Noise** (the same holds for $P_5$)."
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "Is $P_6$ a Noise point?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes"
+            },
+            {
+              "id": "b",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "$P_6 = (10, 10)$ has no other point within 1.5: $|N_\\epsilon(P_6)| = 1 < 3$, so it is not core, and no core point reaches it: **Noise**.\n\nFinal result: one cluster $\\{P_1, P_2, P_3\\}$; $P_4, P_5, P_6$ are noise."
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 6 parts. The PDF asks 'count neighbors within radius ε' without saying whether the point itself is counted; parts 1a/2a explicitly ask for the count including the point (consistent with 'MinPts = 3 (point itself included)'). Students counting only the other points would answer 2 and 1. Each PDF question was split into a numeric count and a Yes/No choice."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "probability"
+      ],
+      "points": 5,
+      "text": "**GMM Responsibility Calculation**\n\nConsider a 1D dataset and a GMM with 2 components ($A$, $B$). Observation: $x = 0$. Parameters:\n\n- Component A: $\\mu_A = -1$, $\\sigma_A^2 = 1$, $\\pi_A = 0.6$\n- Component B: $\\mu_B = 2$, $\\sigma_B^2 = 1$, $\\pi_B = 0.4$\n\nRecall PDF: $P(x|k) = \\dfrac{1}{\\sqrt{2\\pi}}\\, e^{-\\frac{(x-\\mu_k)^2}{2}}$. Assume $\\dfrac{1}{\\sqrt{2\\pi}} \\approx 0.4$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate likelihood $P(x|A)$. (Note: $(0 - (-1))^2 = 1$.) Use $e^{-0.5} \\approx 0.6$.",
+          "numeric": [
+            {
+              "label": "P(x|A)",
+              "value": 0.24
+            }
+          ],
+          "solution": "$$P(0|A) = 0.4 \\cdot e^{-1/2} \\approx 0.4 \\cdot 0.6 = 0.24$$\n(Exact value: 0.2420.)"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate likelihood $P(x|B)$. (Note: $(0 - 2)^2 = 4$.) Use $e^{-2} \\approx 0.135$.",
+          "numeric": [
+            {
+              "label": "P(x|B)",
+              "value": 0.054
+            }
+          ],
+          "solution": "$$P(0|B) = 0.4 \\cdot e^{-4/2} \\approx 0.4 \\cdot 0.135 = 0.054$$\n(Exact value: 0.0540.)"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the weighted likelihoods $\\pi_A P(x|A)$ and $\\pi_B P(x|B)$.",
+          "numeric": [
+            {
+              "label": "π_A·P(x|A)",
+              "value": 0.144
+            },
+            {
+              "label": "π_B·P(x|B)",
+              "value": 0.0216
+            }
+          ],
+          "solution": "$$\\pi_A P(x|A) = 0.6 \\cdot 0.24 = 0.144 \\qquad \\pi_B P(x|B) = 0.4 \\cdot 0.054 = 0.0216$$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Compute the **Responsibility** $\\gamma_A(x) = \\dfrac{\\pi_A P(x|A)}{\\pi_A P(x|A) + \\pi_B P(x|B)}$.",
+          "numeric": [
+            {
+              "label": "γ_A(x)",
+              "value": 0.869565
+            }
+          ],
+          "solution": "$$\\gamma_A(0) = \\frac{0.144}{0.144 + 0.0216} = \\frac{0.144}{0.1656} \\approx 0.870$$\n\nSo $x = 0$ belongs to component A with probability about 87% (and $\\gamma_B(0) \\approx 0.13$). With exact constants the result is 0.8705, inside the tolerance.\n\n(Computed with Python; exact values with `scipy.stats.norm.pdf`.)"
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "clustering"
+      ],
+      "points": 4,
+      "text": "**SSE and Elbow Method**\n\nYou have partitioned a dataset of 4 points into 2 clusters:\n\n$$C_1 = \\{2, 4\\}, \\qquad C_2 = \\{10, 16\\}$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the centroid $\\mu_1$ of $C_1$ and $\\mu_2$ of $C_2$.",
+          "numeric": [
+            {
+              "label": "μ₁",
+              "value": 3
+            },
+            {
+              "label": "μ₂",
+              "value": 13
+            }
+          ],
+          "solution": "$$\\mu_1 = \\frac{2+4}{2} = 3 \\qquad \\mu_2 = \\frac{10+16}{2} = 13$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Sum of Squared Errors (SSE)** for this partition.\n\n$$SSE = \\sum_{x \\in C_1} (x - \\mu_1)^2 + \\sum_{x \\in C_2} (x - \\mu_2)^2$$",
+          "numeric": [
+            {
+              "label": "SSE",
+              "value": 20
+            }
+          ],
+          "solution": "$$SSE = (2-3)^2 + (4-3)^2 + (10-13)^2 + (16-13)^2 = 1 + 1 + 9 + 9 = 20$$"
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "If we merged everything into 1 cluster $\\{2, 4, 10, 16\\}$, would the SSE increase or decrease? Explain why without full calculation if possible (logic of variance).",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "The SSE would increase"
+            },
+            {
+              "id": "b",
+              "text": "The SSE would decrease"
+            },
+            {
+              "id": "c",
+              "text": "The SSE would stay the same"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "**It increases.** With fewer clusters every point must be close to a single centroid; merging two clusters adds the between-cluster spread to the within-cluster one:\n\n$$SSE_{merged} = SSE_{C_1} + SSE_{C_2} + \\frac{n_1 n_2}{n_1 + n_2}(\\mu_1 - \\mu_2)^2 = 20 + \\frac{2 \\cdot 2}{4}(3 - 13)^2 = 20 + 100 = 120$$\n\nCheck: the global mean is 8 and $(2-8)^2 + (4-8)^2 + (10-8)^2 + (16-8)^2 = 36 + 16 + 4 + 64 = 120$. This is why the SSE curve decreases with $K$ and the elbow method looks for the $K$ after which the decrease becomes small."
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 3 parts. Part 3 also asks for an explanation; the choice only checks the direction (increase)."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "evaluation-metrics"
+      ],
+      "points": 4,
+      "text": "**Silhouette Coefficient**\n\nConsider 3 points in 1D:\n\n- $P_1 = 2$ (Cluster A)\n- $P_2 = 3$ (Cluster A)\n- $P_3 = 10$ (Cluster B)\n\nWe want to calculate the **Silhouette Score** $s$ for point $P_1$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate $a(P_1)$: the mean distance between $P_1$ and all other points in the same cluster (only $P_2$).",
+          "numeric": [
+            {
+              "label": "a(P₁)",
+              "value": 1
+            }
+          ],
+          "solution": "$a(P_1) = |2 - 3| = 1$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate $b(P_1)$: the mean distance between $P_1$ and all points in the nearest other cluster (only $P_3$).",
+          "numeric": [
+            {
+              "label": "b(P₁)",
+              "value": 8
+            }
+          ],
+          "solution": "$b(P_1) = |2 - 10| = 8$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute $s(P_1) = \\dfrac{b(P_1) - a(P_1)}{\\max(a(P_1), b(P_1))}$.",
+          "numeric": [
+            {
+              "label": "s(P₁)",
+              "value": 0.875
+            }
+          ],
+          "solution": "$$s(P_1) = \\frac{8 - 1}{\\max(1, 8)} = \\frac{7}{8} = 0.875$$"
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "Interpret the result: Is $P_1$ well-clustered?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes: $s$ is close to +1, so $P_1$ is much closer to its own cluster than to the other one"
+            },
+            {
+              "id": "b",
+              "text": "No: $s$ is close to 0, so $P_1$ lies on the border between the two clusters"
+            },
+            {
+              "id": "c",
+              "text": "No: $s$ is negative, so $P_1$ is probably in the wrong cluster"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "$s(P_1) = 0.875$ is close to the maximum value $+1$: the average distance to its own cluster (1) is much smaller than to the nearest other cluster (8), so $P_1$ is **well clustered**."
+        }
+      ],
+      "source": "ML4N Theme 5, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "id": "sim-g",
+  "kind": "practice",
+  "title": "ML4N Simulation G (Hard)",
+  "duration_min": 90,
+  "total_points": 33,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "decision-trees",
+        "models",
+        "clustering",
+        "gradient-descent",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "In a Decision Tree, a split that results in two pure child nodes (all samples have the same class) has a Gini Impurity of 0.5.",
+              "answer": false,
+              "explanation": "A pure node has $p = 1$ for one class, so $I_G = 1 - 1^2 = 0$. Two pure children give a weighted Gini of **0**, the best possible value. 0.5 is the *maximum* Gini for two balanced classes."
+            },
+            {
+              "text": "The \"Kernel Trick\" allows SVMs to operate in high-dimensional feature spaces without explicitly computing the coordinates of the data in that space.",
+              "answer": true,
+              "explanation": "The kernel $k(\\mathbf{x}, \\mathbf{x}') = \\phi(\\mathbf{x})^\\top \\phi(\\mathbf{x}')$ returns the inner product in the feature space directly, so $\\phi(\\mathbf{x})$ is never computed."
+            },
+            {
+              "text": "K-Means clustering is invariant to feature scaling (i.e., multiplying one feature by 100 will not change the cluster assignments).",
+              "answer": false,
+              "explanation": "K-Means uses Euclidean distance: multiplying one feature by 100 makes it dominate the distance and can completely change the clusters. That is why features are usually standardised first."
+            },
+            {
+              "text": "A learning rate that is too small in Gradient Descent increases the risk of getting stuck in a local minimum in convex optimization problems.",
+              "answer": false,
+              "explanation": "A convex function has no local minima other than the global one, so there is nothing to get stuck in. A too-small learning rate only makes convergence **slow**."
+            },
+            {
+              "text": "The Jaccard Coefficient is a similarity measure often used for binary or set-based attributes.",
+              "answer": true,
+              "explanation": "$J(A, B) = \\frac{|A \\cap B|}{|A \\cup B|}$; for binary vectors $J = \\frac{M_{11}}{M_{01} + M_{10} + M_{11}}$ (0-0 matches are ignored), which suits asymmetric binary data and sets."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "pca",
+        "neural-networks",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Lasso Regression (L1) can be used for feature selection because it shrinks coefficients of less important features to exactly zero.",
+              "answer": true,
+              "explanation": "The $L_1$ penalty $\\lambda \\sum_j |w_j|$ is not differentiable at 0 and drives many weights to **exactly** 0: the features with non-zero weight are the selected ones (Ridge only shrinks them towards 0)."
+            },
+            {
+              "text": "In Principal Component Analysis (PCA), the Principal Components are linear combinations of the original variables.",
+              "answer": true,
+              "explanation": "Each component is $z_k = \\mathbf{v}_k^\\top \\mathbf{x} = \\sum_j v_{kj} x_j$, where $\\mathbf{v}_k$ is an eigenvector of the covariance matrix."
+            },
+            {
+              "text": "A Random Forest with N trees is more likely to overfit than a single Decision Tree of the same depth.",
+              "answer": false,
+              "explanation": "Averaging many decorrelated trees (bagging + random feature subsets) **reduces variance**, so a Random Forest overfits *less* than a single tree of the same depth."
+            },
+            {
+              "text": "The Softmax function output vector sums to 1.0, representing a probability distribution over classes.",
+              "answer": true,
+              "explanation": "$\\hat y_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}$: every entry is in $(0, 1)$ and $\\sum_i \\hat y_i = 1$."
+            },
+            {
+              "text": "In Hierarchical Clustering, \"Complete Linkage\" defines the distance between clusters as the minimum distance between any pair of points in the two clusters.",
+              "answer": false,
+              "explanation": "Complete linkage uses the **maximum** pairwise distance. The minimum is **single** linkage."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "neural-networks",
+        "statistics",
+        "data-features"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "If the Validation Loss increases while the Training Loss decreases, the model is likely Overfitting.",
+              "answer": true,
+              "explanation": "The model keeps fitting the training set better while generalising worse: the classic sign of overfitting (and the point where early stopping would stop)."
+            },
+            {
+              "text": "F1-Score is the arithmetic mean of Precision and Recall.",
+              "answer": false,
+              "explanation": "F1 is the **harmonic** mean: $F_1 = \\frac{2PR}{P + R}$."
+            },
+            {
+              "text": "Batch Normalization is a technique used to standardize the inputs of a layer for each mini-batch.",
+              "answer": true,
+              "explanation": "BatchNorm subtracts the mini-batch mean and divides by the mini-batch standard deviation of the layer inputs (activations), then applies a learnable scale $\\gamma$ and shift $\\beta$."
+            },
+            {
+              "text": "A covariance matrix of normalized data (Z-score) is equivalent to the correlation matrix.",
+              "answer": true,
+              "explanation": "$\\rho_{ij} = \\frac{\\mathrm{cov}(x_i, x_j)}{\\sigma_i \\sigma_j}$. After z-scoring every $\\sigma = 1$ and every mean is 0, so the covariance matrix equals the correlation matrix."
+            },
+            {
+              "text": "The \"Curse of Dimensionality\" suggests that as dimensions increase, data becomes denser.",
+              "answer": false,
+              "explanation": "The opposite: with a fixed number of samples the volume grows exponentially with the dimension, so data becomes **sparser** and distances become less informative."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 4 assumes that the covariance and the standard deviations use the same normalisation (n or n-1); answer True is the standard one."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "gradient-descent",
+        "empirical-risk"
+      ],
+      "points": 5,
+      "text": "Consider a single neuron with two inputs $x_1, x_2$:\n\n$$z = w_1 x_1 + w_2 x_2 + b$$\n\nThe activation function is the sigmoid: $a = \\sigma(z) = \\dfrac{1}{1 + e^{-z}}$. The loss function is the squared error: $L = \\frac{1}{2}(y - a)^2$.\n\nGiven:\n\n- Inputs: $x_1 = 1$, $x_2 = -2$\n- Weights: $w_1 = 0.5$, $w_2 = -0.25$\n- Bias: $b = 0$\n- True label: $y = 1$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute $z$.",
+          "numeric": [
+            {
+              "label": "z",
+              "value": 1.0
+            }
+          ],
+          "solution": "$$z = w_1 x_1 + w_2 x_2 + b = 0.5 \\cdot 1 + (-0.25)(-2) + 0 = 0.5 + 0.5 = 1$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the activation output $a = \\sigma(z)$. (Hint: $e^0 = 1$, $e^1 \\approx 2.7$. If $z = 1$, $\\sigma(1) \\approx 0.73$. If $z = 0.5$, $\\sigma(0.5) \\approx 0.62$.)",
+          "numeric": [
+            {
+              "label": "a",
+              "value": 0.731059
+            }
+          ],
+          "solution": "$$a = \\sigma(1) = \\frac{1}{1 + e^{-1}} = 0.731059 \\approx 0.73$$ (the hint value $\\sigma(1) \\approx 0.73$ is accepted)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the gradient of the loss with respect to $w_1$: $\\frac{\\partial L}{\\partial w_1}$. Recall the chain rule: $\\frac{\\partial L}{\\partial w_1} = -(y - a) \\cdot a(1 - a) \\cdot x_1$.",
+          "numeric": [
+            {
+              "label": "∂L/∂w₁",
+              "value": -0.052877
+            }
+          ],
+          "solution": "Chain rule: $\\frac{\\partial L}{\\partial w_1} = \\frac{\\partial L}{\\partial a}\\,\\frac{\\partial a}{\\partial z}\\,\\frac{\\partial z}{\\partial w_1}$ with\n\n- $\\frac{\\partial L}{\\partial a} = -(y - a)$\n- $\\frac{\\partial a}{\\partial z} = \\sigma(z)(1 - \\sigma(z)) = a(1 - a)$\n- $\\frac{\\partial z}{\\partial w_1} = x_1$\n\n$$\\frac{\\partial L}{\\partial w_1} = -(1 - 0.731059) \\cdot 0.731059 \\cdot (1 - 0.731059) \\cdot 1 = -0.268941 \\cdot 0.196612 = -0.052877$$\n\nWith the rounded hint $a \\approx 0.73$: $-(0.27)(0.73)(0.27) \\approx -0.0532$ (also accepted). The gradient is negative, so a gradient-descent step would **increase** $w_1$, pushing $a$ towards the label $y = 1$."
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "pca",
+        "statistics"
+      ],
+      "points": 4,
+      "text": "You are given a dataset $X$ and you have computed its covariance matrix $\\Sigma$:\n\n$$\\Sigma = \\begin{bmatrix} 5 & 2 \\\\ 2 & 2 \\end{bmatrix}$$\n\nYou are given the two eigenvectors of this matrix:\n\n- $v_1 = [0.89, 0.45]$ with eigenvalue $\\lambda_1 = 6$\n- $v_2 = [-0.45, 0.89]$ with eigenvalue $\\lambda_2 = 1$\n\nConsider a centered sample point $x = [2, 1]$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the total variance of the dataset.",
+          "numeric": [
+            {
+              "label": "Total variance",
+              "value": 7.0
+            }
+          ],
+          "solution": "The total variance is the sum of the variances of the features, i.e. the trace of $\\Sigma$, which also equals the sum of the eigenvalues:$$\\mathrm{tr}(\\Sigma) = 5 + 2 = 7 = \\lambda_1 + \\lambda_2 = 6 + 1$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the percentage of variance explained by the first Principal Component (PC1).",
+          "numeric": [
+            {
+              "label": "Variance explained by PC1",
+              "value": 85.714286,
+              "unit": "%"
+            }
+          ],
+          "solution": "$$\\frac{\\lambda_1}{\\lambda_1 + \\lambda_2} = \\frac{6}{7} = 0.857143 \\;\\Rightarrow\\; 85.71\\%$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Project the point $x$ onto the first principal component (PC1). (Compute the dot product $x \\cdot v_1$.)",
+          "numeric": [
+            {
+              "label": "Projection x · v₁",
+              "value": 2.23
+            }
+          ],
+          "solution": "$$x \\cdot v_1 = 2 \\cdot 0.89 + 1 \\cdot 0.45 = 1.78 + 0.45 = 2.23$$\n\n(With the exact unit eigenvector $v_1 = [2, 1]/\\sqrt{5}$ the projection is $\\sqrt{5} \\approx 2.236$: same result within rounding. Note that $x = [2, 1]$ is parallel to $v_1$, so its projection on PC2 is $\\approx 0$.)"
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "decision-trees"
+      ],
+      "points": 4,
+      "text": "You have a node in a Decision Tree containing 8 samples:\n\n- 2 samples of Class A\n- 6 samples of Class B",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the Gini Impurity of this node. Formula: $I_G = 1 - \\sum (p_i)^2$.",
+          "numeric": [
+            {
+              "label": "Gini impurity",
+              "value": 0.375
+            }
+          ],
+          "solution": "$p_A = 2/8 = 0.25$, $p_B = 6/8 = 0.75$.$$I_G = 1 - (0.25^2 + 0.75^2) = 1 - (0.0625 + 0.5625) = 0.375$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the Entropy of this node. Formula: $H = -\\sum p_i \\log_2(p_i)$. (Hint: $\\log_2(0.25) = -2$, $\\log_2(0.75) \\approx -0.41$.)",
+          "numeric": [
+            {
+              "label": "Entropy (bits)",
+              "value": 0.811278
+            }
+          ],
+          "solution": "$$H = -(0.25 \\log_2 0.25 + 0.75 \\log_2 0.75) = -(0.25 \\cdot (-2) + 0.75 \\cdot (-0.415)) = 0.5 + 0.311 = 0.811$$\n\nWith the rounded hint $\\log_2(0.75) \\approx -0.41$ you get $0.5 + 0.3075 = 0.8075$ (also accepted)."
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "models",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "Consider a **weighted** k-NN regression problem with $k = 3$. You want to predict the value for a query point $x_q$. The 3 nearest neighbours are:\n\n- Neighbour 1: distance $d_1 = 2$, value $y_1 = 10$\n- Neighbour 2: distance $d_2 = 4$, value $y_2 = 20$\n- Neighbour 3: distance $d_3 = 4$, value $y_3 = 8$\n\nThe weighting scheme is inverse distance: $w_i = \\dfrac{1}{d_i}$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the weights $w_1, w_2, w_3$.",
+          "numeric": [
+            {
+              "label": "w₁",
+              "value": 0.5
+            },
+            {
+              "label": "w₂",
+              "value": 0.25
+            },
+            {
+              "label": "w₃",
+              "value": 0.25
+            }
+          ],
+          "solution": "$w_1 = 1/2 = 0.5$, $w_2 = 1/4 = 0.25$, $w_3 = 1/4 = 0.25$. The closest neighbour gets twice the weight of the other two."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the weighted average prediction: $\\hat y = \\dfrac{\\sum w_i y_i}{\\sum w_i}$.",
+          "numeric": [
+            {
+              "label": "ŷ",
+              "value": 12.0
+            }
+          ],
+          "solution": "$$\\hat y = \\frac{\\sum_i w_i y_i}{\\sum_i w_i} = \\frac{0.5 \\cdot 10 + 0.25 \\cdot 20 + 0.25 \\cdot 8}{0.5 + 0.25 + 0.25} = \\frac{5 + 5 + 2}{1} = 12$$\n\n(For comparison, the unweighted 3-NN mean would be $38/3 \\approx 12.67$.)"
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "Given the following confusion matrix for a 3-class problem (A, B, C):\n\n| | Pred A | Pred B | Pred C |\n|---|---:|---:|---:|\n| **True A** | 50 | 5 | 5 |\n| **True B** | 10 | 80 | 10 |\n| **True C** | 0 | 20 | 20 |",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the Recall for Class C.",
+          "numeric": [
+            {
+              "label": "Recall (C)",
+              "value": 0.5
+            }
+          ],
+          "solution": "Recall uses the **row** of the true class: $R_C = \\frac{TP_C}{TP_C + FN_C} = \\frac{20}{0 + 20 + 20} = \\frac{20}{40} = 0.5$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the Precision for Class A.",
+          "numeric": [
+            {
+              "label": "Precision (A)",
+              "value": 0.833333
+            }
+          ],
+          "solution": "Precision uses the **column** of the predicted class: $P_A = \\frac{TP_A}{TP_A + FP_A} = \\frac{50}{50 + 10 + 0} = \\frac{50}{60} = 0.8333$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the overall Accuracy.",
+          "numeric": [
+            {
+              "label": "Accuracy",
+              "value": 0.75
+            }
+          ],
+          "solution": "Accuracy = diagonal / total: $\\frac{50 + 80 + 20}{60 + 100 + 40} = \\frac{150}{200} = 0.75$"
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 2,
+      "text": "You are applying DBSCAN with parameters $\\epsilon = 2$ (radius) and $MinPts = 3$. Points (1D): $P_1 = 1$, $P_2 = 2$, $P_3 = 3$, $P_4 = 10$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Identify the neighbours of $P_2$ within radius $\\epsilon$ (include $P_2$ itself).",
+          "solution": "Distances from $P_2 = 2$: $|1 - 2| = 1$, $|2 - 2| = 0$, $|3 - 2| = 1$, $|10 - 2| = 8$. Those $\\le \\epsilon = 2$ are $P_1$, $P_2$, $P_3$:$$N_\\epsilon(P_2) = \\{P_1, P_2, P_3\\}$$"
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Is $P_2$ a Core Point? Explain why.",
+          "solution": "**Yes.** Its $\\epsilon$-neighbourhood contains 3 points (itself included), which is $\\ge MinPts = 3$."
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Is $P_4$ a Core Point, Border Point, or Noise?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Core Point"
+            },
+            {
+              "id": "b",
+              "text": "Border Point"
+            },
+            {
+              "id": "c",
+              "text": "Noise"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "**Noise.** $N_\\epsilon(P_4) = \\{P_4\\}$ (the closest point, $P_3$, is at distance 7 > 2): only 1 point < 3, so it is not a core point. It is not within $\\epsilon$ of any core point ($P_1, P_2, P_3$ are the core points, all at distance $\\ge 7$), so it is not a border point either. Final result: one cluster $\\{P_1, P_2, P_3\\}$ and $P_4$ is noise."
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 2 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "numpy"
+      ],
+      "points": 3,
+      "text": "Analyse the following Python code snippet using NumPy.\n\n```python\nimport numpy as np\n\n# Array A: shape (3, 1)\nA = np.array([[1],\n              [2],\n              [3]])\n\n# Array B: shape (3,)\nB = np.array([10, 20, 30])\n\n# Operation\nC = A + B\n\nprint(C.shape)\nprint(C)\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "What is the output of `print(C.shape)`? (Consider broadcasting rules.)",
+          "solution": "**`(3, 3)`**\n\nBroadcasting aligns the shapes from the right: `A` is `(3, 1)`, `B` `(3,)` is treated as `(1, 3)`. In each dimension the sizes are equal or one of them is 1, so the result has shape `(max(3,1), max(1,3)) = (3, 3)`: `A` is repeated along the columns and `B` along the rows. (Checked by running the code.)"
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Write the content of the matrix `C`.",
+          "solution": "Element $(i, j)$ is `A[i, 0] + B[j]`:\n\n```\n[[11 21 31]\n [12 22 32]\n [13 23 33]]\n```"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "If we computed `D = A * B` (element-wise multiplication with broadcasting), what would be the value in the last row, last column?",
+          "numeric": [
+            {
+              "label": "D[-1, -1]",
+              "value": 90.0
+            }
+          ],
+          "solution": "`D = A * B` broadcasts in the same way, so `D[i, j] = A[i, 0] * B[j]`. The last row, last column is $3 \\cdot 30 = 90$. Full matrix: `[[10 20 30] [20 40 60] [30 60 90]]` (checked by running the code)."
+        }
+      ],
+      "source": "ML4N Simulation G, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    }
+  ]
+}

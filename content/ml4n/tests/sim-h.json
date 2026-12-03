@@ -1,0 +1,597 @@
+{
+  "id": "sim-h",
+  "kind": "practice",
+  "title": "ML4N Simulation H (Algorithmic Hard)",
+  "duration_min": 90,
+  "total_points": 36,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "pca",
+        "models",
+        "neural-networks",
+        "clustering",
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "In PCA, the eigenvector corresponding to the smallest eigenvalue represents the direction of maximum variance.",
+              "answer": false,
+              "explanation": "The eigenvalue is the variance along its eigenvector: the direction of **maximum** variance is the eigenvector of the **largest** eigenvalue (PC1). The smallest eigenvalue gives the direction of minimum variance."
+            },
+            {
+              "text": "A Support Vector Machine (SVM) with a very large parameter C behaves as a \"Hard Margin\" classifier, strictly penalizing misclassifications.",
+              "answer": true,
+              "explanation": "$C$ weighs the slack (hinge) term against the margin. As $C \\to \\infty$ any margin violation costs too much and the soft-margin SVM approaches the hard-margin one."
+            },
+            {
+              "text": "In a Neural Network, the gradient of the loss with respect to a weight in the first layer depends on the weights of the subsequent layers (Chain Rule).",
+              "answer": true,
+              "explanation": "Backpropagation multiplies the local derivatives of all later layers, e.g. $\\frac{\\partial L}{\\partial w_1} = \\frac{\\partial L}{\\partial \\hat y}\\, w_2\\, S'(z_1)\\, x$ contains $w_2$."
+            },
+            {
+              "text": "The Silhouette Score is an external evaluation metric that requires ground truth labels to be computed.",
+              "answer": false,
+              "explanation": "The silhouette $s(i) = \\frac{b(i) - a(i)}{\\max(a(i), b(i))}$ uses only distances and the cluster assignment: it is an **internal** metric, no ground truth is needed."
+            },
+            {
+              "text": "If the Area Under the ROC Curve (AUC) is 0.5, the model performs no better than random guessing.",
+              "answer": true,
+              "explanation": "AUC is the probability that a random positive gets a higher score than a random negative; 0.5 is what a random classifier achieves (the diagonal of the ROC plot)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "gradient-descent",
+        "clustering",
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Ridge Regression (L2 regularization) admits a closed-form solution involving matrix inversion: $w = (X^T X + \\lambda I)^{-1} X^T y$.",
+              "answer": true,
+              "explanation": "Setting the gradient of $\\|y - Xw\\|^2 + \\lambda \\|w\\|^2$ to zero gives $(X^T X + \\lambda I) w = X^T y$; for $\\lambda > 0$ the matrix is always invertible."
+            },
+            {
+              "text": "Stochastic Gradient Descent (SGD) guarantees that the loss function decreases at every single iteration step.",
+              "answer": false,
+              "explanation": "Each SGD step uses the gradient of one sample (or a mini-batch), a noisy estimate of the full gradient: the total loss can go up at some steps. It decreases only on average."
+            },
+            {
+              "text": "In K-Means, the objective function (Sum of Squared Errors) is convex, ensuring that the algorithm always converges to the global minimum.",
+              "answer": false,
+              "explanation": "The SSE is **not** convex in the joint (assignment, centroid) variables. K-Means always converges, but to a **local** minimum that depends on the initialisation; that is why it is run with several restarts (e.g. `n_init`) and k-means++."
+            },
+            {
+              "text": "The derivative of the Sigmoid function $\\sigma(z)$ can be expressed in terms of itself: $\\sigma'(z) = \\sigma(z)(1 - \\sigma(z))$.",
+              "answer": true,
+              "explanation": "$\\sigma'(z) = \\frac{e^{-z}}{(1 + e^{-z})^2} = \\frac{1}{1 + e^{-z}} \\cdot \\frac{e^{-z}}{1 + e^{-z}} = \\sigma(z)(1 - \\sigma(z))$."
+            },
+            {
+              "text": "Boosting techniques (e.g., AdaBoost) train models sequentially, where each new model focuses on the errors made by previous ones.",
+              "answer": true,
+              "explanation": "AdaBoost increases the weights of misclassified samples after each round, so the next weak learner concentrates on them (gradient boosting fits the residuals)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "clustering",
+        "decision-trees",
+        "data-split",
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The \"Kernel Trick\" computes the dot product of data in a high-dimensional space without explicitly transforming the feature vectors.",
+              "answer": true,
+              "explanation": "$k(\\mathbf{x}, \\mathbf{x}') = \\phi(\\mathbf{x})^\\top \\phi(\\mathbf{x}')$ is computed directly from $\\mathbf{x}, \\mathbf{x}'$; $\\phi$ is never evaluated."
+            },
+            {
+              "text": "DBSCAN is a density-based algorithm that is robust to outliers (noise points).",
+              "answer": true,
+              "explanation": "Points that are neither core nor within $\\epsilon$ of a core point are labelled **noise** and are not forced into any cluster."
+            },
+            {
+              "text": "In a Decision Tree, a split is chosen to maximize the Entropy of the child nodes.",
+              "answer": false,
+              "explanation": "The split **minimises** the (weighted) entropy/impurity of the children, i.e. it maximises the information gain $H(\\text{parent}) - \\sum_k \\frac{n_k}{n} H(\\text{child}_k)$."
+            },
+            {
+              "text": "Leave-One-Out Cross-Validation (LOOCV) is a specific case of K-Fold Cross-Validation where K equals the number of samples N.",
+              "answer": true,
+              "explanation": "With $K = N$ each fold contains exactly one sample, which is LOOCV."
+            },
+            {
+              "text": "Recall is defined as the ratio of True Positives to the total number of Predicted Positives ($TP/(TP+FP)$).",
+              "answer": false,
+              "explanation": "$TP/(TP+FP)$ is **Precision**. Recall is $TP/(TP+FN)$: true positives over all **actual** positives."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "pca",
+        "statistics"
+      ],
+      "points": 5,
+      "text": "**PCA from scratch.** Consider a centred dataset $X$ (the mean is already 0) with 2 samples and 2 features:\n\n$$X = \\begin{bmatrix} 2 & 1 \\\\ -2 & -1 \\end{bmatrix}$$\n\n(Rows are samples, columns are features.)",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the covariance matrix $C = \\frac{1}{n-1} X^T X$. (Note: $n = 2$, so $\\frac{1}{n-1} = 1$.)",
+          "numeric": [
+            {
+              "label": "C₁₁",
+              "value": 8.0
+            },
+            {
+              "label": "C₁₂ = C₂₁",
+              "value": 4.0
+            },
+            {
+              "label": "C₂₂",
+              "value": 2.0
+            }
+          ],
+          "solution": "$$C = \\frac{1}{n-1} X^T X = \\begin{bmatrix} 2 & -2 \\\\ 1 & -1 \\end{bmatrix}\\begin{bmatrix} 2 & 1 \\\\ -2 & -1 \\end{bmatrix} = \\begin{bmatrix} 4 + 4 & 2 + 2 \\\\ 2 + 2 & 1 + 1 \\end{bmatrix} = \\begin{bmatrix} 8 & 4 \\\\ 4 & 2 \\end{bmatrix}$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Find the eigenvalues of $C$ by solving the characteristic equation $\\det(C - \\lambda I) = 0$.",
+          "numeric": [
+            {
+              "label": "λ₁ (largest)",
+              "value": 10.0
+            },
+            {
+              "label": "λ₂ (smallest)",
+              "value": 0.0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "$$\\det(C - \\lambda I) = (8 - \\lambda)(2 - \\lambda) - 4 \\cdot 4 = \\lambda^2 - 10\\lambda + 16 - 16 = \\lambda(\\lambda - 10) = 0$$\n\n$$\\lambda_1 = 10, \\qquad \\lambda_2 = 0$$\n\n$\\lambda_2 = 0$ makes sense: the two samples are opposite points on one line, so all the variance lies along a single direction."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Find the eigenvector $v_1$ corresponding to the largest eigenvalue. (Normalise it so that $\\|v_1\\| = 1$.)",
+          "numeric": [
+            {
+              "label": "v₁ first component",
+              "value": 0.894427,
+              "accept": [
+                -0.894427
+              ]
+            },
+            {
+              "label": "v₁ second component",
+              "value": 0.447214,
+              "accept": [
+                -0.447214
+              ]
+            }
+          ],
+          "solution": "$(C - 10 I) v = 0$:\n$$\\begin{bmatrix} -2 & 4 \\\\ 4 & -8 \\end{bmatrix}\\begin{bmatrix} a \\\\ b \\end{bmatrix} = 0 \\;\\Rightarrow\\; -2a + 4b = 0 \\;\\Rightarrow\\; a = 2b$$\n\nSo $v_1 \\propto [2, 1]$. Normalising, $\\|[2, 1]\\| = \\sqrt{5}$:\n$$v_1 = \\frac{1}{\\sqrt 5}[2, 1] \\approx [0.894, 0.447]$$\n\n($-v_1 = [-0.894, -0.447]$ is an equally valid unit eigenvector; the expected values use the sign with positive components.)"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Project the first sample $x^{(1)} = [2, 1]$ onto the first principal component $v_1$.",
+          "numeric": [
+            {
+              "label": "Projection x⁽¹⁾ · v₁",
+              "value": 2.236068,
+              "accept": [
+                -2.236068
+              ]
+            }
+          ],
+          "solution": "$$z_1 = x^{(1)} \\cdot v_1 = \\frac{2 \\cdot 2 + 1 \\cdot 1}{\\sqrt 5} = \\frac{5}{\\sqrt 5} = \\sqrt 5 \\approx 2.236$$\n\n(With $-v_1$ the projection is $-\\sqrt 5$.) Since $x^{(1)}$ lies exactly along $v_1$, its projection length equals its norm $\\|x^{(1)}\\| = \\sqrt 5$."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the parts. Parts 3 and 4: the sign of the eigenvector is a free choice; the numeric answers use the positive-component convention (v1 = [0.894, 0.447], projection +2.236). A student choosing -v1 is marked wrong by the checker: consider turning these into open parts if this is a problem. Also accepted (accept): eigenvector with the opposite sign."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "gradient-descent",
+        "empirical-risk"
+      ],
+      "points": 5,
+      "text": "**Neural network backpropagation.** Consider a simple network: input $x$ → hidden node $h$ (ReLU) → output node $\\hat y$ (linear).\n\n$$z_1 = w_1 \\cdot x \\qquad h = \\mathrm{ReLU}(z_1) = \\max(0, z_1) \\qquad \\hat y = w_2 \\cdot h$$\n\nLoss function: $L = \\frac{1}{2}(y - \\hat y)^2$.\n\nInitial values: $x = 2$, $y = 1$, $w_1 = 1$, $w_2 = 0.5$. Learning rate $\\eta = 0.1$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Forward pass: compute $z_1$, $h$, $\\hat y$ and the loss $L$.",
+          "numeric": [
+            {
+              "label": "z₁",
+              "value": 2.0
+            },
+            {
+              "label": "h",
+              "value": 2.0
+            },
+            {
+              "label": "ŷ",
+              "value": 1.0
+            },
+            {
+              "label": "L",
+              "value": 0.0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "- $z_1 = w_1 x = 1 \\cdot 2 = 2$\n- $h = \\max(0, 2) = 2$\n- $\\hat y = w_2 h = 0.5 \\cdot 2 = 1$\n- $L = \\frac{1}{2}(1 - 1)^2 = 0$\n\nThe prediction is already exact."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Backward pass: compute the gradient with respect to $w_2$ ($\\frac{\\partial L}{\\partial w_2}$).",
+          "numeric": [
+            {
+              "label": "∂L/∂w₂",
+              "value": 0.0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "$$\\frac{\\partial L}{\\partial w_2} = \\frac{\\partial L}{\\partial \\hat y}\\,\\frac{\\partial \\hat y}{\\partial w_2} = -(y - \\hat y) \\cdot h = -(1 - 1) \\cdot 2 = 0$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Backward pass: compute the gradient with respect to $w_1$ ($\\frac{\\partial L}{\\partial w_1}$). (Use the chain rule: $\\frac{\\partial L}{\\partial w_1} = \\frac{\\partial L}{\\partial \\hat y} \\cdot \\frac{\\partial \\hat y}{\\partial h} \\cdot \\frac{\\partial h}{\\partial z_1} \\cdot \\frac{\\partial z_1}{\\partial w_1}$.)",
+          "numeric": [
+            {
+              "label": "∂L/∂w₁",
+              "value": 0.0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "$$\\frac{\\partial L}{\\partial w_1} = \\underbrace{-(y - \\hat y)}_{\\partial L/\\partial \\hat y = 0} \\cdot \\underbrace{w_2}_{\\partial \\hat y/\\partial h = 0.5} \\cdot \\underbrace{1}_{\\partial h/\\partial z_1,\\ z_1 > 0} \\cdot \\underbrace{x}_{\\partial z_1/\\partial w_1 = 2} = 0 \\cdot 0.5 \\cdot 1 \\cdot 2 = 0$$\n\nIn general $\\frac{\\partial L}{\\partial w_1} = -(y - \\hat y)\\, w_2\\, \\mathbb{1}[z_1 > 0]\\, x$."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Update the weight $w_1$ using Gradient Descent.",
+          "numeric": [
+            {
+              "label": "Updated w₁",
+              "value": 1.0
+            }
+          ],
+          "solution": "$$w_1 \\leftarrow w_1 - \\eta \\frac{\\partial L}{\\partial w_1} = 1 - 0.1 \\cdot 0 = 1$$\n\nThe weight does not change: the loss is already 0 (global minimum), so the gradient vanishes."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the parts. With the given values the prediction is already exact (y_hat = y = 1), so the loss and every gradient are 0 and w1 does not change. Probably not what the author intended, but it is what the numbers give (checked in Python). Numeric fields with value 0 have abs_tol 0.001."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 4,
+      "text": "**ROC curve construction.** You have the following predictions (probabilities of the positive class) and true labels:\n\n| ID | Prob(+) | True label |\n|:---:|---:|:---:|\n| A | 0.9 | Pos (+) |\n| B | 0.6 | Neg (−) |\n| C | 0.4 | Pos (+) |\n| D | 0.1 | Neg (−) |\n\nYou must compute the points of the ROC curve. Recall: $TPR = TP / P_{total}$, $FPR = FP / N_{total}$ ($P_{total} = 2$, $N_{total} = 2$).\n\n*A sample is predicted positive when its probability is $\\ge$ the threshold (no probability equals a threshold here, so $\\ge$ and $>$ give the same result).*",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Threshold = 0.8. Calculate TP, FP, TPR, FPR.",
+          "numeric": [
+            {
+              "label": "TP",
+              "value": 1.0
+            },
+            {
+              "label": "FP",
+              "value": 0.0,
+              "abs_tol": 0.01
+            },
+            {
+              "label": "TPR",
+              "value": 0.5
+            },
+            {
+              "label": "FPR",
+              "value": 0.0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "Predicted positive: only A (0.9). A is a true positive → $TP = 1$, $FP = 0$. $TPR = 1/2 = 0.5$, $FPR = 0/2 = 0$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Threshold = 0.5. Calculate TP, FP, TPR, FPR.",
+          "numeric": [
+            {
+              "label": "TP",
+              "value": 1.0
+            },
+            {
+              "label": "FP",
+              "value": 1.0
+            },
+            {
+              "label": "TPR",
+              "value": 0.5
+            },
+            {
+              "label": "FPR",
+              "value": 0.5
+            }
+          ],
+          "solution": "Predicted positive: A (0.9) and B (0.6). A is positive, B is negative → $TP = 1$, $FP = 1$. $TPR = 0.5$, $FPR = 0.5$."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Threshold = 0.2. Calculate TP, FP, TPR, FPR.",
+          "numeric": [
+            {
+              "label": "TP",
+              "value": 2.0
+            },
+            {
+              "label": "FP",
+              "value": 1.0
+            },
+            {
+              "label": "TPR",
+              "value": 1.0
+            },
+            {
+              "label": "FPR",
+              "value": 0.5
+            }
+          ],
+          "solution": "Predicted positive: A, B, C. A and C are positive, B is negative → $TP = 2$, $FP = 1$. $TPR = 2/2 = 1$, $FPR = 0.5$."
+        },
+        {
+          "label": "4",
+          "type": "open",
+          "text": "Sketch the ROC curve roughly or list the coordinates $(FPR, TPR)$.",
+          "solution": "Adding the two extreme thresholds (threshold > 0.9: nothing positive → $(0, 0)$; threshold ≤ 0.1: everything positive → $(1, 1)$), the ROC points are:\n\n$$(0, 0) \\to (0, 0.5) \\to (0.5, 0.5) \\to (0.5, 1) \\to (1, 1)$$\n\n| Threshold | FPR | TPR |\n|---|---:|---:|\n| > 0.9 | 0 | 0 |\n| 0.8 | 0 | 0.5 |\n| 0.5 | 0.5 | 0.5 |\n| 0.2 | 0.5 | 1 |\n| ≤ 0.1 | 1 | 1 |\n\nThe curve is a staircase: up, right, up, right. It lies above the diagonal; its area is $AUC = 0.5 \\cdot 0.5 + 0.5 \\cdot 1 = 0.75$ (3 of the 4 positive–negative pairs are ranked correctly; only (B, C) is swapped)."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "models"
+      ],
+      "points": 4,
+      "text": "**SVM application.** You are given a Support Vector Machine model. The optimal weight vector $\\mathbf{w}$ is a linear combination of the support vectors:\n\n$$\\mathbf{w} = \\sum_i \\alpha_i y_i \\mathbf{x}_i$$\n\nGiven two support vectors:\n\n- $\\mathbf{x}_1 = [1, 0]$, $y_1 = +1$, $\\alpha_1 = 0.5$\n- $\\mathbf{x}_2 = [3, 0]$, $y_2 = -1$, $\\alpha_2 = 0.5$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the weight vector $\\mathbf{w} = \\alpha_1 y_1 \\mathbf{x}_1 + \\alpha_2 y_2 \\mathbf{x}_2$.",
+          "numeric": [
+            {
+              "label": "w first component",
+              "value": -1.0
+            },
+            {
+              "label": "w second component",
+              "value": 0.0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "$$\\mathbf{w} = 0.5 \\cdot (+1) \\cdot [1, 0] + 0.5 \\cdot (-1) \\cdot [3, 0] = [0.5, 0] - [1.5, 0] = [-1, 0]$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Given that for the support vector $\\mathbf{x}_1$ the condition $y_1(\\mathbf{w} \\cdot \\mathbf{x}_1 + b) = 1$ holds (boundary condition), calculate the bias $b$.",
+          "numeric": [
+            {
+              "label": "b",
+              "value": 2.0
+            }
+          ],
+          "solution": "$$y_1(\\mathbf{w} \\cdot \\mathbf{x}_1 + b) = 1 \\;\\Rightarrow\\; (+1)(-1 \\cdot 1 + 0 \\cdot 0 + b) = 1 \\;\\Rightarrow\\; b - 1 = 1 \\;\\Rightarrow\\; b = 2$$\n\nCheck with the other support vector: $y_2(\\mathbf{w} \\cdot \\mathbf{x}_2 + b) = (-1)(-3 + 2) = 1$ ✓."
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Write the final decision function $h(\\mathbf{x}) = \\mathrm{sign}(\\mathbf{w} \\cdot \\mathbf{x} + b)$.",
+          "solution": "$$h(\\mathbf{x}) = \\mathrm{sign}(-x_1 + 2)$$\n\n(equivalently $\\mathrm{sign}(2 - x_1)$). The decision boundary is the vertical line $x_1 = 2$, halfway between the two support vectors: points with $x_1 < 2$ are classified $+1$, points with $x_1 > 2$ are classified $-1$. Check: $h(\\mathbf{x}_1) = \\mathrm{sign}(1) = +1$, $h(\\mathbf{x}_2) = \\mathrm{sign}(-1) = -1$. The margin width is $2/\\|\\mathbf{w}\\| = 2$."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "clustering"
+      ],
+      "points": 3,
+      "text": "**Clustering evaluation.** You have performed K-Means ($K = 2$) on 1D points. Final cluster assignments:\n\n- Cluster 1: points $\\{2, 4\\}$ (centroid $\\mu_1 = 3$)\n- Cluster 2: points $\\{10, 12\\}$ (centroid $\\mu_2 = 11$)",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the Sum of Squared Errors (SSE), also known as Inertia or WCSS: $SSE = \\sum_{x \\in C_1} (x - \\mu_1)^2 + \\sum_{x \\in C_2} (x - \\mu_2)^2$.",
+          "numeric": [
+            {
+              "label": "SSE",
+              "value": 4.0
+            }
+          ],
+          "solution": "$$SSE = (2-3)^2 + (4-3)^2 + (10-11)^2 + (12-11)^2 = 1 + 1 + 1 + 1 = 4$$"
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "If we added a third cluster, would the SSE increase, decrease, or stay the same?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Increase"
+            },
+            {
+              "id": "b",
+              "text": "Decrease"
+            },
+            {
+              "id": "c",
+              "text": "Stay the same"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "**Decrease.** With more clusters every point can be closer to its centroid: the optimal SSE is non-increasing in $K$ (it reaches 0 when $K = n$). Here, e.g., splitting $\\{10, 12\\}$ into $\\{10\\}$ and $\\{12\\}$ gives $SSE = 1 + 1 + 0 + 0 = 2 < 4$ (this is the best 3-cluster solution, checked by enumerating all partitions). This is why SSE alone cannot choose $K$ and the elbow method is used."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts. Part 2: 'decrease' assumes the optimal (or a reasonable) 3-cluster solution; a badly initialised K-Means run could in principle give a worse SSE."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "Consider the F1-Score, with Precision $P = 0.5$ and Recall $R = 1.0$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the F1-Score.",
+          "numeric": [
+            {
+              "label": "F1",
+              "value": 0.666667
+            }
+          ],
+          "solution": "$$F_1 = \\frac{2PR}{P + R} = \\frac{2 \\cdot 0.5 \\cdot 1}{0.5 + 1} = \\frac{1}{1.5} = 0.6667$$ Note that it is below the arithmetic mean (0.75): the harmonic mean is pulled towards the smaller value."
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Explain the trade-off: what does a Recall of 1.0 imply about the False Negatives?",
+          "solution": "$R = \\frac{TP}{TP + FN} = 1 \\Rightarrow FN = 0$: **no positive sample is missed**; every actual positive is predicted positive. Recall 1.0 is easy to reach by predicting (almost) everything as positive, which is paid for in precision: that is the precision–recall trade-off."
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "What does a Precision of 0.5 imply about the False Positives (relative to True Positives)?",
+          "solution": "$P = \\frac{TP}{TP + FP} = 0.5 \\Rightarrow TP = FP$: **as many false positives as true positives**; half of the samples predicted positive are actually negative."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "numpy",
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "Analyse the following Python/NumPy code snippet.\n\n```python\nimport numpy as np\n\n# X: (2 samples, 3 features)\nX = np.array([[1, 2, 3],\n              [4, 5, 6]])\n\n# Weights W: (3 features, 1 output)\nW = np.array([[0.1],\n              [0.2],\n              [0.3]])\n\n# Bias\nb = 1.0\n\n# Forward Pass\nZ = np.dot(X, W) + b\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "What is the shape of the resulting array `Z`?",
+          "solution": "**`(2, 1)`**: matrix product `(2, 3) @ (3, 1)` → `(2, 1)` (one output per sample). Adding the scalar `b` does not change the shape. (Checked by running the code.)"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the value of the first element of `Z` (corresponding to the first sample).",
+          "numeric": [
+            {
+              "label": "Z[0, 0]",
+              "value": 2.4
+            }
+          ],
+          "solution": "$$Z_{0} = 1 \\cdot 0.1 + 2 \\cdot 0.2 + 3 \\cdot 0.3 + 1.0 = 0.1 + 0.4 + 0.9 + 1.0 = 2.4$$ (Full result: `[[2.4], [4.2]]`.)"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "If we changed the code to `Z = X * W` (using the asterisk), would it work? Briefly explain why or why not in terms of array shapes.",
+          "solution": "**No, it raises an error.** `*` is the element-wise product with broadcasting, not the matrix product. Comparing the shapes from the right:\n\n- last dimension: `3` (X) vs `1` (W) → OK, W is stretched;\n- first dimension: `2` (X) vs `3` (W) → different and neither is 1 → **incompatible**.\n\nNumPy raises `ValueError: operands could not be broadcast together with shapes (2,3) (3,1)` (checked by running the code). For the linear layer you need `np.dot(X, W)` or `X @ W`."
+        }
+      ],
+      "source": "ML4N Simulation H, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    }
+  ]
+}

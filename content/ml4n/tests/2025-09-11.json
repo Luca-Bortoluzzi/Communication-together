@@ -1,0 +1,479 @@
+{
+  "id": "2025-09-11",
+  "kind": "official",
+  "title": "ML4N Exam – September 11, 2025",
+  "date": "2025-09-11",
+  "duration_min": 90,
+  "total_points": 32,
+  "source_pdf": "ML4N_exam_04_2025 (1).pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "data-features"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Feature selection involves choosing the most relevant features, while feature extraction transforms data into a new feature space.",
+              "answer": true,
+              "explanation": "Selection keeps a **subset** of the original features; extraction builds **new** features as functions of the original ones (e.g. PCA)."
+            },
+            {
+              "text": "Min-max scaling is more robust than Z-score normalization when dealing with outliers.",
+              "answer": false,
+              "explanation": "Min-max scaling uses the minimum and maximum, which are set by the outliers themselves: one extreme value squeezes all other values into a tiny range. Z-score (mean and standard deviation) is affected too, but less; neither is robust, and min-max is the worse of the two."
+            },
+            {
+              "text": "Principal Component Analysis (PCA) is a technique primarily used for feature selection rather than feature extraction.",
+              "answer": false,
+              "explanation": "PCA builds new features (linear combinations of all the original ones, the principal components): it is **feature extraction**."
+            },
+            {
+              "text": "Ordinal encoding is appropriate for categorical variables with an inherent order, such as education levels (e.g., High School < Bachelor’s < Master’s < PhD).",
+              "answer": true,
+              "explanation": "Ordinal encoding maps ordered categories to integers (0, 1, 2, 3) and preserves their order. For unordered categories one-hot encoding is preferred."
+            },
+            {
+              "text": "Log transformations can be used to reduce the impact of outliers.",
+              "answer": true,
+              "explanation": "$\\log$ compresses large values much more than small ones, reducing the skew of long-tailed features (e.g. traffic volumes) and the influence of extreme values."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "pca"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "PCA can be applied to both numerical and categorical data without any preprocessing.",
+              "answer": false,
+              "explanation": "PCA works on numerical vectors (covariance, eigenvectors). Categorical features must first be encoded, and features are usually centred/standardized."
+            },
+            {
+              "text": "In t-SNE, similar points in high-dimensional space are mapped close together in the lower-dimensional space.",
+              "answer": true,
+              "explanation": "t-SNE builds neighbour probabilities in the original space and finds a low-dimensional embedding with similar neighbour probabilities, so similar points stay close."
+            },
+            {
+              "text": "t-SNE is a dimensionality reduction technique that preserves global distances between points rather than local similarities.",
+              "answer": false,
+              "explanation": "It is the opposite: t-SNE preserves **local** neighbourhoods; distances between far-apart clusters in a t-SNE plot are not meaningful."
+            },
+            {
+              "text": "The first principal component in PCA captures the direction of maximum variance in the data.",
+              "answer": true,
+              "explanation": "PC1 is the eigenvector of the covariance matrix with the largest eigenvalue, i.e. the direction along which the projected data has maximum variance."
+            },
+            {
+              "text": "After PCA, the new axes of the data are the eigenvectors of the covariance matrix of the original dataset, if the data has zero mean.",
+              "answer": true,
+              "explanation": "The principal directions (new axes) are the eigenvectors of the covariance matrix. With zero-mean data the covariance matrix is simply $\\frac{1}{m}X^\\top X$ (or $\\frac{1}{m-1}X^\\top X$), and the projection $Xv$ gives the new coordinates directly."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5: the 'if the data has zero mean' condition is unusual (the covariance matrix already removes the mean). Answer True assumes the professor means that the projection onto the eigenvectors is the PCA transform once the data is centred. Please confirm."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "gradient-descent"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Stochastic gradient descent uses a random learning rate at each step.",
+              "answer": false,
+              "explanation": "What is random in SGD is the **sample / mini-batch** used to estimate the gradient at each step, not the learning rate."
+            },
+            {
+              "text": "Stochastic gradient descent uses a random learning rate at each epoch.",
+              "answer": false,
+              "explanation": "Same reason: the learning rate is a hyper-parameter (fixed or following a deterministic schedule), not drawn at random."
+            },
+            {
+              "text": "Each step of gradient descent finds an updated value of one or more hyper-parameters.",
+              "answer": false,
+              "explanation": "Each step updates the model **parameters** (weights): $w \\leftarrow w - \\eta \\nabla \\hat{R}(w)$. Hyper-parameters such as $\\eta$ are fixed before training."
+            },
+            {
+              "text": "Gradient descent guarantees finding the global minimum for all non-convex loss functions.",
+              "answer": false,
+              "explanation": "On a non-convex function gradient descent can get stuck in a local minimum or a saddle point; the guarantee holds (with suitable learning rate) only for convex functions."
+            },
+            {
+              "text": "If the learning rate is too large, the convergence of gradient descent may be very slow.",
+              "answer": false,
+              "explanation": "Very slow convergence is the symptom of a too **small** learning rate. A too **large** learning rate overshoots the minimum, causing oscillations or divergence."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5: answer False follows the standard course statement (too small learning rate → slow convergence; too large → oscillation/divergence). Oscillations with a large learning rate can also make convergence slow in practice, so the statement is arguable. Please confirm."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Random Forest reduces overfitting by averaging predictions over many decision trees.",
+              "answer": true,
+              "explanation": "Each tree is trained on a bootstrap sample with random feature subsets; averaging (or majority voting) over many decorrelated trees reduces the variance, hence overfitting."
+            },
+            {
+              "text": "Support Vector Machines find the decision boundary that maximizes the distance between the nearest points of each class and the boundary.",
+              "answer": true,
+              "explanation": "This is the **maximum-margin** principle: the SVM chooses the hyperplane with the largest margin to the closest points (support vectors)."
+            },
+            {
+              "text": "Linear regression can model non-linear relationships if sufficient training data is available.",
+              "answer": false,
+              "explanation": "More data does not change the hypothesis space: on the raw features linear regression can only represent linear functions. A non-linear relationship needs non-linear feature transformations (e.g. polynomial features), not more samples."
+            },
+            {
+              "text": "DBSCAN is a regressor model.",
+              "answer": false,
+              "explanation": "DBSCAN is a density-based **clustering** algorithm (unsupervised)."
+            },
+            {
+              "text": "Logistic regression minimizes the squared error loss.",
+              "answer": false,
+              "explanation": "Logistic regression minimizes the **logistic loss** (cross-entropy / log-loss), not the squared error."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "Statement 3: answer False assumes linear regression on the original features (no feature engineering). Please confirm."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "pca"
+      ],
+      "points": 5.5,
+      "text": "Consider the following dataset with 3 samples and 2 numerical features:\n\n- $a = (-1, -3)$\n- $b = (-1, 2)$\n- $c = (2, 4)$\n\n**Hint.** The eigenvectors and corresponding eigenvalues of three matrices $C$ are here reported for your convenience (values are approximated). Once you have identified the correct matrix that you need to use, you do **not** need to manually recompute its eigenvectors and eigenvalues.\n\n**Option 1**\n$$C = \\begin{bmatrix} 1 & 0.5 \\\\ 0.5 & -0.5 \\end{bmatrix}$$\n- Eigenvalues: $\\lambda_1 = 0.0$, $\\lambda_2 = 3.0$\n- Corresponding eigenvectors: $v_1 = (1, 0)$ and $v_2 = (0, 1)$\n\n**Option 2**\n$$C = \\begin{bmatrix} 3 & 4.5 \\\\ 4.5 & 13 \\end{bmatrix}$$\n- Eigenvalues: $\\lambda_1 = 1.3$, $\\lambda_2 = 14.7$\n- Corresponding eigenvectors: $v_1 = (-0.9, 0.4)$ and $v_2 = (0.4, 0.9)$\n\n**Option 3**\n$$C = \\begin{bmatrix} 2 & 1 \\\\ 1 & 2/3 \\end{bmatrix}$$\n- Eigenvalues: $\\lambda_1 = 2.5$, $\\lambda_2 = 0.1$\n- Corresponding eigenvectors: $v_1 = (0.9, 0.5)$ and $v_2 = (-0.5, 0.9)$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "text": "Compute the **first principal component** ($p = 1$) of the method **PCA** on the dataset. Which of the reported vectors is it?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Option 1, $v_1 = (1, 0)$"
+            },
+            {
+              "id": "b",
+              "text": "Option 1, $v_2 = (0, 1)$"
+            },
+            {
+              "id": "c",
+              "text": "Option 2, $v_1 = (-0.9, 0.4)$"
+            },
+            {
+              "id": "d",
+              "text": "Option 2, $v_2 = (0.4, 0.9)$"
+            },
+            {
+              "id": "e",
+              "text": "Option 3, $v_1 = (0.9, 0.5)$"
+            },
+            {
+              "id": "f",
+              "text": "Option 3, $v_2 = (-0.5, 0.9)$"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "solution": "**1. Centre the data.** Mean $\\mu = \\left(\\frac{-1-1+2}{3}, \\frac{-3+2+4}{3}\\right) = (0, 1)$. Centred samples: $\\tilde a = (-1, -4)$, $\\tilde b = (-1, 1)$, $\\tilde c = (2, 3)$.\n\n**2. Covariance matrix** (sample covariance, $\\frac{1}{m-1} = \\frac12$):\n- $C_{11} = \\frac{1 + 1 + 4}{2} = 3$\n- $C_{22} = \\frac{16 + 1 + 9}{2} = 13$\n- $C_{12} = \\frac{(-1)(-4) + (-1)(1) + (2)(3)}{2} = \\frac{9}{2} = 4.5$\n\n$$C = \\begin{bmatrix} 3 & 4.5 \\\\ 4.5 & 13 \\end{bmatrix} \\Rightarrow \\textbf{Option 2}$$\n\nWhy not the others (checked with `numpy.linalg.eigh`):\n- Option 1 has a negative diagonal entry ($-0.5$): a variance cannot be negative, so it is not a covariance matrix at all (its true eigenvalues are $-0.65$ and $1.15$, so the listed ones are not even correct).\n- Option 3 is a valid (positive semi-definite) matrix but it is not the covariance of this dataset (with $\\frac{1}{m}$ the covariance would be $\\begin{bmatrix} 2 & 3 \\\\ 3 & 8.67\\end{bmatrix}$, still not Option 3).\n\n**3. First principal component** = eigenvector of the **largest** eigenvalue. In Option 2 the largest is $\\lambda_2 = 14.7$, so\n$$\\text{PC}_1 = v_2 \\approx (0.4, 0.9)$$\n(exact: $(0.358, 0.934)$, $\\lambda = 14.727$). Note that $v_1$ is listed first but has the **smallest** eigenvalue. The sign is arbitrary: $(-0.4, -0.9)$ is equally correct."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Quantify the **explained variance** by the first principal component (explained percentage of total variance for the first component).",
+          "numeric": [
+            {
+              "label": "Explained variance of PC1",
+              "value": 91.875,
+              "unit": "%"
+            }
+          ],
+          "solution": "Explained variance ratio = largest eigenvalue / sum of eigenvalues:\n$$\\frac{\\lambda_{\\max}}{\\lambda_1 + \\lambda_2} = \\frac{14.7}{1.3 + 14.7} = \\frac{14.7}{16} \\approx 91.9\\%$$\nCheck: the sum of the eigenvalues equals the trace of $C$, $3 + 13 = 16$. With the exact eigenvalue $14.727$ the ratio is $92.0\\%$. The first component alone explains about 92% of the total variance."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "Compute the projection of the samples $a$ and $b$ (after centering them around the mean) along the first principal component of the new space.",
+          "numeric": [
+            {
+              "label": "Projection of a",
+              "value": -4.0,
+              "abs_tol": 0.15,
+              "accept": [
+                4.0
+              ]
+            },
+            {
+              "label": "Projection of b",
+              "value": 0.5,
+              "abs_tol": 0.1,
+              "accept": [
+                -0.5
+              ]
+            }
+          ],
+          "solution": "Project the **centred** samples on $\\text{PC}_1 = (0.4, 0.9)$ (dot product):\n\n- $\\tilde a = (-1, -4)$: $z_a = 0.4\\cdot(-1) + 0.9\\cdot(-4) = -0.4 - 3.6 = -4.0$\n- $\\tilde b = (-1, 1)$: $z_b = 0.4\\cdot(-1) + 0.9\\cdot 1 = -0.4 + 0.9 = 0.5$\n\nWith the exact unit eigenvector $(0.358, 0.934)$ the values are $z_a = -4.09$ and $z_b = 0.58$. If PC1 is taken with the opposite sign, both projections change sign."
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "Part A was turned into a single-choice question over the six eigenvectors printed in the PDF (the PDF asks to 'compute' PC1). Points are not split across parts in the PDF: split equally. Part B expects 91.875% from the rounded eigenvalues (exact 92.04%, within tolerance). Part C uses the rounded vector (0.4, 0.9) as the hint suggests; tolerances accept the exact values (-4.09, 0.58) but NOT the sign-flipped answer (4.0, -0.5), which is also correct — the admin may want to mention this. Option 1's printed eigenvalues (0, 3) do not match its matrix (true values -0.65, 1.15): the matrix is a deliberate distractor (not PSD). Also accepted (accept): projections with the opposite sign of the eigenvector (4.0, -0.5)."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "decision-trees",
+        "evaluation-metrics"
+      ],
+      "points": 6,
+      "text": "Consider a classification problem with classes $y \\in \\{a, b, c\\}$ and data points with two scalar numerical features $x_1$ and $x_2$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Draw a flowchart structure of a possible decision tree classifier hypothesis for classes $y$ in $\\{a,b,c\\}$ and data points with two scalar numerical features $x_1$ and $x_2$.",
+          "solution": "Any tree is accepted if each internal node tests one feature against a threshold and each leaf has a label in $\\{a, b, c\\}$ (all three classes should appear). Example (chosen after looking at the dataset of part C, so that it classifies it well):\n\n```text\n            [ x2 < -0.5 ? ]\n             yes /     \\ no\n               c     [ x1 > 50 ? ]\n                      yes /   \\ no\n                        c    [ x2 > 0.5 ? ]\n                              yes /   \\ no\n                                a       b\n```"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Draw the decision boundary of the decision tree classifier defined in PART A on a Cartesian plane. Specify the label value for each area.",
+          "solution": "Each split is an axis-parallel line, so the regions are rectangles. For the example tree:\n\n- horizontal line $x_2 = -0.5$: below it → **c**;\n- above it, vertical half-line $x_1 = 50$: to the right → **c**;\n- in the remaining region ($x_2 \\ge -0.5$, $x_1 \\le 50$), horizontal line $x_2 = 0.5$: above → **a**, between $-0.5$ and $0.5$ → **b**.\n\nThe drawing must show the lines with their threshold values and the label of each region."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Then, consider the following dataset:\n\n| $x_1$ | $x_2$ | $y$ |\n|---:|---:|:---:|\n| 1 | 1 | a |\n| -1 | 0 | b |\n| 100 | 3 | c |\n| -1 | 3 | a |\n| 0 | 0 | b |\n| -1 | -1 | c |\n\nWhat is the predicted label of the decision tree classifier defined at PART A for the data points in the dataset?",
+          "solution": "Follow the tree from the root for each sample. With the example tree:\n\n| $x_1$ | $x_2$ | $y$ | path | $\\hat y$ |\n|---:|---:|:---:|:---|:---:|\n| 1 | 1 | a | $x_2 \\ge -0.5$, $x_1 \\le 50$, $x_2 > 0.5$ | a |\n| -1 | 0 | b | $x_2 \\ge -0.5$, $x_1 \\le 50$, $x_2 \\le 0.5$ | b |\n| 100 | 3 | c | $x_2 \\ge -0.5$, $x_1 > 50$ | c |\n| -1 | 3 | a | $x_2 \\ge -0.5$, $x_1 \\le 50$, $x_2 > 0.5$ | a |\n| 0 | 0 | b | $x_2 \\ge -0.5$, $x_1 \\le 50$, $x_2 \\le 0.5$ | b |\n| -1 | -1 | c | $x_2 < -0.5$ | c |\n\nThe predictions depend on the tree you drew in part A; what is checked is that each sample is routed correctly through **your** tree."
+        },
+        {
+          "label": "D",
+          "type": "open",
+          "text": "Compute the recall of the decision tree classifier defined at PART A for class a and for class c on the dataset.",
+          "solution": "Recall of a class $=\\dfrac{TP}{TP + FN}$ = correctly predicted samples of that class / samples of that class.\n\nWith the example tree all samples are classified correctly:\n- class a: 2 samples, both predicted a → $R_a = 2/2 = 1$\n- class c: 2 samples, both predicted c → $R_c = 2/2 = 1$\n\nWith a different tree the values change. For instance the tree *\"if $x_2 > 0.5$ then a else b\"* predicts a, b, a, a, b, b: $R_a = 2/2 = 1$ but $R_c = 0/2 = 0$ (and it also never predicts c, so it does not satisfy part A)."
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "All four parts depend on the tree the student designs in part A, so they are open (self-assessed). Points are not split across parts in the PDF: split equally (1.5 each). Example tree verified with a short Python script."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "empirical-risk"
+      ],
+      "points": 3.5,
+      "text": "You are given the following dataset composed of samples with three features $x_1$, $x_2$, $x_3$, and a numerical label $y$:\n\n| $y$ | $x_1$ | $x_2$ | $x_3$ |\n|---:|---:|---:|---:|\n| 3 | 0 | 0 | 0 |\n| 4 | 0 | 2 | 2 |\n| 5 | -1 | 0 | 2 |\n| 10 | 5 | -1 | 5 |\n\n- You are solving a regression problem.\n- Consider the hypothesis space $\\hat{y} = h(x_1, x_2, x_3) = x_2 + w_1 + w_2 x_1^2$.\n- Consider the absolute error loss.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the **empirical risk minimization problem** for the dataset above.\n\n*Hint: it will be a function of the weights $w_1$ and $w_2$.*",
+          "solution": "Empirical risk = mean of the absolute errors over the $m = 4$ samples:\n$$\\hat R(w_1, w_2) = \\frac{1}{4}\\sum_{i=1}^{4} \\left| y^{(i)} - \\left(x_2^{(i)} + w_1 + w_2 \\left(x_1^{(i)}\\right)^2\\right) \\right|$$\n\nSubstituting the samples:\n$$\\hat R(w_1, w_2) = \\frac{1}{4}\\Big( |3 - w_1| + |4 - 2 - w_1| + |5 - w_1 - w_2| + |10 + 1 - w_1 - 25 w_2| \\Big)$$\n$$= \\frac{1}{4}\\Big( |3 - w_1| + |2 - w_1| + |5 - w_1 - w_2| + |11 - w_1 - 25 w_2| \\Big)$$\n\nERM problem:\n$$\\min_{w_1, w_2 \\in \\mathbb{R}} \\hat R(w_1, w_2)$$\n\n($x_3$ does not appear in the hypothesis, so it plays no role.)"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Consider as weights $(w_1, w_2)$ the couple $(0, 0)$ and the couple $(1, 1)$. Which of the two possibilities leads to a better hypothesis according to the empirical risk minimization problem defined in PART A? Compute the empirical risk of both.",
+          "numeric": [
+            {
+              "label": "Empirical risk for (0,0)",
+              "value": 5.25,
+              "accept": [
+                21
+              ]
+            },
+            {
+              "label": "Empirical risk for (1,1)",
+              "value": 5.25,
+              "accept": [
+                21
+              ]
+            }
+          ],
+          "solution": "**$(w_1, w_2) = (0, 0)$**: $\\hat y = x_2 = (0, 2, 0, -1)$, absolute errors $|y - \\hat y| = (3, 2, 5, 11)$:\n$$\\hat R(0,0) = \\frac{3 + 2 + 5 + 11}{4} = \\frac{21}{4} = 5.25$$\n\n**$(w_1, w_2) = (1, 1)$**: $\\hat y = x_2 + 1 + x_1^2 = (1, 3, 2, 25)$, absolute errors $(2, 1, 3, 15)$:\n$$\\hat R(1,1) = \\frac{2 + 1 + 3 + 15}{4} = \\frac{21}{4} = 5.25$$\n\nThe two empirical risks are **equal**: according to ERM with the absolute error loss **neither couple is better**, they are equivalent. $(1,1)$ is better on the first three samples, but it makes a much larger error on the last one ($x_1 = 5$, so $w_2 x_1^2 = 25$), which compensates exactly.\n\n(If the sum is used instead of the mean, both risks are 21: the conclusion is the same.)"
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "Part B is a TIE: both couples give empirical risk 5.25 (sum 21), verified with NumPy. Please double-check the transcription of the dataset (y = 3, 4, 5, 10; x1 = 0, 0, -1, 5; x2 = 0, 2, 0, -1; x3 = 0, 2, 2, 5) — it is clearly legible, so the tie seems intentional. Part B text was extended with 'Compute the empirical risk of both' to make it numeric; a student who uses the sum (21) will be marked wrong by the checker. Points are not split in the PDF: split equally. Also accepted (accept): empirical risk as a sum (21)."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "numpy"
+      ],
+      "points": 2,
+      "text": "Consider the following snippet of Python code:\n\n```python\nimport numpy as np\na = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nb = np.array([[10, 20, 30]])\nc = a + b\nprint(c)\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "text": "What is the output of the print statement at line 5? There is only one correct answer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "`225`"
+            },
+            {
+              "id": "b",
+              "text": "`[42, 75, 108]`"
+            },
+            {
+              "id": "c",
+              "text": "`[[11 22 33], [14 25 36], [17 28 39]]`"
+            },
+            {
+              "id": "d",
+              "text": "`[[11, 12], [23, 24], [35, 36]]`"
+            },
+            {
+              "id": "e",
+              "text": "`[[11, 23, 35], [12, 24, 36]]`"
+            },
+            {
+              "id": "f",
+              "text": "None of the above"
+            },
+            {
+              "id": "g",
+              "text": "An error occurs"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "`a` has shape `(3, 3)` and `b` has shape `(1, 3)`. Broadcasting stretches the single row of `b` over the 3 rows of `a`, so `[10, 20, 30]` is added to every row:\n\n```text\n[[11 22 33]\n [14 25 36]\n [17 28 39]]\n```\n\nThis is option **c** (NumPy prints rows on separate lines and without commas). (Checked by running the code.)"
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 8",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 3,
+      "text": "You are given the following snippet of Python code:\n\n```python\nimport pandas as pd\nX = [[4, 2, 1], [2, 4, 4], [4, 4, 2], [1, 1, 2], [3, 2, 1]]\ndf = pd.DataFrame(data=X, columns=[\"a\", \"b\", \"c\"], index=[*range(0,10,2)])\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "text": "What is the content of `df.index.values`? There is only one correct answer.",
+          "options": [
+            {
+              "id": "a",
+              "text": "`[0, 1, 2, 3, 4]`"
+            },
+            {
+              "id": "b",
+              "text": "`[0, 2, 4, 6, 8]`"
+            },
+            {
+              "id": "c",
+              "text": "`[0, 4, 8]`"
+            },
+            {
+              "id": "d",
+              "text": "`[0, 2, 4]`"
+            },
+            {
+              "id": "e",
+              "text": "`[0, 1, 2]`"
+            },
+            {
+              "id": "f",
+              "text": "`3`"
+            },
+            {
+              "id": "g",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "`range(0, 10, 2)` yields 0, 2, 4, 6, 8; `[*range(0,10,2)]` unpacks it into the list `[0, 2, 4, 6, 8]`, which has exactly one label per row (5 rows). So `df.index.values` is `array([0, 2, 4, 6, 8])` → option **b**. (Checked by running the code.)"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Write one line of Python code that subtracts the row with index 2 from all rows of the DataFrame `df`.",
+          "solution": "```python\ndf = df - df.loc[2]\n# equivalently: df = df.sub(df.loc[2], axis=1)\n```\n\n`df.loc[2]` selects the row whose **index label** is 2, i.e. the second row `[2, 4, 4]`. Subtracting a Series from a DataFrame aligns the Series index (`a, b, c`) with the columns and broadcasts it over all rows. Result:\n\n```text\n   a  b  c\n0  2 -2 -3\n2  0  0  0\n4  2  0 -2\n6 -1 -3 -2\n8  1 -2 -3\n```\n\nCareful: `df.iloc[2]` would select the **third** row (label 4, `[4, 4, 2]`), which is not the row with index 2. (Checked by running the code with pandas.)"
+        }
+      ],
+      "source": "ML4N Exam 11/09/2025, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between parts A and B: split equally. Part B: 'row with index 2' interpreted as index label 2 (df.loc[2]); a student using df.iloc[2] (position 2) should probably be marked wrong. Please confirm."
+    }
+  ]
+}

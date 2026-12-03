@@ -1,0 +1,456 @@
+{
+  "id": "sim-e",
+  "kind": "practice",
+  "title": "ML4N Simulation E (Standard)",
+  "duration_min": 90,
+  "total_points": 32,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "statistics",
+        "data-features"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Median is generally more robust to outliers than the Mean.",
+              "answer": true,
+              "explanation": "The median depends only on the middle value(s) of the sorted data; one extreme value can move the mean arbitrarily far but barely moves the median."
+            },
+            {
+              "text": "One-Hot Encoding transforms a categorical feature with $N$ unique values into $N$ binary features.",
+              "answer": true,
+              "explanation": "One binary column per category, with a single 1 per row. (Dummy encoding drops one column and uses $N-1$, but one-hot uses $N$.)"
+            },
+            {
+              "text": "The Pearson Correlation Coefficient ranges from 0 to 1.",
+              "answer": false,
+              "explanation": "Pearson's $\\rho$ ranges in $[-1, 1]$: negative values indicate a negative linear relationship."
+            },
+            {
+              "text": "In a Boxplot, the central line inside the box represents the Mean of the distribution.",
+              "answer": false,
+              "explanation": "The line inside the box is the **median** (2nd quartile); the box edges are Q1 and Q3."
+            },
+            {
+              "text": "Missing values in a dataset can be replaced by the mode (most frequent value) of that feature.",
+              "answer": true,
+              "explanation": "Mode imputation is a standard strategy, especially for categorical features (mean/median imputation is common for numerical ones)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "data-split"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Linear Regression is primarily used for classification tasks.",
+              "answer": false,
+              "explanation": "Linear Regression predicts a continuous target: it is a **regression** model. For classification one uses e.g. Logistic Regression."
+            },
+            {
+              "text": "In k-Nearest Neighbors (k-NN), the parameter $k$ represents the number of clusters to be found.",
+              "answer": false,
+              "explanation": "In k-NN, $k$ is the number of nearest **neighbours** used to vote/average. The number of clusters is the $k$ of k-Means, an unsupervised algorithm."
+            },
+            {
+              "text": "A Decision Tree can handle both numerical and categorical data.",
+              "answer": true,
+              "explanation": "Splits can be thresholds on numerical features ($x_j \\le t$) or tests on categories ($x_j \\in \\{a, b\\}$). (Some implementations, e.g. scikit-learn, require encoding the categories first, but the model itself handles both.)"
+            },
+            {
+              "text": "Overfitting occurs when a model learns the training data (including noise) too well, failing to generalize.",
+              "answer": true,
+              "explanation": "This is the definition: low training error, high validation/test error."
+            },
+            {
+              "text": "The Validation Set is used to calculate the final unbiased performance of the model.",
+              "answer": false,
+              "explanation": "The validation set is used to choose hyper-parameters/models, so the score on it is optimistically biased. The final unbiased estimate comes from the **test set**, never used during training or selection."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "clustering",
+        "gradient-descent"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Confusion Matrix is used to evaluate Regression models.",
+              "answer": false,
+              "explanation": "The confusion matrix counts correct/incorrect predictions per **class**: it is for classification. Regression is evaluated with MAE, MSE, RMSE, $R^2$."
+            },
+            {
+              "text": "Accuracy is calculated as $\\dfrac{TP + TN}{TP + TN + FP + FN}$.",
+              "answer": true,
+              "explanation": "Accuracy = correctly classified samples / all samples."
+            },
+            {
+              "text": "Root Mean Squared Error (RMSE) has the same unit of measurement as the target variable $y$.",
+              "answer": true,
+              "explanation": "MSE is in units of $y^2$; the square root brings it back to the units of $y$."
+            },
+            {
+              "text": "In K-Means clustering, the \"Centroid\" is the average position of all the points in a cluster.",
+              "answer": true,
+              "explanation": "The centroid is the component-wise mean $\\mu_k = \\frac{1}{|C_k|}\\sum_{x \\in C_k} x$, which minimises the within-cluster sum of squares."
+            },
+            {
+              "text": "Gradient Descent is an iterative optimization algorithm used to minimize a loss function.",
+              "answer": true,
+              "explanation": "It repeats $w \\leftarrow w - \\eta \\nabla R(w)$, moving against the gradient of the (empirical) loss."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "data-features",
+        "statistics"
+      ],
+      "points": 4,
+      "text": "Consider a dataset where a feature $X$ has the following properties:\n\n- Mean $\\mu = 50$\n- Standard Deviation $\\sigma = 5$\n\nYou want to apply Z-Score Standardization. Consider a sample with value $x = 60$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the formula for the Z-score transformation.",
+          "solution": "$$z = \\frac{x - \\mu}{\\sigma}$$\n\nThe transformed feature has mean 0 and standard deviation 1; $z$ says how many standard deviations $x$ is from the mean."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the Z-score for the sample $x = 60$.",
+          "numeric": [
+            {
+              "label": "z",
+              "value": 2
+            }
+          ],
+          "solution": "$$z = \\frac{60 - 50}{5} = \\frac{10}{5} = 2$$"
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "If another sample has a Z-score of $-2$, what is its original value?",
+          "numeric": [
+            {
+              "label": "x",
+              "value": 40
+            }
+          ],
+          "solution": "Invert the formula: $x = \\mu + z\\,\\sigma = 50 + (-2)(5) = 40$."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "Calculate the Euclidean Distance between two points in a 2D space:\n\n$$P_1 = (1, 2) \\qquad P_2 = (4, 6)$$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the formula for Euclidean distance in 2D.",
+          "solution": "$$d(P_1, P_2) = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Substitute the values and compute the distance. *(Hint: recall the Pythagorean triples, e.g. 3-4-5.)*",
+          "numeric": [
+            {
+              "label": "d(P₁, P₂)",
+              "value": 5
+            }
+          ],
+          "solution": "$$d = \\sqrt{(4 - 1)^2 + (6 - 2)^2} = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$$"
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "You have trained a Binary Classifier (Spam vs Non-Spam). The results on the test set are:\n\n- True Positives $TP = 80$\n- False Positives $FP = 20$\n- False Negatives $FN = 20$\n- True Negatives $TN = 180$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the Precision of the classifier: $\\text{Precision} = \\dfrac{TP}{TP + FP}$.",
+          "numeric": [
+            {
+              "label": "Precision",
+              "value": 0.8
+            }
+          ],
+          "solution": "$$\\text{Precision} = \\frac{80}{80 + 20} = 0.8$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the Recall of the classifier: $\\text{Recall} = \\dfrac{TP}{TP + FN}$.",
+          "numeric": [
+            {
+              "label": "Recall",
+              "value": 0.8
+            }
+          ],
+          "solution": "$$\\text{Recall} = \\frac{80}{80 + 20} = 0.8$$"
+        },
+        {
+          "label": "C",
+          "type": "choice",
+          "text": "Which metric is better to maximize if we want to minimize the risk of accidentally marking a good email as spam?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Precision"
+            },
+            {
+              "id": "b",
+              "text": "Recall"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "Marking a good email as spam is a **false positive** (positive class = spam). Precision $= \\frac{TP}{TP+FP}$ is the metric penalised by false positives, so we maximize **Precision**. Recall is penalised by false negatives (spam that reaches the inbox)."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the parts: split equally."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "empirical-risk"
+      ],
+      "points": 4,
+      "text": "Consider a Linear Regression model $h(x) = 3x - 5$. We have a test sample with input $x = 4$ and true label $y = 10$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the predicted value $\\hat{y} = h(4)$.",
+          "numeric": [
+            {
+              "label": "ŷ",
+              "value": 7
+            }
+          ],
+          "solution": "$$\\hat{y} = 3 \\cdot 4 - 5 = 7$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the Absolute Error $|y - \\hat{y}|$.",
+          "numeric": [
+            {
+              "label": "Absolute error",
+              "value": 3
+            }
+          ],
+          "solution": "$$|10 - 7| = 3$$"
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "Compute the Squared Error $(y - \\hat{y})^2$.",
+          "numeric": [
+            {
+              "label": "Squared error",
+              "value": 9
+            }
+          ],
+          "solution": "$$(10 - 7)^2 = 9$$\n\nThe squared error penalises the same deviation more heavily than the absolute error whenever $|y - \\hat y| > 1$."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "clustering"
+      ],
+      "points": 3,
+      "text": "You are performing K-Means Clustering. At a certain iteration, Cluster 1 contains the following two points:\n\n$$A = (2, 4) \\qquad B = (6, 8)$$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the new Centroid $\\mu_1$ for Cluster 1. (Recall: the centroid is the component-wise mean of the points.)",
+          "numeric": [
+            {
+              "label": "μ₁ x-coordinate",
+              "value": 4
+            },
+            {
+              "label": "μ₁ y-coordinate",
+              "value": 6
+            }
+          ],
+          "solution": "$$\\mu_1 = \\left(\\frac{2 + 6}{2}, \\frac{4 + 8}{2}\\right) = (4, 6)$$"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "If a third point $C = (4, 6)$ is assigned to this cluster in the next step, will the centroid change? Explain intuitively.",
+          "solution": "**No.** $C$ coincides with the current centroid $(4, 6)$. Adding a point that sits exactly at the mean does not move the mean:\n\n$$\\mu_1' = \\left(\\frac{2 + 6 + 4}{3}, \\frac{4 + 8 + 6}{3}\\right) = (4, 6)$$\n\nIntuitively, $C$ pulls the centroid with zero 'force' because its offset from the centroid is the zero vector (the cluster becomes tighter, but its centre stays the same)."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the parts: split equally."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics",
+        "data-split"
+      ],
+      "points": 2,
+      "text": "Consider the Training Set and Validation Set. You train a model and observe the following error rates:\n\n- Training Error: 1%\n- Validation Error: 25%",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "text": "Does this scenario indicate Overfitting, Underfitting, or a Good Fit?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Overfitting"
+            },
+            {
+              "id": "b",
+              "text": "Underfitting"
+            },
+            {
+              "id": "c",
+              "text": "Good Fit"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "**Overfitting** (see part B)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Briefly explain why in one sentence.",
+          "solution": "The model is almost perfect on the data it was trained on (1%) but much worse on unseen data (25%): the large gap between training and validation error means it memorised the training set (including noise) instead of learning a pattern that generalises. Underfitting would show a **high** training error too; a good fit would show both errors low and close."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 2 points between the parts: split equally. The PDF asks one question (diagnosis + one-sentence explanation); it was split into a choice part (A) and an open part (B)."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 3,
+      "text": "You are given the following Python code snippet using Pandas.\n\n```python\nimport pandas as pd\n\ndata = {\n    'Student': ['Alice', 'Bob', 'Charlie', 'David', 'Eva'],\n    'Grade': [25, 18, 28, 16, 30],\n    'Passed': [True, True, True, False, True]\n}\n\ndf = pd.DataFrame(data)\n\n# Operation 1\nfailed_students = df[df['Passed'] == False]\n\n# Operation 2\naverage_grade = df['Grade'].mean()\n\nprint(failed_students['Student'].values)\nprint(average_grade)\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What is the output of the first print statement (names of failed students)?",
+          "solution": "Only David has `Passed == False`. `.values` returns a NumPy array, so the output is:\n\n```\n['David']\n```\n\n(Checked by running the code.)"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Calculate the value of `average_grade`: $(25 + 18 + 28 + 16 + 30)/5$.",
+          "numeric": [
+            {
+              "label": "average_grade",
+              "value": 23.4
+            }
+          ],
+          "solution": "$$\\frac{25 + 18 + 28 + 16 + 30}{5} = \\frac{117}{5} = 23.4$$\n\nThe second print outputs `23.4`."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Write a single line of code to select only the rows where `'Grade'` is greater than 20.",
+          "solution": "```python\nhigh_grades = df[df['Grade'] > 20]\n```\n\n`df['Grade'] > 20` is a boolean Series aligned with the rows; indexing with it keeps Alice (25), Charlie (28) and Eva (30). Equivalent: `df.loc[df['Grade'] > 20]` or `df.query('Grade > 20')`."
+        }
+      ],
+      "source": "ML4N Simulation E, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the parts: split equally."
+    }
+  ]
+}

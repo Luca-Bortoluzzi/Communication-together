@@ -1,0 +1,695 @@
+{
+  "id": "theme-8",
+  "kind": "practice",
+  "title": "ML4N Theme 8: Coding & Algorithms",
+  "duration_min": 90,
+  "total_points": 38,
+  "source_pdf": "ML4N_TEMI_TEMATICI.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "numpy",
+        "pandas"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "In NumPy, the operation `A * B` between two matrices performs matrix multiplication (dot product).",
+              "answer": false,
+              "explanation": "`*` is **element-wise** multiplication (with broadcasting). Matrix multiplication is `A @ B` or `np.dot(A, B)`."
+            },
+            {
+              "text": "In Pandas, the `.loc` indexer selects data by label, while `.iloc` selects data by integer position.",
+              "answer": true,
+              "explanation": "`.loc` uses index/column **labels** (slices include the end label); `.iloc` uses 0-based integer **positions** (slices exclude the end)."
+            },
+            {
+              "text": "The broadcasting rule in NumPy allows operations between an array of shape `(10, 1)` and an array of shape `(10,)` to produce a result of shape `(10, 10)`.",
+              "answer": true,
+              "explanation": "Shapes are aligned from the right: `(10,)` becomes `(1, 10)`; then `(10, 1)` and `(1, 10)` are both stretched to `(10, 10)`. Verified: `(np.ones((10,1)) + np.ones(10)).shape == (10, 10)`. This is a classic source of silent bugs (e.g. `y_pred - y` with mismatched shapes)."
+            },
+            {
+              "text": "In Scikit-Learn, it is correct practice to call `fit_transform()` on the Test Set during preprocessing to ensure it is scaled.",
+              "answer": false,
+              "explanation": "The scaler must be fitted on the training set only; the test set is processed with `transform()` using the training statistics. Fitting on the test set leaks information and scales the two sets differently."
+            },
+            {
+              "text": "A Python list comprehension `[x**2 for x in range(N)]` is generally faster than appending to a list in a standard for-loop.",
+              "answer": true,
+              "explanation": "The comprehension avoids looking up and calling `list.append` at each iteration and runs a specialised bytecode loop, so it is usually noticeably faster (though still much slower than a vectorised NumPy operation)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Mixed statements (NumPy, pandas, scikit-learn, plain Python). Statement 3 is True although it looks like a trap; verified with NumPy."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "pandas",
+        "numpy",
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The default behavior of `pd.merge()` without specifying `how` is an \"Inner Join\".",
+              "answer": true,
+              "explanation": "`pd.merge(left, right, how='inner')` is the default: only keys present in both DataFrames are kept."
+            },
+            {
+              "text": "When training a Neural Network with Keras/TensorFlow, the input data shape for a standard Dense layer must typically be 2D: `(num_samples, num_features)`.",
+              "answer": true,
+              "explanation": "A Dense layer expects a batch of feature vectors, i.e. a 2D tensor `(batch, features)`; images or sequences are usually flattened first. (Keras also accepts higher-rank inputs, applying the layer on the last axis, hence \"typically\".)"
+            },
+            {
+              "text": "The expression `np.nan == np.nan` evaluates to `True` in Python.",
+              "answer": false,
+              "explanation": "Following IEEE 754, NaN is not equal to anything, itself included: `np.nan == np.nan` is `False`. Use `np.isnan()` or `pd.isna()`."
+            },
+            {
+              "text": "\"Vectorization\" refers to the process of converting a loop-based operation into a parallel array operation to leverage SIMD instructions.",
+              "answer": true,
+              "explanation": "Vectorisation replaces explicit Python loops with whole-array operations executed in compiled code, which can use SIMD (Single Instruction Multiple Data) CPU instructions. That is why NumPy operations are much faster than loops."
+            },
+            {
+              "text": "Changing a value in a basic slice of a NumPy array (e.g., `b = a[:2]; b[0]=0`) modifies the original array `a` because slices are views, not copies.",
+              "answer": true,
+              "explanation": "Basic slicing returns a **view** sharing memory with `a`, so writing through `b` changes `a`. Use `a[:2].copy()` to get an independent array. (Fancy/boolean indexing, instead, returns copies.)"
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 4: True in the course sense (vectorisation = replacing loops with array operations); SIMD is one of the reasons for the speed-up, not the whole definition. Please confirm."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "pandas",
+        "numpy",
+        "data-split"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "In a Scikit-Learn Pipeline, the final step must always implement the `transform` method.",
+              "answer": false,
+              "explanation": "All **intermediate** steps must be transformers (`fit` + `transform`). The final step can be any estimator, typically a classifier or regressor with only `fit`/`predict`."
+            },
+            {
+              "text": "The `groupby()` operation in Pandas involves a \"Split-Apply-Combine\" strategy.",
+              "answer": true,
+              "explanation": "`groupby` **splits** the rows into groups by key, **applies** a function (aggregation, transform, filter) to each group, and **combines** the results."
+            },
+            {
+              "text": "If `X` has shape `(100, 5)` and `W` has shape `(5, 1)`, then `np.dot(X, W)` results in a shape of `(100,)`.",
+              "answer": false,
+              "explanation": "Matrix product $(100 \\times 5)(5 \\times 1) = (100 \\times 1)$: the result is 2D with shape `(100, 1)`. You would get `(100,)` only if `W` had shape `(5,)`."
+            },
+            {
+              "text": "One-Hot Encoding can be performed using `pd.get_dummies()` on a DataFrame.",
+              "answer": true,
+              "explanation": "`pd.get_dummies(df, columns=[...])` replaces each categorical column with one binary column per category."
+            },
+            {
+              "text": "To avoid Data Leakage, the parameters for standardization (mean and variance) must be computed using only the Training set.",
+              "answer": true,
+              "explanation": "Statistics computed on validation/test data would leak information about them into training. Fit the scaler on the training set and apply the same parameters to the other sets."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "numpy"
+      ],
+      "points": 5,
+      "text": "**NumPy Broadcasting & Shapes**\n\nConsider the following code:\n\n```python\nimport numpy as np\n\nA = np.array([[1],\n              [2],\n              [3]])   # Shape (3, 1)\n\nB = np.array([10, 20])  # Shape (2,)\n\nC = A + B\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Explain step-by-step how broadcasting applies to arrays $A$ and $B$. What are their effective shapes during the addition?",
+          "solution": "Broadcasting compares shapes **from the right**:\n\n1. `B` has fewer dimensions, so a leading 1 is prepended: `(2,)` → `(1, 2)`.\n2. Compare `(3, 1)` and `(1, 2)` axis by axis: last axis 1 vs 2 → compatible (one is 1); first axis 3 vs 1 → compatible.\n3. Every axis of size 1 is stretched to match the other array: `A` is repeated along columns, `B` along rows.\n\nEffective shapes during the addition: **both `(3, 2)`**\n\n$$A \\to \\begin{bmatrix} 1 & 1 \\\\ 2 & 2 \\\\ 3 & 3 \\end{bmatrix} \\qquad B \\to \\begin{bmatrix} 10 & 20 \\\\ 10 & 20 \\\\ 10 & 20 \\end{bmatrix}$$\n\n(No data is actually copied; NumPy uses stride 0 on the stretched axes.)"
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "What is the final shape of array $C$?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`(3, 2)`"
+            },
+            {
+              "id": "b",
+              "text": "`(2, 3)`"
+            },
+            {
+              "id": "c",
+              "text": "`(3, 1)`"
+            },
+            {
+              "id": "d",
+              "text": "`(3,)`"
+            },
+            {
+              "id": "e",
+              "text": "An error occurs (shapes not compatible)"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "`(3, 2)`, the broadcast shape of `(3, 1)` and `(2,)`. Verified by running the code."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Write the explicit content (values) of matrix $C$.",
+          "numeric": [
+            {
+              "label": "C[0,0]",
+              "value": 11
+            },
+            {
+              "label": "C[0,1]",
+              "value": 21
+            },
+            {
+              "label": "C[1,0]",
+              "value": 12
+            },
+            {
+              "label": "C[1,1]",
+              "value": 22
+            },
+            {
+              "label": "C[2,0]",
+              "value": 13
+            },
+            {
+              "label": "C[2,1]",
+              "value": 23
+            }
+          ],
+          "solution": "$C_{ij} = A_i + B_j$:\n\n$$C = \\begin{bmatrix} 1+10 & 1+20 \\\\ 2+10 & 2+20 \\\\ 3+10 & 3+20 \\end{bmatrix} = \\begin{bmatrix} 11 & 21 \\\\ 12 & 22 \\\\ 13 & 23 \\end{bmatrix}$$\n\nOutput of the code: `[[11 21] [12 22] [13 23]]`."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 3 parts. Part 3 is entered as 6 numeric fields (one per element) instead of a free-form matrix."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 4,
+      "text": "**Pandas Merging Logic**\n\nYou have two DataFrames:\n\n`df1`:\n\n| | ID | Val1 |\n|---:|---:|:---:|\n| 0 | 1 | A |\n| 1 | 2 | B |\n\n`df2`:\n\n| | ID | Val2 |\n|---:|---:|:---:|\n| 0 | 2 | X |\n| 1 | 3 | Y |\n| 2 | 4 | Z |",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "How many rows will `pd.merge(df1, df2, on='ID', how='inner')` have? List the IDs.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "1 row: ID 2"
+            },
+            {
+              "id": "b",
+              "text": "2 rows: IDs 1, 2"
+            },
+            {
+              "id": "c",
+              "text": "3 rows: IDs 2, 3, 4"
+            },
+            {
+              "id": "d",
+              "text": "4 rows: IDs 1, 2, 3, 4"
+            },
+            {
+              "id": "e",
+              "text": "5 rows: IDs 1, 2, 2, 3, 4"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "Inner join keeps only keys present in **both**: $\\{1, 2\\} \\cap \\{2, 3, 4\\} = \\{2\\}$ → **1 row** (ID 2, Val1 = B, Val2 = X)."
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "How many rows will `pd.merge(df1, df2, on='ID', how='left')` have? List the IDs.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "1 row: ID 2"
+            },
+            {
+              "id": "b",
+              "text": "2 rows: IDs 1, 2"
+            },
+            {
+              "id": "c",
+              "text": "3 rows: IDs 2, 3, 4"
+            },
+            {
+              "id": "d",
+              "text": "4 rows: IDs 1, 2, 3, 4"
+            },
+            {
+              "id": "e",
+              "text": "5 rows: IDs 1, 2, 2, 3, 4"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Left join keeps all keys of `df1`: **2 rows**, IDs 1 and 2. ID 1 has no match, so its `Val2` is `NaN`."
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "How many rows will `pd.merge(df1, df2, on='ID', how='outer')` have? List the IDs.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "1 row: ID 2"
+            },
+            {
+              "id": "b",
+              "text": "2 rows: IDs 1, 2"
+            },
+            {
+              "id": "c",
+              "text": "3 rows: IDs 2, 3, 4"
+            },
+            {
+              "id": "d",
+              "text": "4 rows: IDs 1, 2, 3, 4"
+            },
+            {
+              "id": "e",
+              "text": "5 rows: IDs 1, 2, 2, 3, 4"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "solution": "Outer join keeps the union of keys: $\\{1, 2, 3, 4\\}$ → **4 rows**."
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "What will be the value of the `'Val1'` column for `ID=3` in the `'outer'` merge result?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`NaN`"
+            },
+            {
+              "id": "b",
+              "text": "`'A'`"
+            },
+            {
+              "id": "c",
+              "text": "`'B'`"
+            },
+            {
+              "id": "d",
+              "text": "`'Y'`"
+            },
+            {
+              "id": "e",
+              "text": "An empty string `''`"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "ID 3 exists only in `df2`, so there is no `Val1` for it: pandas fills the missing value with **`NaN`**.\n\nResult checked by running the code:\n\n```text\n   ID Val1 Val2\n0   1    A  NaN\n1   2    B    X\n2   3  NaN    Y\n3   4  NaN    Z\n```"
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 5,
+      "text": "**Advanced GroupBy**\n\nConsider the DataFrame `df`:\n\n| | Dept | Emp | Salary |\n|---:|:---:|:---:|---:|\n| 0 | IT | A | 100 |\n| 1 | IT | B | 200 |\n| 2 | HR | C | 150 |\n| 3 | HR | D | 100 |\n| 4 | IT | E | 300 |\n\nWe run the following code:\n\n```python\ng = df.groupby('Dept')['Salary']\nres = g.transform(lambda x: x - x.mean())\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the mean Salary for the `'IT'` group.",
+          "numeric": [
+            {
+              "label": "Mean IT",
+              "value": 200
+            }
+          ],
+          "solution": "IT rows: 100, 200, 300 → $\\frac{600}{3} = 200$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the mean Salary for the `'HR'` group.",
+          "numeric": [
+            {
+              "label": "Mean HR",
+              "value": 125
+            }
+          ],
+          "solution": "HR rows: 150, 100 → $\\frac{250}{2} = 125$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "The `transform` function returns an object aligned with the original dataframe. What is the value of `res` at index 0 (Employee A)?",
+          "numeric": [
+            {
+              "label": "res[0]",
+              "value": -100
+            }
+          ],
+          "solution": "Employee A is in IT: $100 - 200 = -100$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "What is the value of `res` at index 2 (Employee C)?",
+          "numeric": [
+            {
+              "label": "res[2]",
+              "value": 25
+            }
+          ],
+          "solution": "Employee C is in HR: $150 - 125 = 25$\n\nFull output (checked by running the code): `res = [-100.0, 0.0, 25.0, -25.0, 100.0]`, same index 0–4 as `df` (unlike `agg`, which would return one row per group)."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "numpy",
+        "neural-networks"
+      ],
+      "points": 4,
+      "text": "**Debugging Neural Network Shapes**\n\nYou define a simple Neural Network using NumPy operations.\n\n- Input batch `X`: shape `(32, 10)` (32 samples, 10 features).\n- Layer 1 Weights `W1`: shape `(10, 20)`. Bias `b1`: shape `(20,)`.\n- Layer 2 Weights `W2`: shape `(5, 20)`. ← Pay attention here\n- Layer 2 Bias `b2`: shape `(5,)`.\n\nCode:\n\n```python\nH = np.dot(X, W1) + b1          # Layer 1\nOutput = np.dot(H, W2) + b2     # Layer 2\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "What is the shape of `H`?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`(32, 20)`"
+            },
+            {
+              "id": "b",
+              "text": "`(32, 10)`"
+            },
+            {
+              "id": "c",
+              "text": "`(10, 20)`"
+            },
+            {
+              "id": "d",
+              "text": "`(20, 32)`"
+            },
+            {
+              "id": "e",
+              "text": "`(32,)`"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "$(32 \\times 10) \\cdot (10 \\times 20) = (32 \\times 20)$; adding `b1` of shape `(20,)` broadcasts over the rows. `H.shape == (32, 20)`."
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "The second line `np.dot(H, W2)` throws a dimension mismatch error. Explain why.",
+          "solution": "For a matrix product the **inner dimensions must match**: `H` is `(32, 20)` and `W2` is `(5, 20)`, so the columns of `H` (20) are compared with the rows of `W2` (5): $20 \\ne 5$.\n\nRunning the code gives:\n\n```text\nValueError: shapes (32,20) and (5,20) not aligned: 20 (dim 1) != 5 (dim 0)\n```"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "How should you correct the shape of `W2` (transpose or resize) to make the dot product work as a standard Feed Forward layer connecting 20 hidden units to 5 outputs?",
+          "solution": "`W2` must have shape **`(20, 5)`** (inputs × outputs), consistent with `W1` being `(10, 20)`. Either transpose it:\n\n```python\nOutput = np.dot(H, W2.T) + b2   # (32, 20) @ (20, 5) -> (32, 5)\n```\n\nor define/initialise `W2` directly with shape `(20, 5)`. `b2` of shape `(5,)` then broadcasts and `Output` has shape `(32, 5)` (verified by running the code)."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "data-split",
+        "data-features"
+      ],
+      "points": 4,
+      "text": "**Data Leakage in Scikit-Learn**\n\nAnalyze this code snippet intended for preprocessing:\n\n```python\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)\n\nscaler = StandardScaler()\n\n# Operation A\nX_train_scaled = scaler.fit_transform(X_train)\n\n# Operation B\nX_test_scaled = scaler.fit_transform(X_test)   # <--- CRITICAL MISTAKE\n\n# Train model...\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Explain precisely why \"Operation B\" is theoretically wrong.",
+          "solution": "`fit_transform` **re-fits** the scaler: it recomputes mean and standard deviation on `X_test` and overwrites those learned on `X_train`. This is wrong because:\n\n- the test set must simulate unseen data: using its statistics in preprocessing is **data leakage** (information from the test set enters the pipeline);\n- the model was trained on features scaled with the training statistics, so the test data must go through **exactly the same transformation**. At deployment you would not even have a batch of test data to compute statistics from (think of a single sample)."
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "What is the specific consequence on the statistics (mean, variance) of `X_test_scaled` relative to `X_train_scaled`? (Are they aligned?)",
+          "solution": "Both sets end up with mean 0 and variance 1 **each on its own**, but with different scaling parameters, so they are **not aligned**: the same raw value $x$ is mapped to $(x - \\mu_{test})/\\sigma_{test}$ in the test set and to $(x - \\mu_{train})/\\sigma_{train}$ in the training set. Any genuine shift between training and test distributions is hidden, and the features the model sees at test time are on a different scale from those it learned, so the test performance is unreliable."
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Write the correct line of code to replace Operation B.",
+          "solution": "```python\nX_test_scaled = scaler.transform(X_test)\n```\n\n`transform` only applies the mean and standard deviation already learned from `X_train`."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 3 parts. No scikit-learn / data-leakage topic exists: topics data-split + data-features are the closest. scikit-learn is not installed locally, so the code was not run (the answer is standard)."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "numpy"
+      ],
+      "points": 4,
+      "text": "**Boolean Indexing (Masks)**\n\nYou have a NumPy array `arr` of shape `(5,)`:\n\n```python\narr = np.array([10, -5, 8, -2, 0])\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Write a boolean mask `mask` that is `True` for positive numbers (> 0).",
+          "solution": "```python\nmask = arr > 0\n# array([ True, False,  True, False, False])\n```\n\nNote that 0 is not positive, so its entry is `False`."
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "What is the result of `arr[mask]`?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`array([10, 8])`"
+            },
+            {
+              "id": "b",
+              "text": "`array([10, 8, 0])`"
+            },
+            {
+              "id": "c",
+              "text": "`array([ True, False,  True, False, False])`"
+            },
+            {
+              "id": "d",
+              "text": "`array([10, 0, 8, 0, 0])`"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "Boolean indexing keeps only the elements where the mask is `True`: **`array([10, 8])`** (a new 1D array of length 2, a copy)."
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Write a single line of code to replace all negative values in `arr` with 0.",
+          "solution": "```python\narr[arr < 0] = 0\n# arr -> array([10,  0,  8,  0,  0])\n```\n\nAlternatives: `arr = np.where(arr < 0, 0, arr)`, `arr = np.maximum(arr, 0)` or `np.clip(arr, 0, None)`."
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "What is the result of `np.where(arr > 0, 1, -1)`? (Applied to the original array.)",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`array([ 1, -1,  1, -1, -1])`"
+            },
+            {
+              "id": "b",
+              "text": "`array([ 1, -1,  1, -1,  0])`"
+            },
+            {
+              "id": "c",
+              "text": "`array([ 1, -1,  1, -1,  1])`"
+            },
+            {
+              "id": "d",
+              "text": "`array([10, -1,  8, -1, -1])`"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "`np.where(cond, 1, -1)` gives 1 where `arr > 0` and -1 elsewhere. The last element is 0, which is **not** > 0, so it becomes -1: **`array([ 1, -1,  1, -1, -1])`** (verified by running the code)."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 3,
+      "text": "**Code Comprehension**\n\nAnalyze the output of this Python snippet:\n\n```python\nimport pandas as pd\ndata = {'A': [1, 2, 3], 'B': [4, 5, 6]}\ndf = pd.DataFrame(data)\n\n# Dropping\ndf = df.drop(1, axis=0)  # Drops row with index 1\n\n# Arithmetic\nval = df['A'].sum() + df.iloc[0, 1]\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "Which indices (rows) remain in `df` after the drop?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`[0, 2]`"
+            },
+            {
+              "id": "b",
+              "text": "`[0, 1]`"
+            },
+            {
+              "id": "c",
+              "text": "`[1, 2]`"
+            },
+            {
+              "id": "d",
+              "text": "`[0, 1, 2]`"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "`drop(1, axis=0)` removes the row with **label** 1; the index is not reset, so the remaining labels are **0 and 2**."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate `df['A'].sum()` after the drop.",
+          "numeric": [
+            {
+              "label": "df['A'].sum()",
+              "value": 4
+            }
+          ],
+          "solution": "Remaining values of column A: 1 and 3 → $1 + 3 = 4$."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Identify the value `df.iloc[0, 1]` (Row at pos 0, Col at pos 1).",
+          "numeric": [
+            {
+              "label": "df.iloc[0, 1]",
+              "value": 4
+            }
+          ],
+          "solution": "Position 0 is the row with label 0; column position 1 is `B` → **4**."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "What is the final value of variable `val`?",
+          "numeric": [
+            {
+              "label": "val",
+              "value": 8
+            }
+          ],
+          "solution": "$val = 4 + 4 = 8$ (verified by running the code)."
+        }
+      ],
+      "source": "ML4N Theme 8, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    }
+  ]
+}

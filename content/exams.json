@@ -1,0 +1,10 @@
+{
+  "exams": [
+    {
+      "id": "ml4n",
+      "name": "Machine Learning for Networking",
+      "short": "ML4N",
+      "description": "Past exams, practice tests and a generated exam with the official structure."
+    }
+  ]
+}

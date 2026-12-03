@@ -1,0 +1,585 @@
+{
+  "id": "theme-2",
+  "kind": "practice",
+  "title": "ML4N Theme 2: Regression & Optimization",
+  "duration_min": 90,
+  "total_points": 39,
+  "source_pdf": "ML4N_TEMI_TEMATICI.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "empirical-risk",
+        "gradient-descent"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "A strictly convex loss function guarantees that Gradient Descent will converge to the global minimum (given a suitable learning rate).",
+              "answer": true,
+              "explanation": "For a convex function every local minimum is global, and strict convexity makes the minimum unique; with a suitable (small enough) learning rate GD converges to it. (Strictly speaking the minimum must exist: e.g. $e^{w}$ is strictly convex but has no minimum. The statement assumes it does.)"
+            },
+            {
+              "text": "$R^2$ (Coefficient of Determination) can calculate to a negative value if the model predicts worse than the simple mean of the target.",
+              "answer": true,
+              "explanation": "$R^2 = 1 - \\frac{RSS}{TSS}$. The constant prediction $\\bar y$ gives $RSS = TSS$, i.e. $R^2 = 0$. A model with $RSS > TSS$ (worse than the mean) gives $R^2 < 0$."
+            },
+            {
+              "text": "L1 Regularization (Lasso) is differentiable everywhere, including at zero.",
+              "answer": false,
+              "explanation": "$|w|$ has a corner at $w = 0$: left derivative $-1$, right derivative $+1$. It is not differentiable there (one uses sub-gradients or proximal methods). This corner is what pushes weights to exactly zero."
+            },
+            {
+              "text": "In the context of Empirical Risk Minimization, we minimize the error on the Test Set to find the optimal parameters.",
+              "answer": false,
+              "explanation": "ERM minimises the average loss on the **training set**. The test set must stay untouched until the final evaluation, otherwise the performance estimate is biased."
+            },
+            {
+              "text": "Least Absolute Deviations (LAD) regression is more sensitive to outliers than Ordinary Least Squares (OLS) regression.",
+              "answer": false,
+              "explanation": "It is the opposite: OLS squares the residuals, so a large residual dominates the loss. LAD uses $|r|$, which grows only linearly, so it is **more robust** to outliers."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Statement 1: True assumes the minimum exists (a strictly convex function without a minimum, e.g. exp(w), is a corner case). Please confirm."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "gradient-descent",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Stochastic Gradient Descent (SGD) computes the gradient using the entire training dataset at each iteration.",
+              "answer": false,
+              "explanation": "That is **batch** gradient descent. SGD uses a single sample (or a small mini-batch) per iteration."
+            },
+            {
+              "text": "Feature scaling (e.g., Standardization) typically speeds up the convergence of Gradient Descent.",
+              "answer": true,
+              "explanation": "With features on very different scales the level sets of the risk are elongated ellipses and GD zig-zags. Scaling makes them closer to circles, so one learning rate works for all directions and GD converges in fewer steps."
+            },
+            {
+              "text": "A learning rate that is too large can cause the Gradient Descent algorithm to diverge or oscillate.",
+              "answer": true,
+              "explanation": "Too large a step overshoots the minimum; the iterates bounce from side to side and can grow without bound (see Exercise 10)."
+            },
+            {
+              "text": "The \"Normal Equation\" provides a closed-form solution for Linear Regression but is computationally expensive for datasets with a very large number of features.",
+              "answer": true,
+              "explanation": "$\\mathbf{w}^* = (X^TX)^{-1}X^T\\mathbf{y}$ requires inverting (or factorising) the $d\\times d$ matrix $X^TX$, which costs about $O(d^3)$: impractical for very large $d$, where gradient descent is preferred."
+            },
+            {
+              "text": "Ridge Regression (L2) tends to drive the weights of irrelevant features to exactly zero.",
+              "answer": false,
+              "explanation": "Ridge shrinks weights **towards** zero but almost never makes them exactly zero (the $L_2$ penalty is smooth at 0). Exact zeros (sparsity) are the typical effect of **Lasso** ($L_1$)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "empirical-risk",
+        "gradient-descent"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Huber Loss function behaves quadratically for large errors and linearly for small errors.",
+              "answer": false,
+              "explanation": "It is the opposite: Huber is **quadratic for small** errors ($|r| \\le \\delta$) and **linear for large** errors, which makes it robust to outliers while staying smooth near 0 (see Exercise 6)."
+            },
+            {
+              "text": "Momentum is a technique used in optimization to accelerate Gradient Descent in the relevant direction and dampen oscillations.",
+              "answer": true,
+              "explanation": "Momentum accumulates an exponentially weighted average of past gradients: components that keep the same sign add up (acceleration), components that flip sign cancel out (less oscillation)."
+            },
+            {
+              "text": "Overfitting in regression is characterized by low training error and high validation error.",
+              "answer": true,
+              "explanation": "An overfitted model memorises the training data (including noise): low training error, but it does not generalise, so the validation error is high."
+            },
+            {
+              "text": "The derivative of the Mean Squared Error loss with respect to the weights is linear in the error terms.",
+              "answer": true,
+              "explanation": "$\\frac{\\partial}{\\partial \\mathbf{w}}\\frac{1}{N}\\sum_i (y_i - \\mathbf{w}^T\\mathbf{x}_i)^2 = -\\frac{2}{N}\\sum_i e_i\\,\\mathbf{x}_i$ with $e_i = y_i - \\mathbf{w}^T\\mathbf{x}_i$: a linear combination of the errors $e_i$."
+            },
+            {
+              "text": "Early Stopping is a form of regularization that does not modify the loss function itself.",
+              "answer": true,
+              "explanation": "Early stopping halts training when the validation error starts to rise. It limits the effective complexity of the model (regularization) without adding any penalty term to the loss."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "empirical-risk"
+      ],
+      "points": 5,
+      "text": "**ERM: LLS vs LAD.** Consider a dataset with 3 samples (1 feature $x$, target $y$):\n\n$$(x^{(1)}, y^{(1)}) = (1, 1) \\qquad (x^{(2)}, y^{(2)}) = (2, 4) \\qquad (x^{(3)}, y^{(3)}) = (3, 2)$$\n\nConsider a linear model **without bias**: $h(x) = w\\cdot x$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Write the expression for the **Empirical Risk** $\\hat R_{MSE}(w)$ using Squared Error Loss.",
+          "solution": "$$\\hat R_{MSE}(w) = \\frac{1}{3}\\sum_{i=1}^{3}\\left(y^{(i)} - w\\,x^{(i)}\\right)^2 = \\frac{1}{3}\\left[(1 - w)^2 + (4 - 2w)^2 + (2 - 3w)^2\\right]$$\n\n(Expanded: $\\frac{1}{3}(14w^2 - 30w + 21)$.)"
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Write the expression for the **Empirical Risk** $\\hat R_{MAE}(w)$ using Absolute Error Loss.",
+          "solution": "$$\\hat R_{MAE}(w) = \\frac{1}{3}\\sum_{i=1}^{3}\\left|y^{(i)} - w\\,x^{(i)}\\right| = \\frac{1}{3}\\left[|1 - w| + |4 - 2w| + |2 - 3w|\\right]$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the value of $\\hat R_{MSE}(w)$ for the specific weight $w = 1$.",
+          "numeric": [
+            {
+              "label": "R̂_MSE(1)",
+              "value": 1.666667,
+              "accept": [
+                0.833333
+              ]
+            }
+          ],
+          "solution": "Predictions $h = 1, 2, 3$; residuals $y - h = 0, 2, -1$; squares $0, 4, 1$.\n\n$$\\hat R_{MSE}(1) = \\frac{0 + 4 + 1}{3} = \\frac{5}{3} \\approx 1.667$$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the value of $\\hat R_{MAE}(w)$ for the specific weight $w = 1$.",
+          "numeric": [
+            {
+              "label": "R̂_MAE(1)",
+              "value": 1
+            }
+          ],
+          "solution": "Absolute residuals $0, 2, 1$:\n\n$$\\hat R_{MAE}(1) = \\frac{0 + 2 + 1}{3} = 1$$"
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 4 parts. Parts 3–4 use the mean (1/N) as in the names MSE/MAE. A course convention with 1/(2N) for the squared loss would give 5/6 for part 3. Also accepted (accept): MSE with the 1/(2N) convention (0.833333)."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "gradient-descent"
+      ],
+      "points": 5,
+      "text": "**Gradient Descent Steps.** Consider the Squared Error Loss for a single sample: $L(w) = \\frac{1}{2}(y - wx)^2$. The derivative w.r.t. $w$ is: $\\frac{\\partial L}{\\partial w} = -(y - wx)\\,x$.\n\nDataset:\n\n$$S_1: (x = 2, y = 2) \\qquad S_2: (x = 1, y = 3)$$\n\nInitial weight: $w^{(0)} = 0$. Learning rate: $\\alpha = 0.1$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Perform one step of **Stochastic Gradient Descent (SGD)** using only sample $S_1$. Calculate the new weight $w^{(1)}$.",
+          "numeric": [
+            {
+              "label": "Gradient on S₁",
+              "value": -4
+            },
+            {
+              "label": "w⁽¹⁾ (SGD)",
+              "value": 0.4
+            }
+          ],
+          "solution": "$$\\frac{\\partial L}{\\partial w}\\Big|_{S_1} = -(2 - 0\\cdot 2)\\cdot 2 = -4$$\n\n$$w^{(1)} = w^{(0)} - \\alpha\\cdot(-4) = 0 + 0.4 = 0.4$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Starting from $w^{(0)} = 0$, perform one step of **Batch Gradient Descent** using both $S_1$ and $S_2$. Calculate the gradient for each sample, average them (or sum, depending on definition, assume **sum** of gradients here), and update $w$.",
+          "numeric": [
+            {
+              "label": "Gradient on S₁",
+              "value": -4
+            },
+            {
+              "label": "Gradient on S₂",
+              "value": -3
+            },
+            {
+              "label": "Sum of gradients",
+              "value": -7
+            },
+            {
+              "label": "w⁽¹⁾ (batch)",
+              "value": 0.7
+            }
+          ],
+          "solution": "- $S_1$: $-(2 - 0)\\cdot 2 = -4$\n- $S_2$: $-(3 - 0)\\cdot 1 = -3$\n\nSum: $-7$.\n\n$$w^{(1)} = 0 - 0.1\\cdot(-7) = 0.7$$\n\n(With the average, the gradient would be $-3.5$ and $w^{(1)} = 0.35$.)"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Compare the updated weights from step 1 and step 2.",
+          "solution": "SGD gives $w^{(1)} = 0.4$, batch GD gives $w^{(1)} = 0.7$. Both move $w$ in the same direction (increase, because both gradients are negative), but the batch step is larger because it uses the information of **both** samples (and here the gradients are summed, not averaged). SGD is cheaper per step but its direction depends on the single sample chosen, so it is noisier; batch GD follows the true gradient of the whole training risk.\n\nFor reference, the least-squares optimum is $w^* = \\frac{\\sum x_iy_i}{\\sum x_i^2} = \\frac{7}{5} = 1.4$: both steps move towards it."
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "empirical-risk"
+      ],
+      "points": 4,
+      "text": "**Huber Loss.** The Huber Loss $L_\\delta(y, \\hat y)$ is defined with threshold $\\delta = 1$:\n\n$$L_\\delta(r) = \\begin{cases} \\frac{1}{2}r^2 & \\text{for } |r| \\le \\delta \\\\ \\delta\\left(|r| - \\frac{1}{2}\\delta\\right) & \\text{for } |r| > \\delta \\end{cases}$$\n\nwhere $r = y - \\hat y$ is the residual.\n\nConsider two predictions:\n\n- Case A: True $y = 10$, Predicted $\\hat y = 10.5$.\n- Case B: True $y = 10$, Predicted $\\hat y = 8.0$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the residual $r$ for Case A and Case B.",
+          "numeric": [
+            {
+              "label": "r (Case A)",
+              "value": -0.5
+            },
+            {
+              "label": "r (Case B)",
+              "value": 2
+            }
+          ],
+          "solution": "$r_A = 10 - 10.5 = -0.5$, $\\quad r_B = 10 - 8 = 2$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the Huber Loss for Case A.",
+          "numeric": [
+            {
+              "label": "L (Case A)",
+              "value": 0.125
+            }
+          ],
+          "solution": "$|r_A| = 0.5 \\le 1$: quadratic branch.\n\n$$L = \\tfrac12(-0.5)^2 = 0.125$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the Huber Loss for Case B.",
+          "numeric": [
+            {
+              "label": "L (Case B)",
+              "value": 1.5
+            }
+          ],
+          "solution": "$|r_B| = 2 > 1$: linear branch.\n\n$$L = 1\\cdot\\left(2 - \\tfrac12\\cdot 1\\right) = 1.5$$\n\n(The squared loss $\\frac12 r^2$ would give 2: Huber penalises the large error less.)"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Compute the **derivative** of the loss with respect to the residual $r$ for Case B.",
+          "numeric": [
+            {
+              "label": "dL/dr (Case B)",
+              "value": 1
+            }
+          ],
+          "solution": "In the linear branch $L = \\delta(|r| - \\frac12\\delta)$, so $\\frac{dL}{dr} = \\delta\\cdot\\operatorname{sign}(r)$.\n\n$r_B = 2 > 0$: $\\frac{dL}{dr} = 1\\cdot(+1) = 1$.\n\nThe gradient magnitude is capped at $\\delta$ for large residuals: this is why Huber is robust to outliers (for the squared loss it would be $r = 2$)."
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "models"
+      ],
+      "points": 4,
+      "text": "**Regularization Penalties.** Consider a model with two weights: $\\mathbf{w} = [3, -4]$. Regularization parameter $\\lambda = 0.5$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **L1 Norm** of the vector $\\mathbf{w}$: $\\|\\mathbf{w}\\|_1$.",
+          "numeric": [
+            {
+              "label": "‖w‖₁",
+              "value": 7
+            }
+          ],
+          "solution": "$$\\|\\mathbf{w}\\|_1 = |3| + |-4| = 7$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **L1 Penalty term**: $\\lambda\\|\\mathbf{w}\\|_1$.",
+          "numeric": [
+            {
+              "label": "λ‖w‖₁",
+              "value": 3.5
+            }
+          ],
+          "solution": "$$\\lambda\\|\\mathbf{w}\\|_1 = 0.5\\cdot 7 = 3.5$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **L2 Norm squared**: $\\|\\mathbf{w}\\|_2^2$.",
+          "numeric": [
+            {
+              "label": "‖w‖₂²",
+              "value": 25
+            }
+          ],
+          "solution": "$$\\|\\mathbf{w}\\|_2^2 = 3^2 + (-4)^2 = 9 + 16 = 25$$ (so $\\|\\mathbf{w}\\|_2 = 5$)."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the **L2 Penalty term**: $\\lambda\\|\\mathbf{w}\\|_2^2$.",
+          "numeric": [
+            {
+              "label": "λ‖w‖₂²",
+              "value": 12.5
+            }
+          ],
+          "solution": "$$\\lambda\\|\\mathbf{w}\\|_2^2 = 0.5\\cdot 25 = 12.5$$"
+        },
+        {
+          "label": "5",
+          "type": "numeric",
+          "text": "Calculate the gradient of the L2 penalty term with respect to $\\mathbf{w}$: $\\nabla_{\\mathbf{w}}\\left(\\lambda\\|\\mathbf{w}\\|_2^2\\right)$.",
+          "numeric": [
+            {
+              "label": "∂/∂w₁",
+              "value": 3
+            },
+            {
+              "label": "∂/∂w₂",
+              "value": -4
+            }
+          ],
+          "solution": "$\\lambda\\|\\mathbf{w}\\|_2^2 = \\lambda(w_1^2 + w_2^2)$, so $\\nabla_{\\mathbf{w}} = 2\\lambda\\mathbf{w}$.\n\n$$\\nabla_{\\mathbf{w}} = 2\\cdot 0.5\\cdot[3, -4] = [3, -4]$$\n\nIn a GD step this term pulls each weight towards zero proportionally to its size (\\\"weight decay\\\")."
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 5 parts. No 'regularization' topic exists: filed under empirical-risk (regularized ERM) + models."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 5,
+      "text": "**R-Squared Calculation.** You have a test set with 4 samples. True values: $Y = [2, 4, 5, 9]$. Predicted values from your model: $\\hat Y = [2, 5, 4, 9]$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Mean** of the true values $\\bar y$.",
+          "numeric": [
+            {
+              "label": "ȳ",
+              "value": 5
+            }
+          ],
+          "solution": "$$\\bar y = \\frac{2 + 4 + 5 + 9}{4} = \\frac{20}{4} = 5$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Total Sum of Squares (TSS)**: $\\sum (y_i - \\bar y)^2$.",
+          "numeric": [
+            {
+              "label": "TSS",
+              "value": 26
+            }
+          ],
+          "solution": "Deviations $-3, -1, 0, 4$; squares $9, 1, 0, 16$:\n\n$$TSS = 9 + 1 + 0 + 16 = 26$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Residual Sum of Squares (RSS)**: $\\sum (y_i - \\hat y_i)^2$.",
+          "numeric": [
+            {
+              "label": "RSS",
+              "value": 2
+            }
+          ],
+          "solution": "Residuals $0, -1, 1, 0$; squares $0, 1, 1, 0$:\n\n$$RSS = 2$$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Compute the **Coefficient of Determination ($R^2$)**.",
+          "numeric": [
+            {
+              "label": "R²",
+              "value": 0.923077
+            }
+          ],
+          "solution": "$$R^2 = 1 - \\frac{RSS}{TSS} = 1 - \\frac{2}{26} = \\frac{12}{13} \\approx 0.923$$"
+        },
+        {
+          "label": "5",
+          "type": "open",
+          "text": "Interpret the result: Is the model perfect?",
+          "solution": "**No.** A perfect model has $RSS = 0$ and $R^2 = 1$; here two predictions are off by 1. Still, $R^2 \\approx 0.92$ means the model explains about 92% of the variance of the target around its mean: a very good fit, much better than always predicting $\\bar y$ ($R^2 = 0$)."
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 5 parts."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "models",
+        "empirical-risk"
+      ],
+      "points": 4,
+      "text": "**Linear Regression Closed Form.** Consider a simple 1D regression problem with no bias ($y = wx$). Dataset:\n\n$$(1, 2), \\quad (2, 3), \\quad (3, 4)$$\n\nWe want to find the optimal $w$ that minimizes the sum of squared errors $\\sum (y_i - w x_i)^2$. The closed form solution is $w^* = \\dfrac{\\sum x_i y_i}{\\sum x_i^2}$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate $\\sum x_i y_i$.",
+          "numeric": [
+            {
+              "label": "Σ xᵢyᵢ",
+              "value": 20
+            }
+          ],
+          "solution": "$$\\sum x_iy_i = 1\\cdot 2 + 2\\cdot 3 + 3\\cdot 4 = 2 + 6 + 12 = 20$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate $\\sum x_i^2$.",
+          "numeric": [
+            {
+              "label": "Σ xᵢ²",
+              "value": 14
+            }
+          ],
+          "solution": "$$\\sum x_i^2 = 1 + 4 + 9 = 14$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the optimal weight $w^*$.",
+          "numeric": [
+            {
+              "label": "w*",
+              "value": 1.428571
+            }
+          ],
+          "solution": "$$w^* = \\frac{20}{14} = \\frac{10}{7} \\approx 1.4286$$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the predicted value for a new query point $x_q = 5$.",
+          "numeric": [
+            {
+              "label": "ŷ(5)",
+              "value": 7.142857
+            }
+          ],
+          "solution": "$$\\hat y = w^*\\cdot x_q = \\frac{10}{7}\\cdot 5 = \\frac{50}{7} \\approx 7.143$$"
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "gradient-descent"
+      ],
+      "points": 3,
+      "text": "**Learning Rate Effect.** Consider the objective function $J(w) = w^2$. The gradient is $\\nabla J(w) = 2w$. Start at $w^{(0)} = 5$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Perform one GD step with **Learning Rate $\\alpha = 0.1$**. Calculate $w^{(1)}$.",
+          "numeric": [
+            {
+              "label": "w⁽¹⁾ (α = 0.1)",
+              "value": 4
+            }
+          ],
+          "solution": "$$w^{(1)} = 5 - 0.1\\cdot(2\\cdot 5) = 5 - 1 = 4$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Perform one GD step with **Learning Rate $\\alpha = 1.1$**. Calculate $w^{(1)}$.",
+          "numeric": [
+            {
+              "label": "w⁽¹⁾ (α = 1.1)",
+              "value": -6
+            }
+          ],
+          "solution": "$$w^{(1)} = 5 - 1.1\\cdot(2\\cdot 5) = 5 - 11 = -6$$"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Explain what happens in the second case relative to the optimal solution ($w^* = 0$).",
+          "solution": "The update is $w^{(t+1)} = w^{(t)} - 2\\alpha w^{(t)} = (1 - 2\\alpha)\\,w^{(t)}$.\n\n- $\\alpha = 0.1$: factor $0.8$, so $|w|$ shrinks every step and GD converges to $w^* = 0$.\n- $\\alpha = 1.1$: factor $-1.2$. The step **overshoots** the minimum: $w$ jumps from $5$ to $-6$, i.e. to the other side and **farther** from 0 than before. Repeating gives $7.2, -8.64, 10.37, \\dots$: the iterates oscillate in sign with growing magnitude and GD **diverges**.\n\nFor this function GD converges only if $|1 - 2\\alpha| < 1$, i.e. $0 < \\alpha < 1$."
+        }
+      ],
+      "source": "ML4N Theme 2, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    }
+  ]
+}

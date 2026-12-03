@@ -1,0 +1,586 @@
+{
+  "id": "sim-b",
+  "kind": "practice",
+  "title": "ML4N Simulation B",
+  "duration_min": 90,
+  "total_points": 33,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "data-features",
+        "statistics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Nominal attributes allow for meaningful order comparisons (e.g., $A < B$).",
+              "answer": false,
+              "explanation": "Nominal attributes (e.g. protocol name, device brand) only support equality ($=$, $\\neq$). Order comparisons are meaningful for **ordinal** attributes (e.g. Low < Medium < High)."
+            },
+            {
+              "text": "Pearson correlation coefficient $\\rho$ captures only linear relationships between features.",
+              "answer": true,
+              "explanation": "$\\rho$ measures the strength of the **linear** relationship. A perfect non-linear dependence (e.g. $y = x^2$ on a symmetric interval) can give $\\rho \\approx 0$; for monotonic relationships use Spearman."
+            },
+            {
+              "text": "t-SNE is a linear dimensionality reduction technique suitable for preserving global distances.",
+              "answer": false,
+              "explanation": "t-SNE is **non-linear** and preserves the **local** neighbourhood structure; distances between far-apart clusters in a t-SNE plot are not meaningful. PCA is the linear technique."
+            },
+            {
+              "text": "In a Histogram, the height of the bar represents the probability density at a specific point.",
+              "answer": false,
+              "explanation": "The bar height is the **count** (or relative frequency) of samples falling in the whole **bin**. Even in a density-normalised histogram it is the average density over the bin interval, not the density at a single point."
+            },
+            {
+              "text": "Stratified sampling ensures that the class distribution in the sample matches the original dataset.",
+              "answer": true,
+              "explanation": "Stratified sampling samples each class (stratum) separately in proportion to its size, so the sample keeps the class proportions of the original dataset (up to rounding)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Statement 4: False relies on 'at a specific point' (bar = count or average density over a bin). Please confirm."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "gradient-descent"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "High Bias in a model typically indicates Underfitting.",
+              "answer": true,
+              "explanation": "High bias means the model is too simple to capture the true relationship: both training and validation errors are high, which is underfitting."
+            },
+            {
+              "text": "Stochastic Gradient Descent (SGD) computes the gradient using the entire dataset at each step.",
+              "answer": false,
+              "explanation": "Using the entire dataset is **batch** gradient descent. SGD estimates the gradient from a single sample (or a small mini-batch) at each step."
+            },
+            {
+              "text": "Support Vector Machines (SVM) with a linear kernel can model non-linear decision boundaries.",
+              "answer": false,
+              "explanation": "With a linear kernel the decision boundary is a hyperplane $w^T x + b = 0$ in the input space. Non-linear boundaries require a non-linear kernel (polynomial, RBF, …) or non-linear features."
+            },
+            {
+              "text": "Random Forests reduce the variance of a single Decision Tree by averaging predictions.",
+              "answer": true,
+              "explanation": "A Random Forest averages (or votes over) many decorrelated trees trained on bootstrap samples with random feature subsets (bagging); averaging reduces the variance of the single deep tree while keeping its low bias."
+            },
+            {
+              "text": "In Logistic Regression, the output is a probability value between 0 and 1.",
+              "answer": true,
+              "explanation": "The output is $\\sigma(w^T x + b) = \\frac{1}{1 + e^{-(w^T x + b)}} \\in (0, 1)$, interpreted as $P(y = 1 \\mid x)$."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Area Under the ROC Curve (AUC) of 0.5 indicates a perfect classifier.",
+              "answer": false,
+              "explanation": "AUC = 0.5 is the performance of a **random** classifier (the ROC is the diagonal). A perfect classifier has AUC = 1."
+            },
+            {
+              "text": "Mean Absolute Error (MAE) is more sensitive to outliers than Mean Squared Error (MSE).",
+              "answer": false,
+              "explanation": "MSE squares the errors, so a large error weighs much more (an error of 10 contributes 100). MSE is the **more** sensitive one; MAE grows only linearly."
+            },
+            {
+              "text": "The Adjusted Rand Index (ARI) can assume negative values.",
+              "answer": true,
+              "explanation": "ARI is corrected for chance: its expected value for random labelings is 0, its maximum is 1, and it becomes negative when the agreement is worse than expected by chance."
+            },
+            {
+              "text": "Gaussian Mixture Models (GMM) perform \"soft\" clustering (probabilistic assignment).",
+              "answer": true,
+              "explanation": "Each point gets a posterior probability (responsibility) of belonging to each Gaussian component, instead of a hard label as in K-Means."
+            },
+            {
+              "text": "$R^2$ (R-squared) score can never be negative.",
+              "answer": false,
+              "explanation": "$R^2 = 1 - \\frac{SS_{res}}{SS_{tot}}$ is negative when the model is worse than always predicting the mean ($SS_{res} > SS_{tot}$), which can happen on test data or for models without intercept."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "Consider two data points represented as vectors in a 2D space:\n\n$$A = [1, 2] \\qquad B = [2, 1]$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the **Euclidean Distance** between $A$ and $B$.",
+          "numeric": [
+            {
+              "label": "Euclidean distance",
+              "value": 1.414214
+            }
+          ],
+          "solution": "$$d(A, B) = \\sqrt{(1 - 2)^2 + (2 - 1)^2} = \\sqrt{1 + 1} = \\sqrt{2} \\approx 1.4142$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the **Cosine Similarity** between $A$ and $B$.",
+          "numeric": [
+            {
+              "label": "Cosine similarity",
+              "value": 0.8
+            }
+          ],
+          "solution": "$$\\cos(A, B) = \\frac{A \\cdot B}{\\|A\\|\\,\\|B\\|} = \\frac{1 \\cdot 2 + 2 \\cdot 1}{\\sqrt{5}\\,\\sqrt{5}} = \\frac{4}{5} = 0.8$$\n\n(The angle between them is $\\arccos 0.8 \\approx 36.9^\\circ$.)"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Which metric suggests the points are more similar? (Interpret the values: recall Cosine range is $[-1, 1]$ and Euclidean is $[0, \\infty)$.)",
+          "solution": "The two numbers live on different scales, so each must be read against its own range:\n\n- **Cosine similarity = 0.8** is close to the maximum 1 (the range is $[-1, 1]$): the two vectors point in a very similar direction. This metric says the points are **quite similar**.\n- **Euclidean distance = $\\sqrt{2} \\approx 1.41$** has no upper bound, so it has to be compared with the size of the vectors: both have norm $\\sqrt{5} \\approx 2.24$, so the distance is about 63% of their length, which is not small. This metric suggests a **moderate** difference.\n\nConclusion: **cosine similarity** suggests a stronger similarity, because it ignores the magnitudes (here equal) and looks only at the direction, while the Euclidean distance captures the fact that the two coordinates are swapped."
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts. Part 3 is open-ended and its expected answer is not unique (it depends on how one normalises the Euclidean distance). The solution argues for cosine similarity; please check it matches the intended answer."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "models",
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "You are given a training set for a Regression problem with 1 feature $x$ and target $y$:\n\n| $x$ | $y$ |\n|---:|---:|\n| 1 | 2 |\n| 2 | 4 |\n| 4 | 8 |\n| 5 | 9 |\n\nYou need to predict the value for a query point $x_q = 3$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "Identify the 2 Nearest Neighbors ($k = 2$) of $x_q$ using Manhattan distance $|x_i - x_q|$. Select the training samples that are neighbours.",
+          "multiple": true,
+          "options": [
+            {
+              "id": "x1",
+              "text": "$x = 1$ ($y = 2$)"
+            },
+            {
+              "id": "x2",
+              "text": "$x = 2$ ($y = 4$)"
+            },
+            {
+              "id": "x4",
+              "text": "$x = 4$ ($y = 8$)"
+            },
+            {
+              "id": "x5",
+              "text": "$x = 5$ ($y = 9$)"
+            }
+          ],
+          "correct": [
+            "x2",
+            "x4"
+          ],
+          "solution": "Distances from $x_q = 3$: $|1 - 3| = 2$, $|2 - 3| = 1$, $|4 - 3| = 1$, $|5 - 3| = 2$.\n\nThe two smallest are $x = 2$ and $x = 4$ (both at distance 1), so they are the 2 nearest neighbours; no tie-breaking is needed."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the predicted value $\\hat{y}$ for $x_q$ using k-NN Regression (average of the neighbors' targets).",
+          "numeric": [
+            {
+              "label": "ŷ",
+              "value": 6
+            }
+          ],
+          "solution": "$$\\hat{y} = \\frac{4 + 8}{2} = 6$$"
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "Consider a 1D dataset: $D = \\{1, 2, 3, 8, 9, 20\\}$. We apply the DBSCAN algorithm with parameters: $\\varepsilon = 1.5$ (radius) and $MinPts = 2$ (minimum points to be a core point, including itself).",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "Identify the **Core Points** in the dataset.",
+          "multiple": true,
+          "options": [
+            {
+              "id": "p1",
+              "text": "1"
+            },
+            {
+              "id": "p2",
+              "text": "2"
+            },
+            {
+              "id": "p3",
+              "text": "3"
+            },
+            {
+              "id": "p8",
+              "text": "8"
+            },
+            {
+              "id": "p9",
+              "text": "9"
+            },
+            {
+              "id": "p20",
+              "text": "20"
+            }
+          ],
+          "correct": [
+            "p1",
+            "p2",
+            "p3",
+            "p8",
+            "p9"
+          ],
+          "solution": "$\\varepsilon$-neighbourhood of each point (points at distance $\\le 1.5$, itself included):\n\n| Point | Neighbourhood | Size | Core? |\n|---:|:---|---:|:---:|\n| 1 | {1, 2} | 2 | yes |\n| 2 | {1, 2, 3} | 3 | yes |\n| 3 | {2, 3} | 2 | yes |\n| 8 | {8, 9} | 2 | yes |\n| 9 | {8, 9} | 2 | yes |\n| 20 | {20} | 1 | no |\n\nCore points: **1, 2, 3, 8, 9**."
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "Identify the **Noise Points** (Outliers) in the dataset.",
+          "multiple": true,
+          "options": [
+            {
+              "id": "p1",
+              "text": "1"
+            },
+            {
+              "id": "p2",
+              "text": "2"
+            },
+            {
+              "id": "p3",
+              "text": "3"
+            },
+            {
+              "id": "p8",
+              "text": "8"
+            },
+            {
+              "id": "p9",
+              "text": "9"
+            },
+            {
+              "id": "p20",
+              "text": "20"
+            }
+          ],
+          "correct": [
+            "p20"
+          ],
+          "solution": "20 is not a core point and is not within $\\varepsilon$ of any core point (the nearest point, 9, is 11 away), so it is not a border point either: **20 is noise**."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "How many clusters are found?",
+          "numeric": [
+            {
+              "label": "Number of clusters",
+              "value": 2
+            }
+          ],
+          "solution": "Core points that are within $\\varepsilon$ of each other are density-connected:\n\n- 1–2–3 are chained (consecutive distances 1) → cluster $\\{1, 2, 3\\}$\n- 8–9 → cluster $\\{8, 9\\}$\n\nThe gap 3 → 8 (distance 5) is larger than $\\varepsilon$, so they are separate. **2 clusters**, plus the noise point 20."
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "gradient-descent",
+        "models"
+      ],
+      "points": 4,
+      "text": "Consider a **Support Vector Machine (SVM)** problem. The hypothesis is $h(x) = w \\cdot x$ (bias $b = 0$). The current weight is $w = 1.5$. We use the **Hinge Loss**: $L(y, h(x)) = \\max(0, 1 - y \\cdot h(x))$.\n\nConsider two training samples:\n\n- Sample A: $x_A = 2$, $y_A = +1$\n- Sample B: $x_B = -1$, $y_B = +1$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the Hinge Loss for Sample A.",
+          "numeric": [
+            {
+              "label": "Hinge loss A",
+              "value": 0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "$h(x_A) = 1.5 \\cdot 2 = 3$, margin $y_A\\,h(x_A) = 3$.\n\n$$L_A = \\max(0, 1 - 3) = \\max(0, -2) = 0$$\n\nSample A is correctly classified with margin larger than 1: no loss."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the Hinge Loss for Sample B.",
+          "numeric": [
+            {
+              "label": "Hinge loss B",
+              "value": 2.5
+            }
+          ],
+          "solution": "$h(x_B) = 1.5 \\cdot (-1) = -1.5$, margin $y_B\\,h(x_B) = -1.5$.\n\n$$L_B = \\max(0, 1 - (-1.5)) = 2.5$$\n\nSample B is misclassified (negative margin)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Perform a single Gradient Descent update step for $w$ based **only on Sample B**, with learning rate $\\alpha = 0.1$.\n\n*Hint: the subgradient of $\\max(0, 1 - z)$ w.r.t. $z$ is $-1$ if $z < 1$, else 0.*",
+          "numeric": [
+            {
+              "label": "Gradient ∂L/∂w",
+              "value": 1
+            },
+            {
+              "label": "Updated w",
+              "value": 1.4
+            }
+          ],
+          "solution": "With $z = y\\,w\\,x$, chain rule: $\\frac{\\partial L}{\\partial w} = \\frac{\\partial L}{\\partial z}\\cdot\\frac{\\partial z}{\\partial w}$, and $\\frac{\\partial z}{\\partial w} = y\\,x$.\n\nFor sample B, $z = -1.5 < 1$, so $\\frac{\\partial L}{\\partial z} = -1$:\n\n$$\\frac{\\partial L}{\\partial w} = -y_B\\,x_B = -(+1)(-1) = 1$$\n\nUpdate:\n$$w \\leftarrow w - \\alpha \\frac{\\partial L}{\\partial w} = 1.5 - 0.1 \\cdot 1 = 1.4$$\n\nThe weight moves towards making $h(x_B) = w \\cdot (-1)$ less negative, i.e. towards classifying B as $+1$."
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "models"
+      ],
+      "points": 3,
+      "text": "You have a model with a weight vector $w = [3, -4]$. We want to apply regularization.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the **L1 Regularization** term (LASSO penalty): $\\Omega_{L1}(w) = \\sum |w_i|$.",
+          "numeric": [
+            {
+              "label": "Ω_L1(w)",
+              "value": 7
+            }
+          ],
+          "solution": "$$\\Omega_{L1}(w) = |3| + |-4| = 7$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the **L2 Regularization** term (Ridge penalty): $\\Omega_{L2}(w) = \\sum w_i^2$.",
+          "numeric": [
+            {
+              "label": "Ω_L2(w)",
+              "value": 25
+            }
+          ],
+          "solution": "$$\\Omega_{L2}(w) = 3^2 + (-4)^2 = 9 + 16 = 25$$\n\n(As defined here it is the **squared** $L_2$ norm, with no square root: $\\|w\\|_2 = 5$, $\\|w\\|_2^2 = 25$.)"
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Explain briefly in one line which of the two regularizations promotes sparsity (setting weights to zero).",
+          "multiple": false,
+          "options": [
+            {
+              "id": "l1",
+              "text": "L1 (LASSO)"
+            },
+            {
+              "id": "l2",
+              "text": "L2 (Ridge)"
+            },
+            {
+              "id": "both",
+              "text": "Both equally"
+            },
+            {
+              "id": "none",
+              "text": "Neither"
+            }
+          ],
+          "correct": [
+            "l1"
+          ],
+          "solution": "**L1 (LASSO)**: its penalty grows linearly, so its (sub)gradient has constant size $\\lambda$ even for tiny weights and pushes them exactly to 0 (geometrically, the $L_1$ ball has corners on the axes). The $L_2$ gradient $2\\lambda w_i$ vanishes as $w_i \\to 0$, so Ridge shrinks weights but almost never makes them exactly zero."
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts. Part 3 asks for a one-line explanation: turned into a single choice; the explanation is in the solution."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "data-features",
+        "statistics"
+      ],
+      "points": 3,
+      "text": "Consider the feature vector: $X = [10, 20, 50]$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Apply Min-Max Normalization to transform $X$ into the range $[0, 1]$:\n\n$$x' = \\frac{x - \\min(X)}{\\max(X) - \\min(X)}$$\n\nWrite the resulting vector.",
+          "numeric": [
+            {
+              "label": "x′ for 10",
+              "value": 0,
+              "abs_tol": 0.005
+            },
+            {
+              "label": "x′ for 20",
+              "value": 0.25
+            },
+            {
+              "label": "x′ for 50",
+              "value": 1
+            }
+          ],
+          "solution": "$\\min(X) = 10$, $\\max(X) = 50$, range $= 40$:\n\n- $x' = \\frac{10 - 10}{40} = 0$\n- $x' = \\frac{20 - 10}{40} = 0.25$\n- $x' = \\frac{50 - 10}{40} = 1$\n\n$X' = [0, 0.25, 1]$"
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "If we used Z-Score standardization instead, would the resulting mean be 0?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "yes",
+              "text": "Yes"
+            },
+            {
+              "id": "no",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "yes"
+          ],
+          "solution": "**Yes.** $z_i = \\frac{x_i - \\mu}{\\sigma}$ and $\\frac{1}{n}\\sum_i (x_i - \\mu) = \\mu - \\mu = 0$, so the standardized values always have mean 0 (and standard deviation 1). Here $\\mu = 26.67$ and $z \\approx [-0.98, -0.39, 1.37]$, whose mean is 0 (checked with NumPy)."
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas",
+        "numpy"
+      ],
+      "points": 3,
+      "text": "You are given the following snippet of Python code using Pandas.\n\n```python\nimport pandas as pd\nimport numpy as np\n\ndf = pd.DataFrame({\n    'Device': ['A', 'B', 'A', 'A', 'B', 'C'],\n    'Traffic': [100, np.nan, 150, 100, 200, 50],\n    'Errors': [0, 1, 0, 2, 1, 5]\n})\n\n# Operation 1\ndf_clean = df.dropna()\n\n# Operation 2\ntraffic_sum = df_clean.groupby('Device')['Traffic'].sum()\n\nprint(\"Clean rows:\", len(df_clean))\nprint(\"Traffic A:\", traffic_sum['A'])\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "How many rows remain in `df_clean`? (Output of `print(\"Clean rows:\", ...)`.)",
+          "numeric": [
+            {
+              "label": "Rows in df_clean",
+              "value": 5
+            }
+          ],
+          "solution": "`dropna()` removes every row containing at least one NaN. Only the second row (Device B, Traffic NaN) has one, so **5** rows remain: `Clean rows: 5`."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "What is the value of Traffic A? (Output of the second print.)",
+          "numeric": [
+            {
+              "label": "Traffic A",
+              "value": 350
+            }
+          ],
+          "solution": "Rows of device A in `df_clean`: 100, 150, 100 → sum **350**. The column is float (it contained a NaN), so the print is `Traffic A: 350.0`."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "If we changed the `df_clean = df.dropna()` line to `df_clean = df.fillna(0)`, what would be the sum of traffic for Device B?",
+          "numeric": [
+            {
+              "label": "Traffic sum for B",
+              "value": 200
+            }
+          ],
+          "solution": "With `fillna(0)` no row is dropped and the NaN of device B becomes 0. Device B rows: 0 and 200 → sum **200** (`200.0`).\n\nNote: with `dropna()` the result for B would also be 200, since `sum()` ignores NaN anyway; the difference is in the number of rows (6 instead of 5) and in `count`/`mean`.\n\n(All outputs checked by running the code.)"
+        }
+      ],
+      "source": "ML4N Simulation B, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts. The PDF says 'If we changed line 10 to df.fillna(0)': in the printed listing line 10 is the '# Operation 1' comment, so it clearly means the dropna() line (line 11). The part text was reworded to name the line explicitly."
+    }
+  ]
+}

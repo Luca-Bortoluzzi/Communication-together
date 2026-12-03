@@ -1,0 +1,35 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { isVisible, visibleExercises, visibleTest, sectionize, KIND_LABEL } from '../assets/js/data.js';
+
+const draft = { id: 'a', status: 'draft' };
+const pub = { id: 'b', status: 'published' };
+
+test('drafts are hidden without preview, shown with preview', () => {
+  assert.equal(isVisible(draft, false), false);
+  assert.equal(isVisible(draft, undefined), false);
+  assert.equal(isVisible(draft, 'true'), false); // only the boolean true enables preview
+  assert.equal(isVisible(draft, true), true);
+  assert.equal(isVisible(pub, false), true);
+  assert.equal(isVisible({ id: 'c' }, true), false); // missing status never shown
+});
+
+test('a test with only drafts disappears for students', () => {
+  const t = { id: 't', exercises: [draft] };
+  assert.equal(visibleTest(t, false), null);
+  assert.deepEqual(visibleExercises({ exercises: [draft, pub] }, false), [pub]);
+  assert.equal(visibleTest(t, true).exercises.length, 1);
+});
+
+test('practice tests never appear among past exams and are labelled unofficial', () => {
+  const tests = [
+    { id: 'p', kind: 'practice' },
+    { id: 'o1', kind: 'official', date: '2024-01-30' },
+    { id: 's', kind: 'sample' },
+    { id: 'o2', kind: 'official', date: '2025-01-28' },
+  ];
+  const { past, practice } = sectionize(tests);
+  assert.deepEqual(past.map((t) => t.id), ['o2', 'o1', 's']);
+  assert.deepEqual(practice.map((t) => t.id), ['p']);
+  assert.match(KIND_LABEL.practice, /unofficial/i);
+});

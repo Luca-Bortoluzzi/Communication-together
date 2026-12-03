@@ -1,0 +1,497 @@
+{
+  "id": "sim-f",
+  "kind": "practice",
+  "title": "ML4N Simulation F (Original)",
+  "duration_min": 90,
+  "total_points": 32,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "statistics",
+        "data-features"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "A Correlation Matrix describes the linear relationship between pairs of features.",
+              "answer": true,
+              "explanation": "Entry $(i, j)$ is the (Pearson) correlation between features $i$ and $j$, which measures the strength and sign of their **linear** relationship."
+            },
+            {
+              "text": "Data Sampling is used to increase the dimensionality of the dataset.",
+              "answer": false,
+              "explanation": "Sampling selects a subset of the **rows** (samples), e.g. to reduce size or rebalance classes. Dimensionality is the number of **features** (columns), which sampling does not change."
+            },
+            {
+              "text": "The \"Mode\" is the value that appears most frequently in a dataset.",
+              "answer": true,
+              "explanation": "This is the definition of the mode."
+            },
+            {
+              "text": "Standardization (Z-score) is sensitive to the presence of outliers.",
+              "answer": true,
+              "explanation": "$z = (x - \\mu)/\\sigma$ uses the mean and standard deviation, both strongly affected by outliers. Robust alternatives use the median and the IQR."
+            },
+            {
+              "text": "A Scatter Plot is typically used to visualize the distribution of a single variable.",
+              "answer": false,
+              "explanation": "A scatter plot shows the relationship between **two** variables. The distribution of a single variable is shown with a histogram, a boxplot or a density plot."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "A Random Forest is an example of an Ensemble Learning method.",
+              "answer": true,
+              "explanation": "It combines many decision trees trained on bootstrap samples with random feature subsets (bagging), and aggregates their votes/averages."
+            },
+            {
+              "text": "In k-Means, the algorithm stops when the centroids do not change significantly between iterations.",
+              "answer": true,
+              "explanation": "The standard stopping criterion is convergence: assignments/centroids no longer change (or change less than a tolerance), or a maximum number of iterations is reached."
+            },
+            {
+              "text": "Logistic Regression allows predicting a continuous numerical value (e.g., temperature).",
+              "answer": false,
+              "explanation": "Logistic Regression is a **classification** model: it outputs a probability $\\sigma(w^T x)$ of belonging to a class. A continuous target like temperature needs a regression model (e.g. Linear Regression)."
+            },
+            {
+              "text": "A Support Vector Machine (SVM) tries to maximize the margin between the decision boundary and the nearest data points.",
+              "answer": true,
+              "explanation": "The SVM looks for the separating hyperplane with the maximum margin to the closest points (the support vectors)."
+            },
+            {
+              "text": "DBSCAN requires the user to specify the number of clusters $k$ beforehand.",
+              "answer": false,
+              "explanation": "DBSCAN takes $\\varepsilon$ (neighbourhood radius) and `min_samples`; the number of clusters comes out of the density structure. It is k-Means that needs $k$."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "empirical-risk",
+        "gradient-descent",
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Stochastic Gradient Descent (SGD) updates parameters after computing the error on the entire dataset.",
+              "answer": false,
+              "explanation": "That is (full-)batch gradient descent. SGD updates the parameters after each single sample (or a small mini-batch)."
+            },
+            {
+              "text": "Cross-Validation is a technique used to estimate the generalization error of a model.",
+              "answer": true,
+              "explanation": "Training on $k-1$ folds and evaluating on the held-out fold, repeated $k$ times, gives an estimate of the error on unseen data."
+            },
+            {
+              "text": "High Variance typically implies that the model is Underfitting the training data.",
+              "answer": false,
+              "explanation": "High variance means the model changes a lot with the training set: it fits the noise, i.e. it is **overfitting**. Underfitting is associated with high bias."
+            },
+            {
+              "text": "The Loss Function measures the discrepancy between the predicted value and the actual value.",
+              "answer": true,
+              "explanation": "The loss $L((x, y), h)$ quantifies how far the prediction $h(x)$ is from the true label $y$ (e.g. squared error, cross-entropy)."
+            },
+            {
+              "text": "Early Stopping is a regularization technique used to prevent Overfitting.",
+              "answer": true,
+              "explanation": "Training stops when the validation error starts increasing, which limits how much the model can fit the training noise; it acts as implicit regularization."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "Consider two points in a 2D space:\n\n$$A = (1, 5) \\qquad B = (4, 1)$$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the **Manhattan Distance** ($L_1$ norm) between $A$ and $B$.",
+          "numeric": [
+            {
+              "label": "L₁ distance",
+              "value": 7
+            }
+          ],
+          "solution": "$$d_1(A, B) = |1 - 4| + |5 - 1| = 3 + 4 = 7$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the **Euclidean Distance** ($L_2$ norm) between $A$ and $B$.",
+          "numeric": [
+            {
+              "label": "L₂ distance",
+              "value": 5
+            }
+          ],
+          "solution": "$$d_2(A, B) = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$$"
+        },
+        {
+          "label": "C",
+          "type": "choice",
+          "text": "Which distance is smaller?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Manhattan ($L_1$)"
+            },
+            {
+              "id": "b",
+              "text": "Euclidean ($L_2$)"
+            },
+            {
+              "id": "c",
+              "text": "They are equal"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "$5 < 7$: the **Euclidean** distance is smaller. In general $d_2 \\le d_1$ (the straight line is never longer than the path along the axes), with equality only when the points differ in a single coordinate."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "probability"
+      ],
+      "points": 4,
+      "text": "You have the following small dataset of 5 samples. Feature $X$ is binary (0 or 1), Label $Y$ is binary (A or B).\n\n| $X$ | $Y$ |\n|:---:|:---:|\n| 0 | A |\n| 0 | A |\n| 1 | B |\n| 1 | A |\n| 0 | B |",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Calculate the probability $P(X = 0)$.",
+          "numeric": [
+            {
+              "label": "P(X=0)",
+              "value": 0.6
+            }
+          ],
+          "solution": "Rows 1, 2 and 5 have $X = 0$: $P(X=0) = \\frac{3}{5} = 0.6$."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Calculate the conditional probability $P(Y = A \\mid X = 0)$.",
+          "numeric": [
+            {
+              "label": "P(Y=A | X=0)",
+              "value": 0.666667
+            }
+          ],
+          "solution": "Among the 3 samples with $X = 0$, 2 have $Y = A$:\n\n$$P(Y=A \\mid X=0) = \\frac{2}{3} \\approx 0.667$$"
+        },
+        {
+          "label": "C",
+          "type": "choice",
+          "text": "Based on a Naive Bayes approach, if a new sample has $X = 0$, which class would you predict?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "A"
+            },
+            {
+              "id": "b",
+              "text": "B"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "Compare $P(X=0 \\mid Y)\\,P(Y)$ for the two classes:\n\n- Class A: $P(A) = \\frac{3}{5}$, $P(X=0 \\mid A) = \\frac{2}{3}$ → $\\frac{2}{3}\\cdot\\frac{3}{5} = 0.4$\n- Class B: $P(B) = \\frac{2}{5}$, $P(X=0 \\mid B) = \\frac{1}{2}$ → $\\frac{1}{2}\\cdot\\frac{2}{5} = 0.2$\n\nDividing by $P(X=0) = 0.6$: $P(A \\mid X=0) = 2/3$, $P(B \\mid X=0) = 1/3$. Predict **A**."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "Consider a Single Linkage Hierarchical Clustering. You have two clusters of 1D points:\n\n- Cluster $C_1 = \\{2, 5\\}$\n- Cluster $C_2 = \\{8, 12\\}$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Calculate the pairwise distances between all points in $C_1$ and all points in $C_2$ (4 distances total).",
+          "numeric": [
+            {
+              "label": "d(2, 8)",
+              "value": 6
+            },
+            {
+              "label": "d(2, 12)",
+              "value": 10
+            },
+            {
+              "label": "d(5, 8)",
+              "value": 3
+            },
+            {
+              "label": "d(5, 12)",
+              "value": 7
+            }
+          ],
+          "solution": "In 1D the distance is $|a - b|$:\n\n| | 8 | 12 |\n|---:|---:|---:|\n| **2** | 6 | 10 |\n| **5** | 3 | 7 |"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "What is the distance between Cluster $C_1$ and Cluster $C_2$ according to Single Linkage (min distance)?",
+          "numeric": [
+            {
+              "label": "Single linkage",
+              "value": 3
+            }
+          ],
+          "solution": "$$d_{single}(C_1, C_2) = \\min\\{6, 10, 3, 7\\} = 3$$ (the closest pair, 5 and 8)."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "What would be the distance according to Complete Linkage (max distance)?",
+          "numeric": [
+            {
+              "label": "Complete linkage",
+              "value": 10
+            }
+          ],
+          "solution": "$$d_{complete}(C_1, C_2) = \\max\\{6, 10, 3, 7\\} = 10$$ (the farthest pair, 2 and 12)."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the parts: split equally."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "neural-networks"
+      ],
+      "points": 4,
+      "text": "Consider a single neuron (Perceptron) with inputs $\\mathbf{x} = [x_1, x_2]$. Weights are $\\mathbf{w} = [0.5, -1.0]$ and bias $b = 1.0$. Activation function is ReLU: $f(z) = \\max(0, z)$.\n\nGiven an input sample $\\mathbf{x} = [4, 2]$:",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the linear combination $z = w_1 x_1 + w_2 x_2 + b$.",
+          "numeric": [
+            {
+              "label": "z",
+              "value": 1
+            }
+          ],
+          "solution": "$$z = 0.5 \\cdot 4 + (-1.0) \\cdot 2 + 1.0 = 2 - 2 + 1 = 1$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the final output $h(\\mathbf{x}) = \\mathrm{ReLU}(z)$.",
+          "numeric": [
+            {
+              "label": "h(x)",
+              "value": 1
+            }
+          ],
+          "solution": "$z = 1 > 0$, so $h(\\mathbf{x}) = \\max(0, 1) = 1$."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "If the input was $\\mathbf{x} = [4, 6]$, what would be the output?",
+          "numeric": [
+            {
+              "label": "h(x) for x = [4, 6]",
+              "value": 0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "$$z = 0.5 \\cdot 4 + (-1.0) \\cdot 6 + 1.0 = 2 - 6 + 1 = -3$$\n\n$z < 0$, so the ReLU outputs $h(\\mathbf{x}) = \\max(0, -3) = 0$ (the neuron is inactive)."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics",
+        "empirical-risk"
+      ],
+      "points": 3,
+      "text": "You have a Regression model. True values: $y = [10, 20]$. Predicted values: $\\hat{y} = [12, 18]$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Calculate the Mean Absolute Error (MAE).",
+          "numeric": [
+            {
+              "label": "MAE",
+              "value": 2
+            }
+          ],
+          "solution": "Errors: $10 - 12 = -2$, $20 - 18 = 2$.\n\n$$MAE = \\frac{|-2| + |2|}{2} = 2$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Calculate the Mean Squared Error (MSE).",
+          "numeric": [
+            {
+              "label": "MSE",
+              "value": 4
+            }
+          ],
+          "solution": "$$MSE = \\frac{(-2)^2 + 2^2}{2} = \\frac{4 + 4}{2} = 4$$"
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the parts: split equally."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "statistics",
+        "pca",
+        "data-features"
+      ],
+      "points": 2,
+      "text": "You are analyzing a dataset and find that two features, \"Height in cm\" and \"Height in inches\", have a Pearson Correlation Coefficient of $\\rho = 1.0$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What does this value imply about the relationship between the two features?",
+          "solution": "$\\rho = 1$ means a **perfect positive linear relationship**: one feature is an exact increasing linear function of the other (here $\\text{cm} = 2.54 \\cdot \\text{inches}$). The two features carry exactly the same information."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "In the context of Dimensionality Reduction, what action should you take regarding these two features?",
+          "solution": "They are **redundant**: drop one of them (keep e.g. only the height in cm). Keeping both adds no information but adds a dimension and causes multicollinearity. PCA would find the same: the two features collapse onto a single principal component, the second one having zero variance."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 2 points between the parts: split equally."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 3,
+      "text": "Analyze the following Python code snippet using Pandas.\n\n```python\nimport pandas as pd\n\ndata = {\n    'Product': ['Apple', 'Banana', 'Apple', 'Orange', 'Banana'],\n    'Price': [1.2, 0.5, 1.3, 0.8, 0.6],\n    'Sold': [10, 20, 5, 15, 20]\n}\n\ndf = pd.DataFrame(data)\n\n# Operation A\ncheap_fruits = df[df['Price'] < 1.0]\n\n# Operation B\ntotal_sold_per_product = df.groupby('Product')['Sold'].sum()\n\nprint(len(cheap_fruits))\nprint(total_sold_per_product['Banana'])\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "What is the output of `print(len(cheap_fruits))`? (How many rows have Price less than 1.0?)",
+          "numeric": [
+            {
+              "label": "len(cheap_fruits)",
+              "value": 3
+            }
+          ],
+          "solution": "Prices below 1.0: 0.5 (Banana), 0.8 (Orange), 0.6 (Banana) → **3** rows. (Checked by running the code.)"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "What is the output of `print(total_sold_per_product['Banana'])`?",
+          "numeric": [
+            {
+              "label": "Banana total",
+              "value": 40
+            }
+          ],
+          "solution": "`groupby('Product')['Sold'].sum()` gives `Apple 15`, `Banana 40`, `Orange 15`. The two Banana rows sold $20 + 20 = 40$, so the output is **40**."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Write one line of code to calculate the `'Revenue'` column (Price multiplied by Sold).",
+          "solution": "```python\ndf['Revenue'] = df['Price'] * df['Sold']\n```\n\nThe multiplication is element-wise (row by row): Revenue = 12.0, 10.0, 6.5, 12.0, 12.0."
+        }
+      ],
+      "source": "ML4N Simulation F, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the parts: split equally."
+    }
+  ]
+}

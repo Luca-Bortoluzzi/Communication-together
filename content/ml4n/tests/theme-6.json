@@ -1,0 +1,619 @@
+{
+  "id": "theme-6",
+  "kind": "practice",
+  "title": "ML4N Theme 6: Neural Networks",
+  "duration_min": 90,
+  "total_points": 40,
+  "source_pdf": "ML4N_TEMI_TEMATICI.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Universal Approximation Theorem states that a feedforward neural network with a single hidden layer (containing a finite number of neurons) can approximate any continuous function, given appropriate activation functions.",
+              "answer": true,
+              "explanation": "This is the theorem (Cybenko, Hornik): one hidden layer with enough (finitely many) neurons and a suitable non-polynomial activation (e.g. sigmoid, ReLU) can approximate any continuous function on a compact set to any accuracy. It says nothing about how many neurons are needed or how to learn the weights."
+            },
+            {
+              "text": "The \"Vanishing Gradient\" problem is particularly severe when using ReLU activation functions compared to Sigmoid or Tanh.",
+              "answer": false,
+              "explanation": "It is the opposite: sigmoid and tanh saturate, and their derivatives ($\\le 0.25$ for the sigmoid) multiply layer after layer, so gradients vanish. ReLU has derivative 1 for positive inputs, which is why it mitigates the problem."
+            },
+            {
+              "text": "In a fully connected layer with $N$ inputs and $M$ outputs, the number of weight parameters (excluding bias) is $N + M$.",
+              "answer": false,
+              "explanation": "Every input is connected to every output: the weight matrix is $M \\times N$, so there are $N \\cdot M$ weights (plus $M$ biases)."
+            },
+            {
+              "text": "Softmax is typically applied to the output layer for multi-class classification problems because its outputs sum to 1.",
+              "answer": true,
+              "explanation": "Softmax $p_i = e^{z_i} / \\sum_j e^{z_j}$ maps the logits to positive values summing to 1, i.e. a probability distribution over the classes, used with the categorical cross-entropy loss."
+            },
+            {
+              "text": "Backpropagation is an algorithm used to calculate the gradient of the loss function with respect to the weights.",
+              "answer": true,
+              "explanation": "Backpropagation applies the chain rule backwards through the network to compute $\\partial L / \\partial w$ for every weight efficiently; the optimiser (e.g. SGD) then uses these gradients to update the weights."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Dropout is a regularization technique where randomly selected neurons are ignored during training.",
+              "answer": true,
+              "explanation": "During training each neuron is dropped (output set to 0) with probability $p$; at inference all neurons are used (with rescaling). This prevents co-adaptation and reduces overfitting."
+            },
+            {
+              "text": "A single Perceptron with a step activation function can solve the XOR problem.",
+              "answer": false,
+              "explanation": "A single perceptron has a linear decision boundary, and XOR is not linearly separable. You need at least one hidden layer."
+            },
+            {
+              "text": "Batch Normalization normalizes the inputs of each layer to have zero mean and unit variance, stabilizing learning.",
+              "answer": true,
+              "explanation": "BatchNorm standardises each feature of a layer's input using the mini-batch mean and variance (then applies a learned scale $\\gamma$ and shift $\\beta$). This stabilises and speeds up training."
+            },
+            {
+              "text": "An \"Epoch\" consists of one forward pass and one backward pass of a single training example.",
+              "answer": false,
+              "explanation": "An epoch is one full pass over the **whole training set**. One forward + backward pass on a single batch is one **iteration** (step)."
+            },
+            {
+              "text": "The Rectified Linear Unit (ReLU) is defined as $f(x) = \\max(0, x)$ and its derivative is 1 for $x > 0$.",
+              "answer": true,
+              "explanation": "Correct: $f'(x) = 1$ for $x > 0$, $0$ for $x < 0$ (undefined at 0, usually set to 0 in practice)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 3: True in the course sense, although BatchNorm also applies a learned scale/shift after normalising, so the layer inputs are not exactly zero-mean/unit-variance. Please confirm."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "If we initialize all weights and biases to zero, a neural network with hidden layers will effectively behave like a linear model (symmetry problem).",
+              "answer": false,
+              "explanation": "Zero initialisation causes the **symmetry problem**: all neurons of a hidden layer compute the same output and receive the same gradient, so they stay identical and the layer behaves like a single neuron. The non-linear activations are still there, so the network does not become a linear model; it loses its capacity because the neurons cannot differentiate."
+            },
+            {
+              "text": "Stochastic Gradient Descent (SGD) updates parameters more frequently than Batch Gradient Descent.",
+              "answer": true,
+              "explanation": "Batch GD makes one update per epoch (gradient on the whole training set); SGD updates after every sample (or mini-batch), i.e. many times per epoch."
+            },
+            {
+              "text": "The Cross-Entropy Loss is preferred over Mean Squared Error (MSE) for regression problems.",
+              "answer": false,
+              "explanation": "Cross-entropy compares probability distributions and is the standard loss for **classification**. For regression the usual choice is MSE (or MAE/Huber)."
+            },
+            {
+              "text": "In a Convolutional Neural Network (CNN), pooling layers are used to reduce the spatial dimensions of the feature maps.",
+              "answer": true,
+              "explanation": "Max/average pooling downsamples each feature map (e.g. 2×2 pooling halves height and width), reducing computation and adding some translation invariance."
+            },
+            {
+              "text": "Early Stopping involves monitoring the Training Loss and stopping when it starts to increase.",
+              "answer": false,
+              "explanation": "Early stopping monitors the **validation** loss: training stops when it stops improving (overfitting begins). The training loss usually keeps decreasing."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 1 is ambiguous: the parenthesis '(symmetry problem)' could mean the author expects True. Answer False because zero init makes hidden neurons identical (the net acts like one neuron per layer) but does not remove the non-linearity. Please confirm the intended answer."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "neural-networks"
+      ],
+      "points": 5,
+      "text": "**Single Neuron Forward Pass**\n\nConsider a single neuron with 3 inputs $\\mathbf{x} = [x_1, x_2, x_3]$ and bias $b$.\n\n- Inputs: $\\mathbf{x} = [2, -1, 3]$\n- Weights: $\\mathbf{w} = [0.5, 1.0, -0.5]$\n- Bias: $b = -1$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the linear combination (logit) $z = \\sum_i w_i x_i + b$.",
+          "numeric": [
+            {
+              "label": "z",
+              "value": -2.5,
+              "accept": [
+                -1.5
+              ]
+            }
+          ],
+          "solution": "$$z = 0.5 \\cdot 2 + 1.0 \\cdot (-1) + (-0.5) \\cdot 3 + (-1) = 1 - 1 - 1.5 - 1 = -2.5$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the output $a$ if the activation function is **ReLU**.",
+          "numeric": [
+            {
+              "label": "a (ReLU)",
+              "value": 0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "$a = \\max(0, -2.5) = 0$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the output $a$ if the activation function is **Binary Step** (Threshold at 0).",
+          "numeric": [
+            {
+              "label": "a (step)",
+              "value": 0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "$z = -2.5 < 0$, so the step function outputs $a = 0$."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the output $a$ if the activation function is **Sigmoid** $\\sigma(z) = \\dfrac{1}{1 + e^{-z}}$. (Use $e^{1.5} \\approx 4.48$, $e^{-1.5} \\approx 0.22$, $e^{-0.5} \\approx 0.6$.)",
+          "numeric": [
+            {
+              "label": "a (sigmoid)",
+              "value": 0.075858,
+              "accept": [
+                0.182426
+              ]
+            }
+          ],
+          "solution": "$$a = \\sigma(-2.5) = \\frac{1}{1 + e^{2.5}} = \\frac{1}{1 + 12.18} \\approx 0.0759$$\n\nNote: the hints given in the text ($e^{1.5}$, …) do not match $z = -2.5$; they fit $z = -1.5$ (the logit **without** the bias), which would give $\\sigma(-1.5) = 1/(1 + 4.48) \\approx 0.182$. With the bias $b = -1$ as stated, $z = -2.5$ and you need $e^{2.5} \\approx 12.18$.\n\n(Computed with Python.)"
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 4 parts. PDF inconsistency: with b = -1 the logit is z = -2.5, but the hints (e^1.5 ≈ 4.48, e^-1.5, e^-0.5) only make sense for z = -1.5, i.e. the author probably forgot the bias. The answers use z = -2.5 (sigmoid 0.0759); a student following the hints would get 0.182 and be marked wrong. Decide whether to keep, or change the expected values / add a note to the text. PDF ERROR: the hints (e^1.5, e^-1.5) only fit z = -1.5 (bias ignored). Also accepted (accept): z = -1.5 and sigmoid 0.182426. Fix the exercise text or the expected values before publishing."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "neural-networks"
+      ],
+      "points": 4,
+      "text": "**Architecture Parameter Counting**\n\nYou are designing a Fully Connected Neural Network (Multilayer Perceptron):\n\n- Input Layer: 10 neurons\n- Hidden Layer 1: 50 neurons\n- Hidden Layer 2: 20 neurons\n- Output Layer: 2 neurons",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the number of parameters (weights + biases) between Input and Hidden 1.",
+          "numeric": [
+            {
+              "label": "Parameters Input → Hidden 1",
+              "value": 550
+            }
+          ],
+          "solution": "$10 \\cdot 50$ weights $+ 50$ biases $= 500 + 50 = 550$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the number of parameters between Hidden 1 and Hidden 2.",
+          "numeric": [
+            {
+              "label": "Parameters Hidden 1 → Hidden 2",
+              "value": 1020
+            }
+          ],
+          "solution": "$50 \\cdot 20 + 20 = 1000 + 20 = 1020$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the number of parameters between Hidden 2 and Output.",
+          "numeric": [
+            {
+              "label": "Parameters Hidden 2 → Output",
+              "value": 42
+            }
+          ],
+          "solution": "$20 \\cdot 2 + 2 = 40 + 2 = 42$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "What is the **Total** number of trainable parameters in this network?",
+          "numeric": [
+            {
+              "label": "Total parameters",
+              "value": 1612
+            }
+          ],
+          "solution": "$$550 + 1020 + 42 = 1612$$\n\nGeneral rule: a dense layer from $n_{in}$ to $n_{out}$ neurons has $n_{in} \\cdot n_{out} + n_{out}$ parameters. The input layer has no parameters."
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "neural-networks"
+      ],
+      "points": 5,
+      "text": "**Full Network Forward Pass**\n\nConsider a network with:\n\n- Input Layer: 2 neurons ($i_1, i_2$). Input $x = [1, 2]$.\n- Hidden Layer: 2 neurons ($h_1, h_2$). Activation: **ReLU**.\n- Output Layer: 1 neuron ($o$). Activation: **Linear** (Identity).\n\nWeights Input → Hidden: $W^{(1)} = \\begin{bmatrix} 1 & 0.5 \\\\ -1 & 1 \\end{bmatrix}$ (rows are hidden neurons, columns are inputs). Bias Hidden: $b^{(1)} = [0, -1]$.\n\nWeights Hidden → Output: $W^{(2)} = [1, -2]$. Bias Output: $b^{(2)} = 1$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the net input $z_{h1}$ and $z_{h2}$ for the hidden layer.",
+          "numeric": [
+            {
+              "label": "z_h1",
+              "value": 2
+            },
+            {
+              "label": "z_h2",
+              "value": 0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "$$z_{h1} = 1 \\cdot 1 + 0.5 \\cdot 2 + 0 = 2$$\n$$z_{h2} = -1 \\cdot 1 + 1 \\cdot 2 + (-1) = 0$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the activations $a_{h1}$ and $a_{h2}$ using ReLU.",
+          "numeric": [
+            {
+              "label": "a_h1",
+              "value": 2
+            },
+            {
+              "label": "a_h2",
+              "value": 0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "$a_{h1} = \\max(0, 2) = 2$, $a_{h2} = \\max(0, 0) = 0$."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the net input $z_{out}$ for the output layer.",
+          "numeric": [
+            {
+              "label": "z_out",
+              "value": 3
+            }
+          ],
+          "solution": "$$z_{out} = 1 \\cdot 2 + (-2) \\cdot 0 + 1 = 3$$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "What is the final prediction $\\hat{y}$?",
+          "numeric": [
+            {
+              "label": "ŷ",
+              "value": 3
+            }
+          ],
+          "solution": "The output activation is the identity, so $\\hat{y} = z_{out} = 3$.\n\n(Checked with NumPy: `W1 @ x + b1 = [2, 0]`, output 3.)"
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "neural-networks"
+      ],
+      "points": 4,
+      "text": "**Loss Functions Calculation**\n\nGiven the prediction from a model $\\hat{y} = 0.8$. True Label $y = 1$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Squared Error Loss**: $L = (y - \\hat{y})^2$.",
+          "numeric": [
+            {
+              "label": "Squared error",
+              "value": 0.04
+            }
+          ],
+          "solution": "$L = (1 - 0.8)^2 = 0.2^2 = 0.04$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Binary Cross-Entropy (Log Loss)**: $L = -[y \\ln(\\hat{y}) + (1 - y)\\ln(1 - \\hat{y})]$. (Use $\\ln(0.8) \\approx -0.22$, $\\ln(0.2) \\approx -1.6$.)",
+          "numeric": [
+            {
+              "label": "Binary cross-entropy",
+              "value": 0.22
+            }
+          ],
+          "solution": "With $y = 1$ the second term vanishes:\n$$L = -\\ln(0.8) \\approx 0.22$$\n(Exact: 0.2231.) $\\ln(0.2)$ is not needed because $1 - y = 0$."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Absolute Error**: $L = |y - \\hat{y}|$.",
+          "numeric": [
+            {
+              "label": "Absolute error",
+              "value": 0.2
+            }
+          ],
+          "solution": "$L = |1 - 0.8| = 0.2$"
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "Which loss function penalizes this specific error (0.2 gap) more heavily: Squared or Absolute?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Squared error"
+            },
+            {
+              "id": "b",
+              "text": "Absolute error"
+            },
+            {
+              "id": "c",
+              "text": "They give the same penalty"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "**Absolute error** ($0.2 > 0.04$). When $|e| < 1$, squaring makes the error smaller ($e^2 < |e|$); the squared loss penalises more only for errors larger than 1, which is why MSE is more sensitive to outliers."
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "gradient-descent"
+      ],
+      "points": 5,
+      "text": "**Backpropagation (Output Layer)**\n\nConsider a single output neuron with **Sigmoid** activation: $a = \\sigma(z)$. Target $y$. Loss: **Binary Cross-Entropy** $L = -[y \\ln(a) + (1 - y)\\ln(1 - a)]$.\n\nWe want to calculate the gradient of the Loss w.r.t. the net input $z$: $\\delta = \\dfrac{\\partial L}{\\partial z}$. Chain Rule: $\\dfrac{\\partial L}{\\partial z} = \\dfrac{\\partial L}{\\partial a} \\cdot \\dfrac{\\partial a}{\\partial z}$.\n\nKnown derivatives:\n\n1. $\\dfrac{\\partial L}{\\partial a} = -\\dfrac{y}{a} + \\dfrac{1 - y}{1 - a} = \\dfrac{a - y}{a(1 - a)}$\n2. $\\dfrac{\\partial a}{\\partial z} = a(1 - a)$ (Derivative of Sigmoid)",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Multiply the two derivatives to find the simplified expression for $\\dfrac{\\partial L}{\\partial z}$.",
+          "solution": "$$\\frac{\\partial L}{\\partial z} = \\frac{a - y}{a(1 - a)} \\cdot a(1 - a) = a - y$$\n\nThe $a(1-a)$ terms cancel: with sigmoid + cross-entropy the error signal is simply prediction minus target, and it does not vanish when the sigmoid saturates."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Given $y = 1$ and predicted output $a = 0.7$, calculate the numerical value of the gradient $\\delta$.",
+          "numeric": [
+            {
+              "label": "δ",
+              "value": -0.3
+            }
+          ],
+          "solution": "$\\delta = a - y = 0.7 - 1 = -0.3$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "If the learning rate is $\\eta = 0.1$ and the input to this neuron was $h = 2$, what is the update for the weight $w$ connecting $h$ to the output? ($\\Delta w = -\\eta \\cdot \\frac{\\partial L}{\\partial w} = -\\eta \\cdot \\delta \\cdot h$)",
+          "numeric": [
+            {
+              "label": "Δw",
+              "value": 0.06
+            }
+          ],
+          "solution": "$$\\Delta w = -0.1 \\cdot (-0.3) \\cdot 2 = +0.06$$\n\nThe weight increases: this raises $z$ and therefore $a$, moving the prediction towards the target $y = 1$."
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "gradient-descent"
+      ],
+      "points": 5,
+      "text": "**Backpropagation (Hidden Layer)**\n\nConsider a Hidden Neuron $h$ (ReLU) connected to a single Output Neuron $o$ (Linear):\n\n$$z_h = w_{in}\\, x \\qquad a_h = \\mathrm{ReLU}(z_h) \\qquad z_o = w_{out}\\, a_h \\qquad \\hat{y} = z_o$$\n\nLoss $L = \\frac{1}{2}(y - \\hat{y})^2$.\n\nCurrent values: $x = 1$, $w_{in} = 1$, $w_{out} = 2$, $y = 0$. Forward pass: $z_h = 1 \\cdot 1 = 1 \\to a_h = 1$, $\\hat{y} = 2 \\cdot 1 = 2$. Loss $L = 0.5(0 - 2)^2 = 2$.\n\nWe want to update $w_{in}$. Chain Rule:\n$$\\frac{\\partial L}{\\partial w_{in}} = \\frac{\\partial L}{\\partial \\hat{y}} \\cdot \\frac{\\partial \\hat{y}}{\\partial a_h} \\cdot \\frac{\\partial a_h}{\\partial z_h} \\cdot \\frac{\\partial z_h}{\\partial w_{in}}$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate $\\dfrac{\\partial L}{\\partial \\hat{y}} = -(y - \\hat{y})$.",
+          "numeric": [
+            {
+              "label": "∂L/∂ŷ",
+              "value": 2
+            }
+          ],
+          "solution": "$-(0 - 2) = 2$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate $\\dfrac{\\partial \\hat{y}}{\\partial a_h} = w_{out}$.",
+          "numeric": [
+            {
+              "label": "∂ŷ/∂a_h",
+              "value": 2
+            }
+          ],
+          "solution": "$w_{out} = 2$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate $\\dfrac{\\partial a_h}{\\partial z_h}$ (Derivative of ReLU at $z_h = 1$).",
+          "numeric": [
+            {
+              "label": "∂a_h/∂z_h",
+              "value": 1
+            }
+          ],
+          "solution": "$z_h = 1 > 0$, so the ReLU derivative is $1$."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate $\\dfrac{\\partial z_h}{\\partial w_{in}} = x$.",
+          "numeric": [
+            {
+              "label": "∂z_h/∂w_in",
+              "value": 1
+            }
+          ],
+          "solution": "$x = 1$"
+        },
+        {
+          "label": "5",
+          "type": "numeric",
+          "text": "Multiply all terms to find $\\dfrac{\\partial L}{\\partial w_{in}}$.",
+          "numeric": [
+            {
+              "label": "∂L/∂w_in",
+              "value": 4
+            }
+          ],
+          "solution": "$$\\frac{\\partial L}{\\partial w_{in}} = 2 \\cdot 2 \\cdot 1 \\cdot 1 = 4$$\n\nA gradient-descent step would be $w_{in} \\leftarrow w_{in} - \\eta \\cdot 4$: $w_{in}$ decreases, which lowers $\\hat{y}$ towards the target 0."
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 5 parts."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "**Softmax Properties**\n\nOutput logits: $z = [2.0, 1.0, 0.1]$. Softmax Probabilities: $p_1, p_2, p_3$. Note: $e^2 \\approx 7.4$, $e^1 \\approx 2.7$, $e^{0.1} \\approx 1.1$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the sum of exponentials $\\sum e^{z_i}$.",
+          "numeric": [
+            {
+              "label": "Σ exp(z_i)",
+              "value": 11.2
+            }
+          ],
+          "solution": "$7.4 + 2.7 + 1.1 = 11.2$ (exact: 11.2125)."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the probability for Class 1 ($p_1$).",
+          "numeric": [
+            {
+              "label": "p₁",
+              "value": 0.660714
+            }
+          ],
+          "solution": "$p_1 = 7.4 / 11.2 \\approx 0.661$ (exact: 0.659)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the probability for Class 3 ($p_3$).",
+          "numeric": [
+            {
+              "label": "p₃",
+              "value": 0.098214
+            }
+          ],
+          "solution": "$p_3 = 1.1 / 11.2 \\approx 0.098$ (exact: 0.0986)."
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "Check if they sum to approximately 1.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes"
+            },
+            {
+              "id": "b",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "$p_2 = 2.7 / 11.2 \\approx 0.241$, and $0.661 + 0.241 + 0.098 = 1.000$. Softmax outputs always sum to exactly 1 by construction, because every $e^{z_i}$ is divided by the same total.\n\n(Computed with NumPy.)"
+        }
+      ],
+      "source": "ML4N Theme 6, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    }
+  ]
+}

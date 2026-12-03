@@ -1,0 +1,517 @@
+{
+  "id": "sim-c",
+  "kind": "practice",
+  "title": "ML4N Simulation C (Advanced)",
+  "duration_min": 90,
+  "total_points": 34,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "data-features",
+        "statistics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Spearman correlation coefficient assesses monotonic relationships, unlike Pearson which only assesses linear ones.",
+              "answer": true,
+              "explanation": "Spearman is the Pearson coefficient computed on the **ranks**, so it equals ±1 for any strictly monotonic relationship; Pearson measures only linear dependence."
+            },
+            {
+              "text": "Imputing missing values with the mean reduces the variance of the variable compared to the original distribution.",
+              "answer": true,
+              "explanation": "All imputed values sit exactly at the mean and contribute 0 to the sum of squared deviations, while the number of samples grows: the variance (and the spread of the distribution) shrinks."
+            },
+            {
+              "text": "In PCA, the second principal component is always orthogonal to the first principal component.",
+              "answer": true,
+              "explanation": "The principal components are eigenvectors of the symmetric covariance matrix, which can always be chosen orthonormal; by construction PC2 is the maximum-variance direction **orthogonal** to PC1."
+            },
+            {
+              "text": "One-Hot Encoding is preferred over Label Encoding for ordinal variables (e.g., Low, Medium, High).",
+              "answer": false,
+              "explanation": "For **ordinal** variables an ordered integer (label/ordinal) encoding, e.g. Low = 0, Medium = 1, High = 2, preserves the order, which One-Hot Encoding throws away. One-Hot is preferred for **nominal** variables, where label encoding would introduce a fake order."
+            },
+            {
+              "text": "Removing outliers using the Interquartile Range (IQR) method assumes the data is strictly Gaussian.",
+              "answer": false,
+              "explanation": "The IQR rule ($x < Q_1 - 1.5\\,IQR$ or $x > Q_3 + 1.5\\,IQR$) uses only quartiles: it is non-parametric and does not assume any distribution. (The 1.5 factor is motivated by the Gaussian case, but the method does not require it; it is the z-score rule $|z| > 3$ that relies on Gaussianity.)"
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Increasing the depth of a Decision Tree typically decreases the training error but increases the variance (overfitting).",
+              "answer": true,
+              "explanation": "A deeper tree splits the training data into smaller and purer leaves, down to zero training error, but it then fits noise: low bias, high variance."
+            },
+            {
+              "text": "In a Neural Network, \"Dropout\" is a technique used during the inference phase to improve accuracy.",
+              "answer": false,
+              "explanation": "Dropout is a **regularization** technique used during **training** (randomly zeroing neurons). At inference it is switched off (activations are scaled accordingly)."
+            },
+            {
+              "text": "Naive Bayes classifiers assume that features are conditionally independent given the class label.",
+              "answer": true,
+              "explanation": "That is the \"naive\" assumption: $P(x_1, \\dots, x_d \\mid y) = \\prod_j P(x_j \\mid y)$."
+            },
+            {
+              "text": "A learning rate that is too large in Gradient Descent can cause the loss function to oscillate or diverge.",
+              "answer": true,
+              "explanation": "Steps that are too large overshoot the minimum: the loss bounces from one side of the valley to the other and may grow without bound."
+            },
+            {
+              "text": "The \"Kernel Trick\" in SVM allows mapping data into a lower-dimensional space to reduce computational cost.",
+              "answer": false,
+              "explanation": "The kernel trick works in an implicit **higher**-dimensional (possibly infinite-dimensional) feature space, computing only inner products $k(x, x') = \\phi(x)^T\\phi(x')$ without ever building $\\phi(x)$. The saving is that the mapping is never computed, not a reduction of dimension."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "data-split",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "In Time Series Cross-Validation, it is valid to train on future data and test on past data.",
+              "answer": false,
+              "explanation": "Time-series CV keeps the temporal order (rolling/expanding window): training always uses the past and testing the future, otherwise information from the future leaks into the model."
+            },
+            {
+              "text": "The F1-Score is independent of the number of True Negatives (TN).",
+              "answer": true,
+              "explanation": "$F_1 = \\frac{2PR}{P + R} = \\frac{2\\,TP}{2\\,TP + FP + FN}$: TN does not appear."
+            },
+            {
+              "text": "A negative Silhouette Coefficient indicates that a sample might be assigned to the wrong cluster.",
+              "answer": true,
+              "explanation": "$s = \\frac{b - a}{\\max(a, b)} < 0$ means $a > b$: the sample is on average closer to the nearest other cluster than to its own."
+            },
+            {
+              "text": "Leave-One-Out Cross-Validation (LOOCV) is computationally cheaper than 10-Fold Cross-Validation for large datasets.",
+              "answer": false,
+              "explanation": "LOOCV trains $n$ models (one per sample), 10-fold trains 10. For large $n$, LOOCV is far **more** expensive."
+            },
+            {
+              "text": "ROC curves are generally invariant to changes in class distribution (imbalance).",
+              "answer": true,
+              "explanation": "The ROC plots TPR $= \\frac{TP}{TP + FN}$ (computed on positives only) against FPR $= \\frac{FP}{FP + TN}$ (computed on negatives only). Each rate is normalised within its own class, so changing the class proportions does not change the curve, unlike precision or precision-recall curves."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5: True is the standard textbook claim (TPR and FPR are each normalised within their class). It is 'generally' true; the ROC can still look misleadingly good under strong imbalance. Please confirm."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "decision-trees"
+      ],
+      "points": 5,
+      "text": "Consider a Decision Tree split. You have a node with 10 samples:\n\n- 5 Positive (Pos)\n- 5 Negative (Neg)\n\nYou consider splitting this node based on a feature $X < 3$. The split results in two child nodes:\n\n- **Left Child:** 4 Pos, 0 Neg\n- **Right Child:** 1 Pos, 5 Neg\n\nRecall the definition of **Gini Impurity** for a node with proportions $p_+$ and $p_-$:\n\n$$I_G = 1 - (p_+^2 + p_-^2)$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the Gini Impurity of the **Parent Node** (before splitting).",
+          "numeric": [
+            {
+              "label": "Gini parent",
+              "value": 0.5
+            }
+          ],
+          "solution": "$p_+ = p_- = \\frac{5}{10} = 0.5$:\n\n$$I_G = 1 - (0.5^2 + 0.5^2) = 1 - 0.5 = 0.5$$\n\n(The maximum for two classes.)"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the Gini Impurity of the **Left Child**.",
+          "numeric": [
+            {
+              "label": "Gini left",
+              "value": 0,
+              "abs_tol": 0.005
+            }
+          ],
+          "solution": "$p_+ = \\frac{4}{4} = 1$, $p_- = 0$:\n\n$$I_G = 1 - (1^2 + 0^2) = 0$$\n\nThe left child is pure."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the Gini Impurity of the **Right Child** (fractional answer is fine, e.g., $1 - \\left(\\left(\\frac{1}{6}\\right)^2 + \\dots\\right)$).",
+          "numeric": [
+            {
+              "label": "Gini right",
+              "value": 0.277778
+            }
+          ],
+          "solution": "6 samples: $p_+ = \\frac{1}{6}$, $p_- = \\frac{5}{6}$:\n\n$$I_G = 1 - \\left(\\frac{1}{36} + \\frac{25}{36}\\right) = \\frac{10}{36} = \\frac{5}{18} \\approx 0.2778$$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the **Weighted Average Gini** after the split.",
+          "numeric": [
+            {
+              "label": "Weighted Gini",
+              "value": 0.166667
+            }
+          ],
+          "solution": "Weights are the fractions of samples in each child: left $\\frac{4}{10}$, right $\\frac{6}{10}$.\n\n$$I_{split} = \\frac{4}{10}\\cdot 0 + \\frac{6}{10}\\cdot\\frac{5}{18} = \\frac{1}{6} \\approx 0.1667$$\n\nThe Gini gain of the split is $0.5 - 0.1667 = 0.3333$: a good split."
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "models",
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "You are using a Weighted k-NN classifier with $k = 2$. The weight of a neighbor $i$ is defined as $w_i = \\dfrac{1}{d(x_q, x_i)}$, where $d$ is the distance.\n\nQuery point: $x_q$. Training neighbors found:\n\n- Neighbor A: Class **Positive**, distance $d = 0.5$\n- Neighbor B: Class **Negative**, distance $d = 0.2$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the weight $w_A$ for Neighbor A.",
+          "numeric": [
+            {
+              "label": "w_A",
+              "value": 2
+            }
+          ],
+          "solution": "$$w_A = \\frac{1}{0.5} = 2$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the weight $w_B$ for Neighbor B.",
+          "numeric": [
+            {
+              "label": "w_B",
+              "value": 5
+            }
+          ],
+          "solution": "$$w_B = \\frac{1}{0.2} = 5$$"
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Which class is predicted for $x_q$ based on the sum of weights?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "pos",
+              "text": "Positive"
+            },
+            {
+              "id": "neg",
+              "text": "Negative"
+            }
+          ],
+          "correct": [
+            "neg"
+          ],
+          "solution": "Sum of weights per class: Positive $= 2$, Negative $= 5$. The class with the larger total weight wins: **Negative**. (A plain majority vote would be a 1–1 tie; the distance weighting breaks it in favour of the closer neighbour.)"
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "Consider Hierarchical Clustering with Single Linkage (minimum distance between clusters). Distance matrix between 4 points $\\{A, B, C, D\\}$:\n\n| | A | B | C | D |\n|:---:|---:|---:|---:|---:|\n| **A** | 0 | 2 | 6 | 10 |\n| **B** | 2 | 0 | 5 | 9 |\n| **C** | 6 | 5 | 0 | 3 |\n| **D** | 10 | 9 | 3 | 0 |",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "Which pair of points is merged in the **first step**?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "ab",
+              "text": "A and B"
+            },
+            {
+              "id": "ac",
+              "text": "A and C"
+            },
+            {
+              "id": "bc",
+              "text": "B and C"
+            },
+            {
+              "id": "cd",
+              "text": "C and D"
+            },
+            {
+              "id": "bd",
+              "text": "B and D"
+            },
+            {
+              "id": "ad",
+              "text": "A and D"
+            }
+          ],
+          "correct": [
+            "ab"
+          ],
+          "solution": "Agglomerative clustering merges the closest pair first. The smallest off-diagonal entry is $d(A, B) = 2$ → merge **A and B**."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the distance between the new cluster $\\{A, B\\}$ and point $C$ using Single Linkage: $d(\\{A, B\\}, C) = \\min(d(A, C), d(B, C))$.",
+          "numeric": [
+            {
+              "label": "d({A,B}, C)",
+              "value": 5
+            }
+          ],
+          "solution": "$$d(\\{A, B\\}, C) = \\min(6, 5) = 5$$"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Draw the Dendrogram or list the sequence of merges.",
+          "solution": "Updated distances after step 1: $d(\\{A,B\\}, C) = 5$, $d(\\{A,B\\}, D) = \\min(10, 9) = 9$, $d(C, D) = 3$.\n\nSequence of merges:\n\n1. $A + B$ at height **2** → $\\{A, B\\}$\n2. $C + D$ at height **3** → $\\{C, D\\}$ (3 is the smallest of 5, 9, 3)\n3. $\\{A, B\\} + \\{C, D\\}$ at height $\\min(6, 10, 5, 9) = $ **5** → $\\{A, B, C, D\\}$\n\nDendrogram: leaves in the order A, B, C, D; A and B joined at height 2, C and D joined at height 3, the two branches joined at height 5. (Merge sequence checked with a short NumPy script.)"
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "gradient-descent"
+      ],
+      "points": 4,
+      "text": "Consider a single neuron with a Sigmoid activation function:\n\n$$h = \\sigma(z) = \\frac{1}{1 + e^{-z}}$$\n\nWe are minimizing the Squared Error Loss for a single sample: $L = \\frac{1}{2}(y - h)^2$. Let $z = w \\cdot x$. Recall the derivative of the sigmoid: $\\frac{\\partial h}{\\partial z} = h(1 - h)$.\n\nGiven:\n\n- Input $x = 2$\n- Current weight $w = 0$ (Note: $e^0 = 1$)\n- Target label $y = 1$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the current output $h = \\sigma(w \\cdot x)$.",
+          "numeric": [
+            {
+              "label": "h",
+              "value": 0.5
+            }
+          ],
+          "solution": "$z = w \\cdot x = 0 \\cdot 2 = 0$, so\n$$h = \\sigma(0) = \\frac{1}{1 + e^{0}} = \\frac{1}{2} = 0.5$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the derivative of the loss with respect to the weight $w$: $\\frac{\\partial L}{\\partial w}$. (Apply the Chain Rule: $\\frac{\\partial L}{\\partial w} = \\frac{\\partial L}{\\partial h} \\cdot \\frac{\\partial h}{\\partial z} \\cdot \\frac{\\partial z}{\\partial w}$.)",
+          "numeric": [
+            {
+              "label": "∂L/∂w",
+              "value": -0.25
+            }
+          ],
+          "solution": "- $\\frac{\\partial L}{\\partial h} = -(y - h) = -(1 - 0.5) = -0.5$\n- $\\frac{\\partial h}{\\partial z} = h(1 - h) = 0.5 \\cdot 0.5 = 0.25$\n- $\\frac{\\partial z}{\\partial w} = x = 2$\n\n$$\\frac{\\partial L}{\\partial w} = -0.5 \\cdot 0.25 \\cdot 2 = -0.25$$\n\nThe gradient is negative, so a gradient-descent step would **increase** $w$, pushing $h$ towards the target $y = 1$."
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "pca"
+      ],
+      "points": 3,
+      "text": "You have performed PCA on a dataset with 4 features. The obtained eigenvalues of the covariance matrix are:\n\n$$\\lambda_1 = 4.5, \\quad \\lambda_2 = 3.5, \\quad \\lambda_3 = 1.5, \\quad \\lambda_4 = 0.5$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Total Variance** of the dataset.",
+          "numeric": [
+            {
+              "label": "Total variance",
+              "value": 10
+            }
+          ],
+          "solution": "The total variance is the sum of the eigenvalues (= trace of the covariance matrix):\n$$4.5 + 3.5 + 1.5 + 0.5 = 10$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Explained Variance Ratio** (percentage) of the first principal component (PC1).",
+          "numeric": [
+            {
+              "label": "Explained variance ratio of PC1",
+              "value": 45,
+              "unit": "%"
+            }
+          ],
+          "solution": "$$EVR_1 = \\frac{\\lambda_1}{\\sum_j \\lambda_j} = \\frac{4.5}{10} = 0.45 = 45\\%$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "If you want to retain at least 70% of the total variance, how many components ($k$) should you select?",
+          "numeric": [
+            {
+              "label": "k",
+              "value": 2
+            }
+          ],
+          "solution": "Cumulative explained variance: PC1 → 45%, PC1+PC2 → $\\frac{4.5 + 3.5}{10} = 80\\%$, PC1–PC3 → 95%, all → 100%.\n\nThe first value $\\ge 70\\%$ is reached with **$k = 2$** components."
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "probability"
+      ],
+      "points": 2,
+      "text": "Consider a Gaussian Mixture Model (GMM) in 1D. One of the components is a Gaussian distribution $\\mathcal{N}(\\mu = 0, \\sigma^2 = 1)$. The Probability Density Function (PDF) is:\n\n$$f(x) = \\frac{1}{\\sqrt{2\\pi}\\,\\sigma}\\, e^{-\\frac{(x - \\mu)^2}{2\\sigma^2}}$$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the value of the density $f(x)$ at the point $x = 0$. (You can leave $\\pi$ in the answer or use $\\sqrt{2\\pi} \\approx 2.5$.)",
+          "numeric": [
+            {
+              "label": "f(0)",
+              "value": 0.398942
+            }
+          ],
+          "solution": "With $\\mu = 0$, $\\sigma = 1$, $x = 0$ the exponent is $-\\frac{(0 - 0)^2}{2} = 0$ and $e^0 = 1$:\n\n$$f(0) = \\frac{1}{\\sqrt{2\\pi}} \\approx 0.3989$$\n\nWith the suggested approximation $\\sqrt{2\\pi} \\approx 2.5$: $f(0) \\approx \\frac{1}{2.5} = 0.4$ (within the 2% tolerance)."
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 9",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 3,
+      "text": "You are given two Pandas DataFrames: `users` and `orders`.\n\n```python\nusers = pd.DataFrame({\n    'user_id': [1, 2, 3],\n    'name': ['Alice', 'Bob', 'Charlie']\n})\n\norders = pd.DataFrame({\n    'order_id': [101, 102, 103, 104],\n    'user_id': [1, 1, 2, 4],\n    'amount': [250, 100, 50, 900]\n})\n\n# Operation\nmerged_df = pd.merge(users, orders, on='user_id', how='inner')\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "How many rows are in the resulting `merged_df`? Explain why (trace the IDs).",
+          "numeric": [
+            {
+              "label": "Rows in merged_df",
+              "value": 3
+            }
+          ],
+          "solution": "An inner merge keeps only the `user_id` values present in **both** DataFrames, with one row per matching pair:\n\n- `user_id` 1 (Alice): orders 101 and 102 → 2 rows\n- `user_id` 2 (Bob): order 103 → 1 row\n- `user_id` 3 (Charlie): no orders → 0 rows\n- `user_id` 4 (order 104): not in `users` → 0 rows\n\nTotal: **3** rows.\n\n```\n   user_id   name  order_id  amount\n0        1  Alice       101     250\n1        1  Alice       102     100\n2        2    Bob       103      50\n```"
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "Does the order with `order_id = 104` appear in the result? Why?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "yes",
+              "text": "Yes"
+            },
+            {
+              "id": "no",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "no"
+          ],
+          "solution": "**No.** Order 104 belongs to `user_id = 4`, which does not exist in `users`; an inner join drops keys that are missing on either side. (It would appear, with `name = NaN`, only with `how='right'` or `how='outer'`.)"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "If we changed `how='inner'` to `how='left'`, how many rows would `merged_df` have?",
+          "numeric": [
+            {
+              "label": "Rows with how='left'",
+              "value": 4
+            }
+          ],
+          "solution": "A left merge keeps **every** row of `users`: Alice (2 matches → 2 rows), Bob (1 row), Charlie (no match → 1 row with `order_id` and `amount` = NaN). Order 104 is still dropped. Total: **4** rows.\n\n(Both results checked by running the code with pandas.)"
+        }
+      ],
+      "source": "ML4N Simulation C, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts. The PDF snippet omits 'import pandas as pd' (kept as in the PDF)."
+    }
+  ]
+}

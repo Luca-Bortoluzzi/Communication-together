@@ -1,0 +1,471 @@
+{
+  "id": "sim-i",
+  "kind": "practice",
+  "title": "ML4N Simulation I (Specific Topics)",
+  "duration_min": 90,
+  "total_points": 33,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "clustering",
+        "neural-networks",
+        "decision-trees"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Adjusted Rand Index (ARI) corrects the standard Rand Index (RI) by accounting for chance, so a random clustering will have an ARI close to 0.",
+              "answer": true,
+              "explanation": "$ARI = \\frac{RI - E[RI]}{\\max RI - E[RI]}$: its expected value under random labelling is 0, and it equals 1 for identical partitions."
+            },
+            {
+              "text": "In Gaussian Mixture Models (GMM), a single data point can belong to multiple clusters with different probabilities (soft assignment).",
+              "answer": true,
+              "explanation": "Each point gets a responsibility $\\gamma_k(x) = P(k \\mid x)$ for every component, and $\\sum_k \\gamma_k(x) = 1$: a soft assignment (K-Means gives a hard one)."
+            },
+            {
+              "text": "DBSCAN is particularly sensitive to the random initialization of centroids.",
+              "answer": false,
+              "explanation": "DBSCAN has **no centroids** and no random initialisation: clusters grow from core points, so the result is deterministic (up to which cluster a border point reachable from two clusters ends up in). Sensitivity to initialisation is a K-Means issue."
+            },
+            {
+              "text": "The Softmax function is typically used in the hidden layers of a neural network to introduce non-linearity.",
+              "answer": false,
+              "explanation": "Softmax is used in the **output** layer of multi-class classifiers to turn logits into probabilities. Hidden layers use ReLU, tanh, sigmoid, etc."
+            },
+            {
+              "text": "Decision Trees are invariant to monotonic transformations of the feature values (e.g., taking the log of a feature does not change the tree structure).",
+              "answer": true,
+              "explanation": "Splits are thresholds $x_j \\le t$ and only the **order** of the values matters. A strictly increasing transformation keeps the order, so the same partitions are found (only the threshold values change, e.g. $t \\to \\log t$)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5 is True for strictly monotonic transformations (as the log example); a non-strictly monotonic one could merge values. Standard answer: True."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "pca",
+        "empirical-risk",
+        "clustering",
+        "decision-trees"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "t-SNE is a probabilistic technique primarily used for dimensionality reduction that preserves local neighborhood structures.",
+              "answer": true,
+              "explanation": "t-SNE turns distances into neighbour probabilities (Gaussian in the original space, Student-t in the embedding) and minimises their KL divergence: it preserves **local** neighbourhoods. It is mostly used for 2D/3D visualisation."
+            },
+            {
+              "text": "For a multi-class classification problem with one-hot encoded targets, Mean Squared Error (MSE) is the theoretically preferred loss function over Categorical Cross-Entropy.",
+              "answer": false,
+              "explanation": "Categorical cross-entropy is the preferred loss: it is the negative log-likelihood of the categorical distribution given by softmax and gives strong gradients when the prediction is wrong. MSE + softmax gives weak gradients (saturation)."
+            },
+            {
+              "text": "A Rand Index (RI) of 1.0 implies that the two clustering partitions are identical.",
+              "answer": true,
+              "explanation": "$RI = 1$ means every pair of points is treated the same way (together/apart) in both partitions, so the partitions are identical (the cluster labels may differ by a permutation)."
+            },
+            {
+              "text": "In a Decision Tree, setting a high minimum samples per leaf (`min_samples_leaf`) tends to increase the model's variance (overfitting).",
+              "answer": false,
+              "explanation": "A high `min_samples_leaf` forbids tiny leaves, so the tree is simpler: variance **decreases** (less overfitting) and bias increases."
+            },
+            {
+              "text": "GMM is trained using the Expectation-Maximization (EM) algorithm.",
+              "answer": true,
+              "explanation": "E-step: compute the responsibilities $\\gamma_k(x_i)$; M-step: update $\\pi_k, \\mu_k, \\Sigma_k$ from them; repeat until the log-likelihood converges."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "clustering",
+        "pca",
+        "neural-networks",
+        "decision-trees"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "DBSCAN can identify clusters of arbitrary shapes, unlike K-Means which assumes spherical clusters.",
+              "answer": true,
+              "explanation": "DBSCAN connects dense regions through chains of core points, so clusters can have any shape. K-Means assigns each point to the nearest centroid, giving convex (Voronoi) roughly spherical clusters."
+            },
+            {
+              "text": "The perplexity parameter in t-SNE can be interpreted as a smooth measure of the effective number of neighbors.",
+              "answer": true,
+              "explanation": "Perplexity $= 2^{H(P_i)}$ sets the width $\\sigma_i$ of each Gaussian; it behaves like the effective number of neighbours considered for each point (typical values 5–50)."
+            },
+            {
+              "text": "If the output layer uses a Sigmoid activation for a binary classification task, the Binary Cross-Entropy loss should be used.",
+              "answer": true,
+              "explanation": "Sigmoid gives $P(y = 1 \\mid x)$ and binary cross-entropy $-y \\ln \\hat y - (1 - y)\\ln(1 - \\hat y)$ is the matching negative log-likelihood; the gradient simplifies to $\\hat y - y$."
+            },
+            {
+              "text": "Pruning is a technique used in Decision Trees to reduce model complexity and improve generalization.",
+              "answer": true,
+              "explanation": "Pruning removes branches that do not improve validation performance (pre-pruning stops early, post-pruning cuts afterwards), reducing overfitting."
+            },
+            {
+              "text": "ARI can take negative values if the clustering is worse than random assignment.",
+              "answer": true,
+              "explanation": "ARI is centred on the chance level: when the agreement is lower than expected by chance, $RI < E[RI]$ and the ARI is negative (its lower bound is $-0.5$)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "All five statements are True: legitimate (the count ranges from 0 to 5) but worth a quick check."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "clustering"
+      ],
+      "points": 4,
+      "text": "**Clustering evaluation (Rand Index).** You have a dataset with 4 samples $\\{x_1, x_2, x_3, x_4\\}$. Consider the ground-truth partition $U$ and a predicted partition $V$:\n\n- Ground truth $U$: $\\{x_1, x_2\\}$ (Cluster 1), $\\{x_3, x_4\\}$ (Cluster 2).\n- Predicted $V$: $\\{x_1, x_2, x_3\\}$ (Cluster A), $\\{x_4\\}$ (Cluster B).\n\nCalculate the Rand Index (RI). Formula: $RI = \\dfrac{a + b}{\\binom{n}{2}}$, where:\n\n- $a$: number of pairs that are in the same cluster in $U$ **and** in the same cluster in $V$;\n- $b$: number of pairs that are in different clusters in $U$ **and** in different clusters in $V$;\n- $n$: total number of samples.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "numeric": [
+            {
+              "label": "a",
+              "value": 1.0
+            },
+            {
+              "label": "b",
+              "value": 2.0
+            },
+            {
+              "label": "RI",
+              "value": 0.5
+            }
+          ],
+          "solution": "There are $\\binom{4}{2} = 6$ pairs:\n\n| Pair | $U$ | $V$ | Counts as |\n|---|---|---|---|\n| $(x_1, x_2)$ | same | same | $a$ |\n| $(x_1, x_3)$ | different | same | — |\n| $(x_1, x_4)$ | different | different | $b$ |\n| $(x_2, x_3)$ | different | same | — |\n| $(x_2, x_4)$ | different | different | $b$ |\n| $(x_3, x_4)$ | same | different | — |\n\n$a = 1$, $b = 2$:\n$$RI = \\frac{1 + 2}{6} = 0.5$$"
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 4",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "empirical-risk"
+      ],
+      "points": 4,
+      "text": "**Softmax and loss.** Consider a neural network for a 3-class classification problem. The output layer (logits before activation) for a specific sample $x$ is:\n\n$$z = [2.0, 1.0, 0.0]$$\n\nThe true label for this sample is Class 1 (index 0). One-hot vector: $y = [1, 0, 0]$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Apply the Softmax function to compute the predicted probabilities $\\hat y$: $\\hat y_i = \\dfrac{e^{z_i}}{\\sum_j e^{z_j}}$. (Use $e \\approx 2.7$, $e^2 \\approx 7.4$, $e^0 = 1$.)",
+          "numeric": [
+            {
+              "label": "ŷ₁",
+              "value": 0.665241
+            },
+            {
+              "label": "ŷ₂",
+              "value": 0.244728
+            },
+            {
+              "label": "ŷ₃",
+              "value": 0.090031
+            }
+          ],
+          "solution": "$$\\sum_j e^{z_j} = e^2 + e^1 + e^0 \\approx 7.4 + 2.7 + 1 = 11.1$$\n\n$$\\hat y = \\left[\\frac{7.4}{11.1}, \\frac{2.7}{11.1}, \\frac{1}{11.1}\\right] \\approx [0.667, 0.243, 0.090]$$\n\nWith exact exponentials: $[0.665, 0.245, 0.090]$ (both accepted). The probabilities sum to 1."
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "Select the correct loss function for this task among the following.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "MSE"
+            },
+            {
+              "id": "b",
+              "text": "Hinge Loss"
+            },
+            {
+              "id": "c",
+              "text": "Categorical Cross-Entropy"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "**Categorical Cross-Entropy.** The task is multi-class classification with a softmax output and one-hot targets: CCE is the negative log-likelihood of that model. MSE is for regression (and saturates with softmax); the hinge loss is the SVM loss and does not use probabilities."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the value of the selected loss for this sample. Formula for cross-entropy: $L = -\\sum y_i \\ln(\\hat y_i)$.",
+          "numeric": [
+            {
+              "label": "L",
+              "value": 0.407606
+            }
+          ],
+          "solution": "Only the term of the true class survives (one-hot $y$):\n$$L = -\\sum_i y_i \\ln \\hat y_i = -\\ln \\hat y_1 = -\\ln(0.667) \\approx 0.405$$\n\nWith exact values: $-\\ln(0.665241) = 0.4076$ (both accepted)."
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "probability"
+      ],
+      "points": 5,
+      "text": "**GMM responsibility.** Consider a 1D Gaussian Mixture Model with 2 components:\n\n- Component A: $\\mu_A = 0$, $\\sigma_A^2 = 1$, weight $\\pi_A = 0.5$.\n- Component B: $\\mu_B = 4$, $\\sigma_B^2 = 1$, weight $\\pi_B = 0.5$.\n\nWe observe a data point $x = 1$.\n\nRecall the Gaussian PDF: $\\mathcal{N}(x \\mid \\mu, \\sigma^2) = \\dfrac{1}{\\sqrt{2\\pi\\sigma^2}}\\, e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$. For simplicity, assume $\\frac{1}{\\sqrt{2\\pi}} \\approx 0.4$. So $P(x \\mid A) \\approx 0.4 \\cdot e^{-0.5}$ and $P(x \\mid B) \\approx 0.4 \\cdot e^{-4.5}$. Use $e^{-0.5} \\approx 0.6$ and $e^{-4.5} \\approx 0.01$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the weighted likelihood for Component A: $\\pi_A \\mathcal{N}(x \\mid \\mu_A, \\sigma_A)$.",
+          "numeric": [
+            {
+              "label": "π_A · N(x | A)",
+              "value": 0.12
+            }
+          ],
+          "solution": "$(x - \\mu_A)^2 / (2\\sigma_A^2) = 1/2 = 0.5$:\n$$\\pi_A \\mathcal{N}(1 \\mid 0, 1) \\approx 0.5 \\cdot 0.4 \\cdot 0.6 = 0.12$$\n(Exact: $0.5 \\cdot 0.398942 \\cdot 0.606531 = 0.120985$, also accepted.)"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the weighted likelihood for Component B: $\\pi_B \\mathcal{N}(x \\mid \\mu_B, \\sigma_B)$.",
+          "numeric": [
+            {
+              "label": "π_B · N(x | B)",
+              "value": 0.002,
+              "abs_tol": 0.0003
+            }
+          ],
+          "solution": "$(x - \\mu_B)^2 / (2\\sigma_B^2) = 9/2 = 4.5$:\n$$\\pi_B \\mathcal{N}(1 \\mid 4, 1) \\approx 0.5 \\cdot 0.4 \\cdot 0.01 = 0.002$$\n(Exact: $0.5 \\cdot 0.398942 \\cdot 0.011109 = 0.002216$, also accepted.)"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the responsibility $\\gamma_A(x)$, i.e. the posterior probability that $x$ belongs to Component A: $$\\gamma_A(x) = \\frac{\\pi_A \\mathcal{N}(x \\mid A)}{\\pi_A \\mathcal{N}(x \\mid A) + \\pi_B \\mathcal{N}(x \\mid B)}$$",
+          "numeric": [
+            {
+              "label": "γ_A(x)",
+              "value": 0.983607
+            }
+          ],
+          "solution": "$$\\gamma_A(1) = \\frac{0.12}{0.12 + 0.002} = \\frac{0.12}{0.122} \\approx 0.9836$$\n\n(Exact values: $0.120985 / 0.123201 = 0.9820$, also accepted.) The point $x = 1$ is 1 standard deviation from $\\mu_A$ and 3 from $\\mu_B$, so it belongs to component A with about 98% probability; $\\gamma_B = 1 - \\gamma_A \\approx 0.016$."
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the parts. Part 2: the hint value (0.002) and the exact value (0.002216) differ by about 10%, so the field uses abs_tol 0.0003 instead of the default relative tolerance, to accept both."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "decision-trees"
+      ],
+      "points": 3,
+      "text": "**Decision tree split.** You are at the root of a decision tree. The dataset has 10 samples: 5 positive (+) and 5 negative (−). Current Gini impurity $= 1 - (0.5^2 + 0.5^2) = 0.5$.\n\nYou consider splitting on feature $X$:\n\n- Left child ($X = 0$): 4 samples (4 Pos, 0 Neg).\n- Right child ($X = 1$): 6 samples (1 Pos, 5 Neg).",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the Gini impurity of the left child.",
+          "numeric": [
+            {
+              "label": "Gini (left)",
+              "value": 0.0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "The left child is pure ($p_+ = 1$, $p_- = 0$): $I_G = 1 - (1^2 + 0^2) = 0$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the Gini impurity of the right child.",
+          "numeric": [
+            {
+              "label": "Gini (right)",
+              "value": 0.277778
+            }
+          ],
+          "solution": "$p_+ = 1/6$, $p_- = 5/6$: $$I_G = 1 - \\left(\\frac{1}{36} + \\frac{25}{36}\\right) = \\frac{10}{36} \\approx 0.2778$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the weighted average Gini of the split. Is this a good split compared to the root impurity?",
+          "numeric": [
+            {
+              "label": "Weighted Gini",
+              "value": 0.166667
+            }
+          ],
+          "solution": "$$I_{split} = \\frac{4}{10} \\cdot 0 + \\frac{6}{10} \\cdot 0.2778 = 0.1667$$\n\n**Yes, it is a good split:** the impurity drops from 0.5 to 0.167, a Gini gain of $0.5 - 0.167 = 0.333$. The left branch is already pure and the right one is mostly negative."
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "**DBSCAN.** Consider the 1D points $P = \\{1, 2, 3, 8, 9, 20\\}$, with parameters $\\epsilon = 1.5$ (radius) and $MinPts = 2$. Note: a point counts itself towards $MinPts$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "For point $x = 2$, list its neighbours within radius $\\epsilon$. Is it a Core Point?",
+          "solution": "$|1 - 2| = 1$, $|3 - 2| = 1$ are $\\le 1.5$; $8$ is at distance 6. $N_\\epsilon(2) = \\{1, 2, 3\\}$: 3 points $\\ge MinPts = 2$ → **core point**."
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "For point $x = 8$, list its neighbours within radius $\\epsilon$. Is it a Core Point?",
+          "solution": "$|9 - 8| = 1 \\le 1.5$; $3$ is at distance 5. $N_\\epsilon(8) = \\{8, 9\\}$: 2 points $\\ge MinPts = 2$ → **core point**."
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Identify the clusters and any Noise points.",
+          "solution": "Neighbourhoods: $N(1) = \\{1, 2\\}$, $N(2) = \\{1, 2, 3\\}$, $N(3) = \\{2, 3\\}$, $N(8) = \\{8, 9\\}$, $N(9) = \\{8, 9\\}$, $N(20) = \\{20\\}$.\n\nSo 1, 2, 3, 8, 9 are all core points and 20 is not (only itself, and no core point within 1.5).\n\n- **Cluster 1:** $\\{1, 2, 3\\}$ (chain 1–2–3)\n- **Cluster 2:** $\\{8, 9\\}$\n- **Noise:** $\\{20\\}$\n\n(Checked with a small DBSCAN implementation in Python.)"
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "pca",
+        "distance-similarity"
+      ],
+      "points": 2,
+      "text": "**t-SNE vs PCA.** You have a dataset lying on a 2D \"Swiss Roll\" manifold (a rolled-up sheet) embedded in 3D space.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "Which algorithm is more likely to \"unroll\" the manifold and preserve the local neighbourhood structure in 2D?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "PCA"
+            },
+            {
+              "id": "b",
+              "text": "t-SNE"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "**t-SNE.** It is non-linear and only tries to keep each point's close neighbours close in the embedding, so points that are near each other *along the sheet* stay together."
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Briefly explain why the other algorithm might fail in this specific case.",
+          "solution": "PCA is a **linear** projection onto the directions of maximum variance. Projecting the roll onto a plane flattens it like squashing it from the side: layers of the roll that are far apart along the sheet (but close in 3D, or simply on top of each other in the projection direction) end up overlapping in 2D. The manifold is curved, so no linear projection can unroll it, and PCA preserves global variance rather than local neighbourhoods."
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 2 points for the whole exercise without a per-part split: points are split equally across the parts. t-SNE does not always unroll a Swiss roll perfectly (it may tear it into pieces); the expected answer is t-SNE over PCA."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "neural-networks"
+      ],
+      "points": 3,
+      "text": "**Choosing the loss function (code).** You are given the following Python code snippet for a neural network using Keras/TensorFlow.\n\n```python\nimport tensorflow as tf\nfrom tensorflow.keras import layers, models\n\n# Dataset: House Prices (Regression task)\n# y_train contains continuous values (e.g., 250000.0, 400000.0)\n\nmodel = models.Sequential()\nmodel.add(layers.Dense(64, activation='relu', input_shape=(10,)))\nmodel.add(layers.Dense(1))  # Output layer\n\n# Compiling the model\nmodel.compile(optimizer='adam',\n              loss='categorical_crossentropy',  # <--- ERROR HERE\n              metrics=['accuracy'])\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "The code contains a critical mistake in the `loss` selection for the given task. Explain why `categorical_crossentropy` is wrong.",
+          "solution": "Categorical cross-entropy $-\\sum_k y_k \\ln \\hat y_k$ is for **multi-class classification**: it expects one-hot targets and a probability vector over the classes (softmax output). Here the task is **regression**: the target is one continuous value (a price) and the output is a single linear unit, so the loss does not measure how far the prediction is from the price.\n\nIn practice, Keras rescales the predictions so that they sum to 1 along the last axis; with a single output unit the \"probability\" is always 1, so the loss is ≈ 0 for every sample and gives no useful gradient: the network learns nothing. The `accuracy` metric is also meaningless for continuous targets. (Behaviour of the Keras implementation; not executed here because TensorFlow is not installed.)"
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Suggest the correct loss function to use for this specific problem.",
+          "solution": "**Mean Squared Error** (`loss='mse'`), the standard regression loss; Mean Absolute Error (`'mae'`) or Huber are also valid, e.g. if there are outliers. Metrics: MAE/RMSE instead of accuracy.\n\n```python\nmodel.compile(optimizer='adam', loss='mse', metrics=['mae'])\n```"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "If the task were instead \"Binary Classification\" (0 or 1), what should be the activation function of the last layer and the loss function?",
+          "solution": "Last layer: `Dense(1, activation='sigmoid')`, which outputs $P(y = 1 \\mid x) \\in (0, 1)$. Loss: **binary cross-entropy** (`loss='binary_crossentropy'`); with it, `accuracy` becomes a sensible metric.\n\n```python\nmodel.add(layers.Dense(1, activation='sigmoid'))\nmodel.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])\n```"
+        }
+      ],
+      "source": "ML4N Simulation I, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts. The code could not be run (TensorFlow is not installed): the remark about Keras rescaling a single output to probability 1 is from the Keras implementation, please confirm or drop it."
+    }
+  ]
+}

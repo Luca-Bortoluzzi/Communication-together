@@ -1,0 +1,667 @@
+{
+  "id": "theme-7",
+  "kind": "practice",
+  "title": "ML4N Theme 7: Evaluation Metrics",
+  "duration_min": 90,
+  "total_points": 38,
+  "source_pdf": "ML4N_TEMI_TEMATICI.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "A model with 100% Sensitivity (Recall) and 0% Specificity predicts \"Positive\" for every single sample.",
+              "answer": true,
+              "explanation": "Recall $= TP/(TP+FN) = 1 \\Rightarrow FN = 0$: every positive is predicted positive. Specificity $= TN/(TN+FP) = 0 \\Rightarrow TN = 0$: every negative is predicted positive too. So all samples are predicted Positive (assuming both classes are present)."
+            },
+            {
+              "text": "The Adjusted Rand Index (ARI) can yield negative values if the clustering result is worse than a random assignment.",
+              "answer": true,
+              "explanation": "ARI corrects the Rand index for chance: its expected value for random labelings is 0, its maximum is 1, and it becomes negative when the agreement is lower than expected by chance."
+            },
+            {
+              "text": "Root Mean Squared Error (RMSE) is more robust to outliers than Mean Absolute Error (MAE).",
+              "answer": false,
+              "explanation": "RMSE squares the errors, so a single large error dominates it. MAE grows linearly with the error and is the more robust of the two."
+            },
+            {
+              "text": "The F1 Score is the harmonic mean of Precision and Recall, penalizing extreme values more than the arithmetic mean.",
+              "answer": true,
+              "explanation": "$F_1 = \\frac{2PR}{P+R}$ is close to the smaller of the two: e.g. $P=1, R=0.1$ gives $F_1 \\approx 0.18$, while the arithmetic mean would be 0.55."
+            },
+            {
+              "text": "In a Receiver Operating Characteristic (ROC) curve, the diagonal line represents a random classifier (AUC = 0.5).",
+              "answer": true,
+              "explanation": "A classifier that guesses at random has $TPR = FPR$ at every threshold, i.e. the diagonal, with area 0.5."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Macro-Averaging computes the metric for each class independently and then takes the unweighted average, giving equal importance to minority classes.",
+              "answer": true,
+              "explanation": "Macro average $= \\frac{1}{C}\\sum_c M_c$: every class weighs the same regardless of its size (unlike weighted or micro averaging)."
+            },
+            {
+              "text": "A Silhouette Score close to 0 indicates that the sample is on or very close to the decision boundary between two clusters.",
+              "answer": true,
+              "explanation": "$s \\approx 0$ means $a(i) \\approx b(i)$: the sample is about as far from its own cluster as from the nearest other one, i.e. on the border between them."
+            },
+            {
+              "text": "If the $R^2$ score of a regression model is 0, it means the model explains none of the variability of the response data around its mean.",
+              "answer": true,
+              "explanation": "$R^2 = 1 - SS_{res}/SS_{tot}$. $R^2 = 0$ means $SS_{res} = SS_{tot}$: the model is no better than always predicting the mean $\\bar{y}$."
+            },
+            {
+              "text": "Increasing the classification threshold (e.g., from 0.5 to 0.8) generally increases Recall and decreases Precision.",
+              "answer": false,
+              "explanation": "It is the opposite: a higher threshold predicts fewer positives, so FN grows (Recall **decreases**) and the remaining positives are more confident (Precision generally **increases**)."
+            },
+            {
+              "text": "Stratified K-Fold Cross-Validation ensures that each fold has approximately the same percentage of samples of each target class as the complete set.",
+              "answer": true,
+              "explanation": "That is the definition of stratification: the class proportions are preserved in each fold, which matters for imbalanced datasets."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Jaccard Index is a similarity measure used for clustering evaluation that ignores True Negatives (pairs that are separated in both partitions).",
+              "answer": true,
+              "explanation": "Pair-counting Jaccard: $J = \\frac{n_{SS}}{n_{SS} + n_{SD} + n_{DS}}$. Unlike the Rand index it does not count $n_{DD}$, the pairs separated in both partitions."
+            },
+            {
+              "text": "Cohen's Kappa is a statistic that measures inter-annotator agreement (or model vs truth) taking into account the possibility of the agreement occurring by chance.",
+              "answer": true,
+              "explanation": "$\\kappa = \\frac{p_o - p_e}{1 - p_e}$, where $p_o$ is the observed agreement and $p_e$ the agreement expected by chance."
+            },
+            {
+              "text": "Minimizing the False Negative Rate is crucial in scenarios like cancer diagnosis (Medical Screening).",
+              "answer": true,
+              "explanation": "A false negative is a missed disease, much more costly than a false positive (which leads to further tests). So screening aims at high recall / low FNR."
+            },
+            {
+              "text": "The Davies-Bouldin Index is an internal clustering metric where lower values indicate better clustering (high separation, low scatter).",
+              "answer": true,
+              "explanation": "DB averages, over the clusters, the worst ratio $(s_i + s_j)/d(c_i, c_j)$ of within-cluster scatter to between-centroid distance. It uses no labels (internal) and lower is better."
+            },
+            {
+              "text": "A Precision-Recall curve is monotonic: as Recall increases, Precision always decreases.",
+              "answer": false,
+              "explanation": "The PR curve is generally **not** monotonic: lowering the threshold can add a true positive, which raises both recall and precision, so the curve zig-zags (a sawtooth shape)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Four of the five statements are True; this is allowed but unusual. Statement 3 is a domain statement rather than a definition; True is the clear intended answer."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 5,
+      "text": "**ROC Curve & AUC Construction**\n\nYou have 5 test samples. True Labels: $y = [1, 0, 1, 1, 0]$ (where 1 is Positive, 0 is Negative). Predicted Probabilities: $\\hat{p} = [0.9, 0.8, 0.6, 0.4, 0.1]$.\n\nPositives ($P$) = 3. Negatives ($N$) = 2.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate True Positive Rate (TPR) and False Positive Rate (FPR) for **Threshold = 1.0** (No positives predicted).",
+          "numeric": [
+            {
+              "label": "TPR",
+              "value": 0,
+              "abs_tol": 0.001
+            },
+            {
+              "label": "FPR",
+              "value": 0,
+              "abs_tol": 0.001
+            }
+          ],
+          "solution": "Nothing is predicted positive: $TP = 0$, $FP = 0$, so $TPR = 0/3 = 0$ and $FPR = 0/2 = 0$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate TPR and FPR for **Threshold = 0.7** (Predicts first 2 as Pos).",
+          "numeric": [
+            {
+              "label": "TPR",
+              "value": 0.333333
+            },
+            {
+              "label": "FPR",
+              "value": 0.5
+            }
+          ],
+          "solution": "Predicted positive: samples 1 ($y=1$) and 2 ($y=0$). $TP = 1$, $FP = 1$: $TPR = 1/3 \\approx 0.333$, $FPR = 1/2 = 0.5$."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate TPR and FPR for **Threshold = 0.5** (Predicts first 3 as Pos).",
+          "numeric": [
+            {
+              "label": "TPR",
+              "value": 0.666667
+            },
+            {
+              "label": "FPR",
+              "value": 0.5
+            }
+          ],
+          "solution": "Add sample 3 ($y=1$): $TP = 2$, $FP = 1$: $TPR = 2/3 \\approx 0.667$, $FPR = 0.5$."
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate TPR and FPR for **Threshold = 0.3** (Predicts first 4 as Pos).",
+          "numeric": [
+            {
+              "label": "TPR",
+              "value": 1
+            },
+            {
+              "label": "FPR",
+              "value": 0.5
+            }
+          ],
+          "solution": "Add sample 4 ($y=1$): $TP = 3$, $FP = 1$: $TPR = 1$, $FPR = 0.5$."
+        },
+        {
+          "label": "5",
+          "type": "numeric",
+          "text": "Calculate TPR and FPR for **Threshold = 0.0** (All positives).",
+          "numeric": [
+            {
+              "label": "TPR",
+              "value": 1
+            },
+            {
+              "label": "FPR",
+              "value": 1
+            }
+          ],
+          "solution": "Everything is positive: $TP = 3$, $FP = 2$: $TPR = 1$, $FPR = 1$."
+        },
+        {
+          "label": "6",
+          "type": "numeric",
+          "text": "Calculate the **Area Under the Curve (AUC)** using the trapezoidal rule (sum of areas under the segments connected by these points).",
+          "numeric": [
+            {
+              "label": "AUC",
+              "value": 0.583333,
+              "accept": [
+                0.666667
+              ]
+            }
+          ],
+          "solution": "ROC points $(FPR, TPR)$: $(0, 0)$, $(0.5, 1/3)$, $(0.5, 2/3)$, $(0.5, 1)$, $(1, 1)$.\n\n- $(0,0) \\to (0.5, 1/3)$: trapezoid $= 0.5 \\cdot \\frac{0 + 1/3}{2} = 1/12 \\approx 0.0833$\n- the two vertical segments at $FPR = 0.5$ have zero width: area 0\n- $(0.5, 1) \\to (1, 1)$: $0.5 \\cdot 1 = 0.5$\n\n$$AUC = \\frac{1}{12} + \\frac{1}{2} = \\frac{7}{12} \\approx 0.583$$\n\nNote: these five thresholds skip the threshold 0.85 (only sample 1 positive, point $(0, 1/3)$). Using every threshold, the exact ROC AUC is $4/6 \\approx 0.667$ (the fraction of positive–negative pairs ranked correctly). The exercise asks for the curve through the listed points only.\n\n(Computed with NumPy `trapz`.)"
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 6 parts. The listed thresholds miss the ROC point (0, 1/3) at threshold 0.85, so the requested trapezoidal AUC is 7/12 ≈ 0.583 while the true ROC AUC (all thresholds, e.g. sklearn roc_auc_score) is 4/6 ≈ 0.667. Expected value follows the exercise text (0.583); the solution mentions both. Consider whether to accept 0.667 too. Also accepted (accept): true AUC over all thresholds 0.666667 (the listed thresholds skip the ROC point (0, 1/3), giving 7/12)."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 4,
+      "text": "**Confusion Matrix & Macro-Metrics**\n\nConsider a 3-class problem (A, B, C). The Confusion Matrix is:\n\n| | Pred A | Pred B | Pred C |\n|:---|---:|---:|---:|\n| **True A** | 10 | 2 | 0 |\n| **True B** | 5 | 20 | 5 |\n| **True C** | 0 | 3 | 15 |",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate **Precision for Class A**.",
+          "numeric": [
+            {
+              "label": "Precision A",
+              "value": 0.666667
+            }
+          ],
+          "solution": "Column Pred A: $P_A = \\frac{10}{10 + 5 + 0} = \\frac{10}{15} \\approx 0.667$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate **Recall for Class A**.",
+          "numeric": [
+            {
+              "label": "Recall A",
+              "value": 0.833333
+            }
+          ],
+          "solution": "Row True A: $R_A = \\frac{10}{10 + 2 + 0} = \\frac{10}{12} \\approx 0.833$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate **Precision for Class B**.",
+          "numeric": [
+            {
+              "label": "Precision B",
+              "value": 0.8
+            }
+          ],
+          "solution": "Column Pred B: $P_B = \\frac{20}{2 + 20 + 3} = \\frac{20}{25} = 0.8$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate **Recall for Class B**.",
+          "numeric": [
+            {
+              "label": "Recall B",
+              "value": 0.666667
+            }
+          ],
+          "solution": "Row True B: $R_B = \\frac{20}{5 + 20 + 5} = \\frac{20}{30} \\approx 0.667$"
+        },
+        {
+          "label": "5",
+          "type": "numeric",
+          "text": "Calculate the **Macro-Average Precision** (Average of per-class precisions).",
+          "numeric": [
+            {
+              "label": "Macro precision",
+              "value": 0.738889
+            }
+          ],
+          "solution": "First $P_C = \\frac{15}{0 + 5 + 15} = 0.75$. Then\n$$P_{macro} = \\frac{0.667 + 0.8 + 0.75}{3} = \\frac{2.2167}{3} \\approx 0.739$$\n\n(Computed with NumPy: `diag(C) / C.sum(axis=0)`.)"
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 5 parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 4,
+      "text": "**F-Beta Score**\n\nYou have a model with the following performance on the Positive class:\n\n$$Precision = 0.8 \\qquad Recall = 0.2$$\n\nGeneral formula:\n$$F_\\beta = (1 + \\beta^2) \\cdot \\frac{P \\cdot R}{(\\beta^2 \\cdot P) + R}$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the standard **F1-Score** ($\\beta = 1$): $F_1 = 2 \\cdot \\dfrac{P \\cdot R}{P + R}$.",
+          "numeric": [
+            {
+              "label": "F1",
+              "value": 0.32
+            }
+          ],
+          "solution": "$$F_1 = 2 \\cdot \\frac{0.8 \\cdot 0.2}{0.8 + 0.2} = 2 \\cdot \\frac{0.16}{1.0} = 0.32$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **F2-Score** ($\\beta = 2$). This metric weights Recall 2x as much as Precision.",
+          "numeric": [
+            {
+              "label": "F2",
+              "value": 0.235294
+            }
+          ],
+          "solution": "$$F_2 = 5 \\cdot \\frac{0.16}{4 \\cdot 0.8 + 0.2} = \\frac{0.8}{3.4} \\approx 0.235$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **F0.5-Score** ($\\beta = 0.5$). This metric weights Precision higher.",
+          "numeric": [
+            {
+              "label": "F0.5",
+              "value": 0.5
+            }
+          ],
+          "solution": "$$F_{0.5} = 1.25 \\cdot \\frac{0.16}{0.25 \\cdot 0.8 + 0.2} = \\frac{0.2}{0.4} = 0.5$$\n\nThe model has high precision and low recall, so the precision-oriented $F_{0.5}$ is the highest and the recall-oriented $F_2$ the lowest."
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "Which metric (F2 or F0.5) would you use for a **Spam Filter** (where False Positives are very bad)?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "F2"
+            },
+            {
+              "id": "b",
+              "text": "F0.5"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "**F0.5.** A false positive sends a legitimate e-mail to the spam folder, so precision matters most; $F_{0.5}$ weights precision more than recall. $F_2$ fits cases where false negatives are costly (e.g. disease screening)."
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "evaluation-metrics"
+      ],
+      "points": 5,
+      "text": "**Clustering: Rand Index**\n\nWe have a dataset of 4 samples $\\{x_1, x_2, x_3, x_4\\}$. Total number of pairs $= \\binom{4}{2} = 6$. The pairs are $(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)$.\n\n**Partition U (Ground Truth):** $\\{x_1, x_2\\}, \\{x_3, x_4\\}$. **Partition V (Predicted):** $\\{x_1, x_2, x_3\\}, \\{x_4\\}$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "For each of the 6 pairs, determine if it is:\n\n- **SS (a)**: Same cluster in U, Same in V.\n- **SD (b)**: Same in U, Different in V.\n- **DS (c)**: Different in U, Same in V.\n- **DD (d)**: Different in U, Different in V.",
+          "solution": "| Pair | U | V | Type |\n|:---:|:---:|:---:|:---:|\n| (1, 2) | same | same | SS |\n| (1, 3) | different | same | DS |\n| (1, 4) | different | different | DD |\n| (2, 3) | different | same | DS |\n| (2, 4) | different | different | DD |\n| (3, 4) | same | different | SD |"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Count $a$, $b$, $c$, $d$.",
+          "numeric": [
+            {
+              "label": "a (SS)",
+              "value": 1
+            },
+            {
+              "label": "b (SD)",
+              "value": 1
+            },
+            {
+              "label": "c (DS)",
+              "value": 2
+            },
+            {
+              "label": "d (DD)",
+              "value": 2
+            }
+          ],
+          "solution": "$a = 1$, $b = 1$, $c = 2$, $d = 2$ (total 6)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Rand Index (RI)**: $RI = \\dfrac{a + d}{a + b + c + d}$.",
+          "numeric": [
+            {
+              "label": "RI",
+              "value": 0.5
+            }
+          ],
+          "solution": "$$RI = \\frac{1 + 2}{6} = 0.5$$\n\nOnly half of the pairs are treated consistently by the two partitions. (Pair counts checked with a short Python script.)"
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 4,
+      "text": "**Regression Metrics**\n\nTrue values: $y = [10, 20, 30]$. Predicted values: $\\hat{y} = [12, 20, 24]$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Mean Absolute Error (MAE)**.",
+          "numeric": [
+            {
+              "label": "MAE",
+              "value": 2.666667
+            }
+          ],
+          "solution": "Errors $y - \\hat{y} = [-2, 0, 6]$.\n$$MAE = \\frac{2 + 0 + 6}{3} = \\frac{8}{3} \\approx 2.667$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Mean Squared Error (MSE)**.",
+          "numeric": [
+            {
+              "label": "MSE",
+              "value": 13.333333
+            }
+          ],
+          "solution": "$$MSE = \\frac{4 + 0 + 36}{3} = \\frac{40}{3} \\approx 13.333$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Root Mean Squared Error (RMSE)**.",
+          "numeric": [
+            {
+              "label": "RMSE",
+              "value": 3.651484
+            }
+          ],
+          "solution": "$$RMSE = \\sqrt{13.333} \\approx 3.651$$\n\n$RMSE > MAE$ because the errors are uneven (one large error of 6)."
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "Which metric penalizes the error on the third sample ($30 \\to 24$) the most?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "MAE (absolute errors)"
+            },
+            {
+              "id": "b",
+              "text": "MSE (squared errors)"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "**MSE**: the third sample contributes $6^2 = 36$ out of a total of 40 (90%) to the MSE, but only $6$ out of $8$ (75%) to the MAE. Squaring amplifies large errors. (RMSE inherits this behaviour from the MSE, then takes the square root to return to the original units.)"
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts. Part 4: RMSE could also be argued as an answer (it is derived from MSE); options were limited to MAE vs MSE to keep a unique answer."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "evaluation-metrics"
+      ],
+      "points": 4,
+      "text": "**Silhouette Score Manual**\n\nPoints in 1D: Cluster A: $\\{1, 2\\}$, Cluster B: $\\{5\\}$.\n\nWe want to calculate the Silhouette Score for the point $x = 2$ (which is in Cluster A).",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate $a(2)$: Mean distance to other points in Cluster A (distance to 1).",
+          "numeric": [
+            {
+              "label": "a(2)",
+              "value": 1
+            }
+          ],
+          "solution": "$a(2) = |2 - 1| = 1$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate $b(2)$: Mean distance to points in Cluster B (distance to 5).",
+          "numeric": [
+            {
+              "label": "b(2)",
+              "value": 3
+            }
+          ],
+          "solution": "$b(2) = |2 - 5| = 3$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate $s(2) = \\dfrac{b(2) - a(2)}{\\max(a(2), b(2))}$.",
+          "numeric": [
+            {
+              "label": "s(2)",
+              "value": 0.666667
+            }
+          ],
+          "solution": "$$s(2) = \\frac{3 - 1}{\\max(1, 3)} = \\frac{2}{3} \\approx 0.667$$"
+        },
+        {
+          "label": "4",
+          "type": "choice",
+          "text": "If we added a point at $x = 1.5$ to Cluster A, would $a(2)$ likely increase or decrease?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Increase"
+            },
+            {
+              "id": "b",
+              "text": "Decrease"
+            },
+            {
+              "id": "c",
+              "text": "Stay the same"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "**Decrease.** $a(2)$ would become the mean of $|2 - 1| = 1$ and $|2 - 1.5| = 0.5$, i.e. $0.75 < 1$. The new point is closer to 2 than the existing one, so the average intra-cluster distance drops (and $s(2)$ rises to $(3 - 0.75)/3 = 0.75$)."
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "**Cost Matrix**\n\nConsider a binary classification problem (Fraud Detection). Confusion Matrix:\n\n$$TP = 10, \\quad FN = 5, \\quad FP = 20, \\quad TN = 965$$\n\nCost Matrix (Penalty):\n\n- Cost of False Positive ($C_{FP}$) = \\$1 (Admin check cost).\n- Cost of False Negative ($C_{FN}$) = \\$100 (Fraud loss).\n- Cost of TP and TN = \\$0.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Total Cost** of the current model.",
+          "numeric": [
+            {
+              "label": "Total cost ($)",
+              "value": 520
+            }
+          ],
+          "solution": "$$Cost = FP \\cdot C_{FP} + FN \\cdot C_{FN} = 20 \\cdot 1 + 5 \\cdot 100 = 20 + 500 = 520$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compare with a \"Dummy Classifier\" that predicts **Negative for everyone** (i.e., TP=0, FP=0, TN=985, FN=15). Calculate the cost of the Dummy Classifier.",
+          "numeric": [
+            {
+              "label": "Dummy cost ($)",
+              "value": 1500
+            }
+          ],
+          "solution": "$$Cost_{dummy} = 0 \\cdot 1 + 15 \\cdot 100 = 1500$$"
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Is the current model better than the dummy classifier in terms of cost?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes"
+            },
+            {
+              "id": "b",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "**Yes**: $520 < 1500$, it saves \\$980. Note that the dummy classifier actually has the **higher accuracy** ($985/1000 = 98.5\\%$ vs $975/1000 = 97.5\\%$): with imbalanced classes and asymmetric costs, accuracy is misleading and the cost is the right metric."
+        }
+      ],
+      "source": "ML4N Theme 7, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    }
+  ]
+}

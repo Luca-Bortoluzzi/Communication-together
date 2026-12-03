@@ -1,0 +1,419 @@
+{
+  "id": "2024-06-20",
+  "kind": "official",
+  "title": "ML4N Exam – June 20, 2024",
+  "date": "2024-06-20",
+  "duration_min": 90,
+  "total_points": 32,
+  "source_pdf": "ML4N_exam_03_2024_v1.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "data-features"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "To reduce the size of a dataset you can perform data standardization.",
+              "answer": false,
+              "explanation": "Standardization ($z = (x-\\mu)/\\sigma$) rescales each feature but keeps the same number of samples and features: the dataset size does not change."
+            },
+            {
+              "text": "To reduce the size of a dataset you can apply one hot encoding of categorical features.",
+              "answer": false,
+              "explanation": "One-hot encoding replaces one categorical feature with $k$ binary features (one per category): it **increases** the number of features."
+            },
+            {
+              "text": "To reduce the size of a dataset you can perform data sampling.",
+              "answer": true,
+              "explanation": "Sampling keeps only a (representative) subset of the samples: it reduces the number of rows."
+            },
+            {
+              "text": "To reduce the size of a dataset you can perform feature selection.",
+              "answer": true,
+              "explanation": "Feature selection keeps only the most relevant features: it reduces the number of columns (dimensionality reduction)."
+            },
+            {
+              "text": "To reduce the size of a dataset you can change the units of measurement of the features.",
+              "answer": false,
+              "explanation": "Changing units (e.g. metres to kilometres) is just a rescaling of the values: the number of samples and features is unchanged."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "probability"
+      ],
+      "points": 3,
+      "text": "Consider a data distribution with the following distribution function $f(x)$, with $\\lambda = 2$:\n\n$$f(x) = \\begin{cases} \\lambda e^{-\\lambda x} & x \\ge 0, \\\\ 0 & x < 0. \\end{cases}$$\n\nWhich of the following statements are true? Write **True** or **False** alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "For $x = 0$, the density is 0.",
+              "answer": false,
+              "explanation": "For $x \\ge 0$, $f(x) = \\lambda e^{-\\lambda x}$, so $f(0) = \\lambda e^{0} = \\lambda = 2 \\neq 0$."
+            },
+            {
+              "text": "The support of the function is $[0, \\infty]$.",
+              "answer": true,
+              "explanation": "$f(x) > 0$ exactly for $x \\ge 0$ and $f(x) = 0$ for $x < 0$, so the support is the non-negative half-line $[0, \\infty)$ (written $[0, \\infty]$ in the statement)."
+            },
+            {
+              "text": "The distribution is discrete.",
+              "answer": false,
+              "explanation": "It is described by a probability **density** over the real half-line: it is a continuous distribution (the exponential distribution)."
+            },
+            {
+              "text": "The expected value of the distribution is $-1$.",
+              "answer": false,
+              "explanation": "For the exponential distribution $E[X] = 1/\\lambda = 1/2 = 0.5$. It cannot be negative anyway, since $X \\ge 0$."
+            },
+            {
+              "text": "It is a Gaussian distribution.",
+              "answer": false,
+              "explanation": "It is an **exponential** distribution with rate $\\lambda = 2$. A Gaussian has density $\\propto e^{-(x-\\mu)^2/(2\\sigma^2)}$ and support on all of $\\mathbb{R}$."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 2 writes the support as [0, ∞] (closed bracket at infinity). Answer True assumes the professor means [0, ∞); a strict reader could answer False. Please confirm."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "In GMM, each Gaussian cluster has its own mean and standard deviation.",
+              "answer": true,
+              "explanation": "Each component $k$ of a Gaussian Mixture Model has its own parameters: mean $\\mu_k$, standard deviation / covariance $\\Sigma_k$ (and mixing weight $\\pi_k$)."
+            },
+            {
+              "text": "In k-Means there are cases in which a single iteration of the algorithm can reach convergence.",
+              "answer": true,
+              "explanation": "If the initial centroids are already such that, after assignment and centroid update, the assignments no longer change (e.g. well-separated clusters with one initial centroid inside each), the algorithm converges after one iteration."
+            },
+            {
+              "text": "Silhouette values range in $[0, 1]$.",
+              "answer": false,
+              "explanation": "The silhouette $s = \\frac{b - a}{\\max(a, b)}$ ranges in $[-1, 1]$: negative values mean the point is closer to another cluster than to its own."
+            },
+            {
+              "text": "GMM is an example of connectivity-based clustering.",
+              "answer": false,
+              "explanation": "GMM is **distribution-based** (model-based) clustering. Connectivity-based clustering is hierarchical clustering (e.g. agglomerative with linkage)."
+            },
+            {
+              "text": "In k-Means the clustering error in k-Means must decrease at each iteration.",
+              "answer": false,
+              "explanation": "The k-Means error (SSE) is **non-increasing**: it never increases, but it can stay the same (e.g. once converged). It does not have to strictly decrease at every iteration."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5: answer False relies on 'must decrease' meaning strictly decrease (the SSE is non-increasing). If the professor reads it as 'cannot increase', the answer would be True. Statement 2: answer True; please confirm."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "empirical-risk"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The expected risk must be smaller than the empirical risk.",
+              "answer": false,
+              "explanation": "There is no such constraint. The empirical risk is an estimate of the expected risk computed on a finite sample; on the training set it is usually **optimistic** (smaller than the expected risk), but neither must be smaller than the other."
+            },
+            {
+              "text": "If data follows a Uniform distribution $p(x,y)$, the expected risk is Gaussian.",
+              "answer": false,
+              "explanation": "The expected risk $E_{(x,y)\\sim p}[L((x,y),h)]$ is a **number** (an expectation) for a given hypothesis, not a distribution."
+            },
+            {
+              "text": "For a sufficiently large sample size $m$, the empirical risk will diverge from expected risk.",
+              "answer": false,
+              "explanation": "By the law of large numbers, for i.i.d. samples the empirical risk (a sample mean of losses) **converges** to the expected risk as $m \\to \\infty$."
+            },
+            {
+              "text": "Empirical risk minimization can be performed on test data points.",
+              "answer": false,
+              "explanation": "ERM is performed on the **training** set. The test set must be kept unseen during training and only used for the final evaluation; minimizing the risk on it would make the test estimate optimistically biased."
+            },
+            {
+              "text": "Minimizing empirical risk guarantees good generalization to unseen data.",
+              "answer": false,
+              "explanation": "A low training risk can come with **overfitting**: the model can fit the training data and still perform poorly on new data."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "Statement 4 ('can be performed on test data points'): answer False follows the course methodology (test data must not be used for training); technically nothing prevents it. Please confirm."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 4,
+      "text": "Given the following dataset with features $\\mathbf{x} = [x_1, x_2]$, label $y$ and output $h(\\mathbf{x})$ of the hypothesis $h$:\n\n| $y$ | $x_1$ | $x_2$ | $h(\\mathbf{x})$ | $P(B \\mid \\mathbf{x})$ |\n|:---:|---:|---:|:---:|---:|\n| A | 4 | 0 | A | 0.1 |\n| A | 0 | 0 | B | 0.7 |\n| B | 6 | 0 | B | 0.6 |\n| A | 5 | 0 | A | 0.2 |\n| B | -1.5 | 0 | B | 0.9 |\n| B | 4 | 1 | B | 0.99 |\n| B | 3 | 1 | B | 0.8 |\n| B | 4 | 0 | B | 0.8 |",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the Recall metric of the two classes A and B, considering hypothesis $h$ on the dataset.",
+          "numeric": [
+            {
+              "label": "Recall of class A",
+              "value": 0.666667
+            },
+            {
+              "label": "Recall of class B",
+              "value": 1.0
+            }
+          ],
+          "solution": "Recall of a class $=\\dfrac{TP}{TP + FN}$ = fraction of the samples **of that class** that are predicted correctly.\n\n- Class A: samples with $y = A$ are rows 1, 2, 4, predicted A, B, A. Correct: 2 of 3.\n$$R_A = \\frac{2}{3} \\approx 0.667$$\n- Class B: samples with $y = B$ are rows 3, 5, 6, 7, 8, all predicted B. Correct: 5 of 5.\n$$R_B = \\frac{5}{5} = 1$$"
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Draw the ROC curve for class B, given the posterior $P(B \\mid \\mathbf{x})$.",
+          "solution": "Treat B as the positive class: $P = 5$ positives (B) and $N = 3$ negatives (A). Sort the samples by decreasing score $P(B\\mid\\mathbf{x})$ and lower the threshold $t$ one distinct score at a time (predict B when score $\\ge t$):\n\n| threshold $t$ | samples above | TPR $= TP/5$ | FPR $= FP/3$ |\n|---:|:---|---:|---:|\n| $> 0.99$ | none | 0 | 0 |\n| 0.99 | B | 0.2 | 0 |\n| 0.9 | B, B | 0.4 | 0 |\n| 0.8 | + B, B (tie) | 0.8 | 0 |\n| 0.7 | + A | 0.8 | 0.333 |\n| 0.6 | + B | 1 | 0.333 |\n| 0.2 | + A | 1 | 0.667 |\n| 0.1 | + A | 1 | 1 |\n\nPlot FPR on the x-axis and TPR on the y-axis and join the points\n$$(0,0) \\to (0,0.2) \\to (0,0.4) \\to (0,0.8) \\to (\\tfrac13,0.8) \\to (\\tfrac13,1) \\to (\\tfrac23,1) \\to (1,1).$$\nThe two samples with score 0.8 are both B, so the curve jumps directly from TPR 0.4 to 0.8.\n\nThe curve stays close to the top-left corner: the area under it is $AUC = 14/15 \\approx 0.933$ (the probability that a random B sample has a higher score than a random A sample), much better than the random-classifier diagonal ($AUC = 0.5$)."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: split equally between parts 1 and 2. ROC points and AUC computed with NumPy (B as positive class, predict B when score ≥ threshold)."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "probability"
+      ],
+      "points": 4,
+      "text": "Consider GMM clustering with 1 feature and 2 clusters $c = \\{c_1, c_2\\}$. The two obtained clusters can be described by the following Gaussian distributions $p(x)$:\n\n$$p_{c1}(x) = \\frac{1}{\\sqrt{2\\pi}}\\, e^{-\\frac{1}{2}(x)^2}$$\n\n$$p_{c2}(x) = \\frac{1}{2\\sqrt{\\pi}}\\, e^{-\\frac{1}{2}\\left(\\frac{x+1}{\\sqrt{2}}\\right)^2}$$\n\nThe effective cluster size for cluster $c_1$ is 10. The effective cluster size for cluster $c_2$ is 6.\n\nConsider the following two samples with 1 feature:\n\n- $a = [-1]$\n- $b = [2]$\n\nCompute the degree of belonging of point $a$ and $b$ to the two clusters.\n\n*Hint: compute the GMM cluster assignments $\\hat{y}_{c1}$ and $\\hat{y}_{c2}$ for the samples.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "numeric": [
+            {
+              "label": "ŷ_c1 for a",
+              "value": 0.588411
+            },
+            {
+              "label": "ŷ_c2 for a",
+              "value": 0.411589
+            },
+            {
+              "label": "ŷ_c1 for b",
+              "value": 0.751644
+            },
+            {
+              "label": "ŷ_c2 for b",
+              "value": 0.248356
+            }
+          ],
+          "solution": "**Components.** $p_{c1}$ is $\\mathcal{N}(\\mu=0, \\sigma=1)$. Since $\\frac{1}{2\\sqrt{\\pi}} = \\frac{1}{\\sqrt{2}\\sqrt{2\\pi}}$, $p_{c2}$ is $\\mathcal{N}(\\mu=-1, \\sigma=\\sqrt{2})$.\n\n**Mixing weights** from the effective cluster sizes ($N = 10 + 6 = 16$):\n$$\\pi_1 = \\frac{10}{16} = 0.625, \\qquad \\pi_2 = \\frac{6}{16} = 0.375$$\n\n**Degree of belonging (responsibility)**:\n$$\\hat{y}_{ck}(x) = \\frac{\\pi_k\\, p_{ck}(x)}{\\pi_1 p_{c1}(x) + \\pi_2 p_{c2}(x)}$$\n\n**Point $a = -1$:**\n- $p_{c1}(-1) = \\frac{1}{\\sqrt{2\\pi}} e^{-1/2} = 0.241971$\n- $p_{c2}(-1) = \\frac{1}{2\\sqrt{\\pi}} e^{0} = 0.282095$\n- $\\pi_1 p_{c1} = 0.151232$, $\\pi_2 p_{c2} = 0.105786$, sum $= 0.257017$\n$$\\hat{y}_{c1}(a) = \\frac{0.151232}{0.257017} = 0.5884, \\qquad \\hat{y}_{c2}(a) = 0.4116$$\n\n**Point $b = 2$:**\n- $p_{c1}(2) = \\frac{1}{\\sqrt{2\\pi}} e^{-2} = 0.053991$\n- $p_{c2}(2) = \\frac{1}{2\\sqrt{\\pi}} e^{-9/4} = 0.029733$\n- $\\pi_1 p_{c1} = 0.033744$, $\\pi_2 p_{c2} = 0.011150$, sum $= 0.044894$\n$$\\hat{y}_{c1}(b) = \\frac{0.033744}{0.044894} = 0.7516, \\qquad \\hat{y}_{c2}(b) = 0.2484$$\n\nSo $a$ belongs slightly more to $c_1$ (even though it lies exactly at the mean of $c_2$, because $c_1$ is larger and narrower), and $b$ belongs clearly more to $c_1$. For each point the two degrees sum to 1."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "Mixing weights taken as effective size / total (10/16, 6/16); only their ratio matters, so the result is the same with any normalisation. Values computed with NumPy."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "empirical-risk"
+      ],
+      "points": 3,
+      "text": "Consider the following two hypotheses:\n\n- $h_1(\\mathbf{x}) = x_1 x_2 - x_3$\n- $h_2(\\mathbf{x}) = 9 + x_3 / x_2 + x_1 - x_1^2$\n\nand the following two samples with three features:\n\n| $x_1$ | $x_2$ | $x_3$ | $y$ |\n|---:|---:|---:|---:|\n| 4 | 1 | 3 | -2 |\n| 0 | 2 | 2 | 10 |\n\nEvaluate the following two loss functions on the two samples, with hypothesis $h_1$ and $h_2$:\n\n- squared error loss\n- 0/1 loss",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Squared error loss $L = (y - h(\\mathbf{x}))^2$ for each sample and hypothesis.",
+          "numeric": [
+            {
+              "label": "h₁, sample 1",
+              "value": 9
+            },
+            {
+              "label": "h₁, sample 2",
+              "value": 144
+            },
+            {
+              "label": "h₂, sample 1",
+              "value": 4
+            },
+            {
+              "label": "h₂, sample 2",
+              "value": 0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "Predictions:\n\n- $h_1$: sample 1 $= 4\\cdot1 - 3 = 1$; sample 2 $= 0\\cdot2 - 2 = -2$\n- $h_2$: sample 1 $= 9 + 3/1 + 4 - 16 = 0$; sample 2 $= 9 + 2/2 + 0 - 0 = 10$\n\nSquared errors $(y - h)^2$:\n\n| | sample 1 ($y=-2$) | sample 2 ($y=10$) | mean |\n|:---|---:|---:|---:|\n| $h_1$ | $(-2-1)^2 = 9$ | $(10+2)^2 = 144$ | 76.5 |\n| $h_2$ | $(-2-0)^2 = 4$ | $(10-10)^2 = 0$ | 2 |"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "0/1 loss $L = \\mathbb{1}[y \\neq h(\\mathbf{x})]$ for each sample and hypothesis.",
+          "numeric": [
+            {
+              "label": "h₁, sample 1",
+              "value": 1
+            },
+            {
+              "label": "h₁, sample 2",
+              "value": 1
+            },
+            {
+              "label": "h₂, sample 1",
+              "value": 1
+            },
+            {
+              "label": "h₂, sample 2",
+              "value": 0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "The 0/1 loss is 0 when the prediction is exactly equal to the label, 1 otherwise.\n\n| | sample 1 ($y=-2$) | sample 2 ($y=10$) | mean |\n|:---|---:|---:|---:|\n| $h_1$ | $1 \\neq -2 \\Rightarrow 1$ | $-2 \\neq 10 \\Rightarrow 1$ | 1 |\n| $h_2$ | $0 \\neq -2 \\Rightarrow 1$ | $10 = 10 \\Rightarrow 0$ | 0.5 |\n\nWith both losses $h_2$ is the better hypothesis on these two samples."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF has no PART labels: the two losses were split into parts A and B, with the 3 points split equally. The PDF asks for the losses on the samples; the per-hypothesis means (empirical risk) are given in the solution as extra information."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "statistics"
+      ],
+      "points": 4,
+      "text": "Consider the following multivariate dataset with two features:\n\n| $x_1$ | $x_2$ |\n|---:|---:|\n| 1 | 11 |\n| 4 | 15 |\n| -1 | 8 |\n| 4 | 10 |\n| 7 | 16 |",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Perform a scatter plot for visualizing the relationship between the two features.",
+          "solution": "Put $x_1$ on the horizontal axis and $x_2$ on the vertical axis and draw one point per sample: $(1,11)$, $(4,15)$, $(-1,8)$, $(4,10)$, $(7,16)$.\n\nThe points follow an increasing trend from bottom-left $(-1, 8)$ to top-right $(7, 16)$; the point $(4, 10)$ lies below the trend."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Then, compute the Pearson correlation coefficient between $x_1$ and $x_2$.",
+          "numeric": [
+            {
+              "label": "Pearson r",
+              "value": 0.837139
+            }
+          ],
+          "solution": "Means: $\\bar{x}_1 = \\frac{1+4-1+4+7}{5} = 3$, $\\bar{x}_2 = \\frac{11+15+8+10+16}{5} = 12$.\n\nDeviations: $x_1 - \\bar{x}_1 = (-2, 1, -4, 1, 4)$, $x_2 - \\bar{x}_2 = (-1, 3, -4, -2, 4)$.\n\n- $\\sum (x_1-\\bar{x}_1)(x_2-\\bar{x}_2) = 2 + 3 + 16 - 2 + 16 = 35$\n- $\\sum (x_1-\\bar{x}_1)^2 = 4 + 1 + 16 + 1 + 16 = 38$\n- $\\sum (x_2-\\bar{x}_2)^2 = 1 + 9 + 16 + 4 + 16 = 46$\n\n$$r = \\frac{35}{\\sqrt{38 \\cdot 46}} = \\frac{35}{41.81} \\approx 0.837$$\n\n(The $\\frac{1}{n}$ or $\\frac{1}{n-1}$ factors cancel between numerator and denominator.)"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Given the results of the previous two points, comment on the observed relation between $x_1$ and $x_2$.",
+          "solution": "Both the scatter plot and $r \\approx 0.84$ show a **strong positive linear correlation**: when $x_1$ increases, $x_2$ tends to increase too. It is not perfect ($r < 1$): the points are not exactly on a line (e.g. $(4, 10)$ deviates from the trend). With only 5 samples the estimate is fragile, and correlation does not imply causation."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: split equally across parts 1, 2 and 3. r computed with numpy.corrcoef."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "data-features"
+      ],
+      "points": 2,
+      "text": "Consider a dataset with 4 samples and 3 features. One feature is categorical, one feature is continuous ordinal, and one feature is discrete ordinal.\n\n- Make an example of such dataset.\n- Explain what the chosen samples and features represent.\n- Indicate the domain space of features.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "solution": "Any consistent example is accepted. Example: each sample is a **network connection** (flow) observed by a router.\n\n| Connection | protocol (categorical) | duration [s] (continuous) | packets (discrete) |\n|:---:|:---:|---:|---:|\n| 1 | TCP | 12.4 | 150 |\n| 2 | UDP | 0.8 | 3 |\n| 3 | ICMP | 0.1 | 1 |\n| 4 | TCP | 3.75 | 42 |\n\n- **Samples**: 4 connections.\n- **protocol**: categorical (nominal) feature, no order; domain $\\{\\text{TCP}, \\text{UDP}, \\text{ICMP}\\}$.\n- **duration**: continuous ordinal (numeric) feature, values can be ordered and take any real value; domain $\\mathbb{R}_{\\ge 0}$.\n- **packets**: discrete ordinal (numeric) feature, countable values that can be ordered; domain $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ (or $\\{1, 2, \\dots\\}$ for a non-empty connection).\n\nWhat matters: 4 rows × 3 columns, the right type for each feature, and an explicit domain for each one."
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "Free-design exercise: open part, self-assessed. The course's exact wording for 'continuous ordinal' / 'discrete ordinal' (numeric features) is assumed."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 3,
+      "text": "You are given the following snippet of Python code:\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\n   \"Age\": [23, 27, 34, 44, 54, 29, 21],\n   \"Gender\": [\"M\", \"M\", \"F\", \"F\", \"M\", \"M\", \"F\"],\n   \"Occupation\": [\"student\", \"consultant\", \"manager\", \"manager\", \"manager\", \"freelancer\",\n\"student\"]\n})\n```\n\nWrite the continuation of the Python code to:",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Replace the values in the `\"Age\"` column with the z-score (standardization) of their original values.",
+          "solution": "```python\ndf[\"Age\"] = (df[\"Age\"] - df[\"Age\"].mean()) / df[\"Age\"].std()\n```\n\nThe mean is $33.14$ and pandas' `.std()` (sample standard deviation, `ddof=1`) is $11.96$, so the new column is approximately\n`[-0.848, -0.513, 0.072, 0.907, 1.743, -0.346, -1.015]`.\n\nUsing the population standard deviation (`.std(ddof=0)`, as NumPy does by default) is also a valid z-score; the values are then slightly larger in magnitude. (Checked by running the code with pandas.)"
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Return the count of people with sex `\"M\"` and occupation `\"manager\"`.",
+          "solution": "```python\ncount = len(df[(df[\"Gender\"] == \"M\") & (df[\"Occupation\"] == \"manager\")])\n# or: ((df[\"Gender\"] == \"M\") & (df[\"Occupation\"] == \"manager\")).sum()\n```\n\nEach condition is a boolean Series; `&` combines them element-wise (the parentheses are required because `&` has higher precedence than `==`). Only row 4 (age 54, M, manager) matches, so the result is **1**. (Checked by running the code with pandas.)"
+        }
+      ],
+      "source": "ML4N Exam 20/06/2024, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between parts 1 and 2: split equally. Part 1 accepts both ddof=1 (pandas default) and ddof=0."
+    }
+  ]
+}

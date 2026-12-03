@@ -1,0 +1,599 @@
+{
+  "id": "theme-3",
+  "kind": "practice",
+  "title": "ML4N Theme 3: Linear Classification",
+  "duration_min": 90,
+  "total_points": 38,
+  "source_pdf": "ML4N_TEMI_TEMATICI.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The decision boundary of a Logistic Regression model is linear in the feature space (unless basis functions are used).",
+              "answer": true,
+              "explanation": "The model predicts class 1 when $\\sigma(\\mathbf{w}^T\\mathbf{x} + b) \\ge 0.5$, i.e. when $\\mathbf{w}^T\\mathbf{x} + b \\ge 0$: the boundary $\\mathbf{w}^T\\mathbf{x} + b = 0$ is a hyperplane. The sigmoid only maps the score to a probability."
+            },
+            {
+              "text": "In a Support Vector Machine, the \"Support Vectors\" are the data points that lie closest to the decision boundary.",
+              "answer": true,
+              "explanation": "The support vectors lie on the margin hyperplanes $y(\\mathbf{w}^T\\mathbf{x} + b) = 1$ (plus, in the soft-margin case, the points inside the margin or misclassified): they are the points closest to the boundary and the only ones that determine it."
+            },
+            {
+              "text": "Minimizing the Hinge Loss is equivalent to maximizing the likelihood of the data under a Bernoulli distribution.",
+              "answer": false,
+              "explanation": "Maximising the Bernoulli likelihood is equivalent to minimising the **log loss** (cross-entropy) of logistic regression. The hinge loss $\\max(0, 1 - y\\,h(\\mathbf{x}))$ has no probabilistic interpretation."
+            },
+            {
+              "text": "A higher value of the regularization parameter $C$ in SVM implies a wider margin and more tolerance for misclassifications (Soft Margin).",
+              "answer": false,
+              "explanation": "$C$ multiplies the penalty on margin violations. A **higher** $C$ punishes violations more: **narrower** margin, fewer misclassifications tolerated (risk of overfitting). A wider, more tolerant margin comes from a **lower** $C$."
+            },
+            {
+              "text": "The output of the Sigmoid function is always strictly between -1 and 1.",
+              "answer": true,
+              "explanation": "Literally true: $\\sigma(z) = \\frac{1}{1+e^{-z}} \\in (0, 1)$, and $(0, 1) \\subset (-1, 1)$. Be careful, though: the **exact** range of the sigmoid is $(0, 1)$, which is why it can be read as a probability. The function with range $(-1, 1)$ is $\\tanh$."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5 is ambiguous: literally True (sigmoid range (0,1) is inside (-1,1)), but the author probably meant False (confusing it with tanh, range (-1,1)). The key uses True (literal reading) and the explanation gives the exact range. Please decide."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Gradient Descent applied to Logistic Regression (Log Loss) is guaranteed to find the global minimum because the loss function is convex.",
+              "answer": true,
+              "explanation": "The log loss of logistic regression is convex in $(\\mathbf{w}, b)$, so there are no bad local minima and GD with a suitable learning rate converges to the global minimum. (Corner case: with perfectly separable data and no regularization the minimum is not attained, the weights grow forever; see statement 5.)"
+            },
+            {
+              "text": "If the data is not linearly separable, a Hard Margin SVM will fail to find a solution.",
+              "answer": true,
+              "explanation": "The hard-margin SVM requires $y_i(\\mathbf{w}^T\\mathbf{x}_i + b) \\ge 1$ for **every** sample. If the data is not linearly separable these constraints cannot all hold: the problem is infeasible. Soft margin (slack variables) fixes this."
+            },
+            {
+              "text": "In binary classification, if the predicted probability $P(y = 1 \\mid x) > 0.5$, the model predicts class 0.",
+              "answer": false,
+              "explanation": "If $P(y = 1 \\mid x) > 0.5$, class 1 is the more likely one, so the model predicts **class 1**."
+            },
+            {
+              "text": "The \"Bias\" term $b$ in the equation $\\mathbf{w}^T\\mathbf{x} + b = 0$ allows the decision boundary to not pass through the origin.",
+              "answer": true,
+              "explanation": "With $b = 0$ the origin always satisfies $\\mathbf{w}^T\\mathbf{0} = 0$, so the boundary passes through it. The bias shifts the hyperplane: its distance from the origin is $|b| / \\|\\mathbf{w}\\|$."
+            },
+            {
+              "text": "Regularization (e.g., L2) is useful in Logistic Regression to prevent weights from growing infinitely large when data is perfectly separable.",
+              "answer": true,
+              "explanation": "With separable data, scaling $\\mathbf{w}$ up always pushes the sigmoid closer to 0/1 on the correct side and lowers the log loss, so the unregularised optimum is at $\\|\\mathbf{w}\\| \\to \\infty$. The $L_2$ penalty $\\lambda\\|\\mathbf{w}\\|^2$ makes the optimum finite."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 1: True assumes a minimum exists; with perfectly separable data and no regularization the log loss has no finite minimizer (statement 5 says exactly this). Please confirm the intended answer."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "One-vs-All (OvA) is a strategy to adapt binary classifiers to multi-class problems.",
+              "answer": true,
+              "explanation": "OvA (One-vs-Rest) trains one binary classifier per class (that class vs all the others) and predicts the class whose classifier gives the highest score."
+            },
+            {
+              "text": "The derivative of the Sigmoid function $\\sigma(z)$ is $\\sigma(z)(1 - \\sigma(z))$.",
+              "answer": true,
+              "explanation": "$\\sigma'(z) = \\frac{e^{-z}}{(1+e^{-z})^2} = \\frac{1}{1+e^{-z}}\\cdot\\frac{e^{-z}}{1+e^{-z}} = \\sigma(z)\\,(1 - \\sigma(z))$."
+            },
+            {
+              "text": "Support Vector Machines only care about the correct classification of points, regardless of their distance from the boundary.",
+              "answer": false,
+              "explanation": "The SVM maximises the **margin**: the hinge loss $\\max(0, 1 - y\\,h(\\mathbf{x}))$ also penalises correctly classified points that are too close to the boundary ($0 < y\\,h(\\mathbf{x}) < 1$). The distance from the boundary matters."
+            },
+            {
+              "text": "Log Loss (Binary Cross Entropy) penalizes confident wrong predictions more heavily than unconfident wrong predictions.",
+              "answer": true,
+              "explanation": "For $y = 1$ the loss is $-\\ln\\hat y$: a wrong but unsure prediction $\\hat y = 0.4$ costs $0.92$, a confident wrong one $\\hat y = 0.01$ costs $4.6$, and the loss goes to $\\infty$ as $\\hat y \\to 0$."
+            },
+            {
+              "text": "Scaling the data is not necessary for SVM since the margin is scale-invariant.",
+              "answer": false,
+              "explanation": "The margin is measured with the Euclidean distance in feature space, so a feature with a large numeric range dominates it (and RBF kernels depend on distances too). Standardising the features is recommended for SVMs."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "models",
+        "empirical-risk"
+      ],
+      "points": 5,
+      "text": "**Logistic Regression Cycle.** Consider a single training sample: $\\mathbf{x} = [2, -1]$. True label: $y = 1$. Model parameters: $\\mathbf{w} = [0.5, 1.0]$, bias $b = 0$. Function: $h(\\mathbf{x}) = \\sigma(\\mathbf{w}\\cdot\\mathbf{x} + b) = \\dfrac{1}{1 + e^{-(\\mathbf{w}\\cdot\\mathbf{x} + b)}}$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Linear Combination** (logit) $z = \\mathbf{w}\\cdot\\mathbf{x} + b$.",
+          "numeric": [
+            {
+              "label": "z",
+              "value": 0,
+              "abs_tol": 1e-06
+            }
+          ],
+          "solution": "$$z = 0.5\\cdot 2 + 1.0\\cdot(-1) + 0 = 1 - 1 = 0$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Predicted Probability** $\\hat y = \\sigma(z)$. (Use $e^0 = 1$.)",
+          "numeric": [
+            {
+              "label": "ŷ",
+              "value": 0.5
+            }
+          ],
+          "solution": "$$\\hat y = \\frac{1}{1 + e^{0}} = \\frac{1}{2} = 0.5$$\n\nThe model is completely undecided ($z = 0$ is exactly on the decision boundary)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Log Loss** for this single sample. Formula: $L = -\\left(y\\ln(\\hat y) + (1 - y)\\ln(1 - \\hat y)\\right)$. (Note: $\\ln(0.5) \\approx -0.69$.)",
+          "numeric": [
+            {
+              "label": "Log loss L",
+              "value": 0.693147
+            }
+          ],
+          "solution": "With $y = 1$ only the first term survives:\n\n$$L = -\\ln(0.5) = \\ln 2 \\approx 0.693$$"
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "gradient-descent",
+        "models"
+      ],
+      "points": 4,
+      "text": "**Logistic Gradient Update.** Continuing from Exercise 4 (same data $\\mathbf{x} = [2, -1]$, $y = 1$, $\\hat y = 0.5$, $\\mathbf{w} = [0.5, 1.0]$, $b = 0$): we want to update the weight $w_1$ (corresponding to feature $x_1$). The gradient of the Log Loss with respect to $w_j$ is given by: $\\dfrac{\\partial L}{\\partial w_j} = (\\hat y - y)\\,x_j$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Gradient** w.r.t. $w_1$.",
+          "numeric": [
+            {
+              "label": "∂L/∂w₁",
+              "value": -1
+            }
+          ],
+          "solution": "$$\\frac{\\partial L}{\\partial w_1} = (\\hat y - y)\\,x_1 = (0.5 - 1)\\cdot 2 = -1$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Gradient** w.r.t. bias $b$. (Note: input for bias is effectively 1.)",
+          "numeric": [
+            {
+              "label": "∂L/∂b",
+              "value": -0.5
+            }
+          ],
+          "solution": "$$\\frac{\\partial L}{\\partial b} = (\\hat y - y)\\cdot 1 = -0.5$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Update $w_1$ using a **Learning Rate** $\\alpha = 0.1$.",
+          "numeric": [
+            {
+              "label": "new w₁",
+              "value": 0.6
+            }
+          ],
+          "solution": "$$w_1 \\leftarrow w_1 - \\alpha\\frac{\\partial L}{\\partial w_1} = 0.5 - 0.1\\cdot(-1) = 0.6$$\n\nThe weight grows: since $x_1 = 2 > 0$ and the true class is 1, increasing $w_1$ raises $z$ and therefore $\\hat y$ towards 1."
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 3 parts. The PDF says 'same data x, y, ŷ' from Exercise 4; the values are repeated in the text so the exercise can be shown on its own (e.g. in a generated exam)."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "models"
+      ],
+      "points": 5,
+      "text": "**SVM Hinge Loss Calculation.** Consider an SVM model $h(\\mathbf{x}) = \\mathbf{w}\\cdot\\mathbf{x} + b$. Parameters: $\\mathbf{w} = [1, -0.5]$, $b = -1$. Dataset (2 samples):\n\n- $A$: $\\mathbf{x}^{(A)} = [2, 4]$, $y^{(A)} = +1$\n- $B$: $\\mathbf{x}^{(B)} = [1, 1]$, $y^{(B)} = -1$\n\nThe Hinge Loss is defined as $L = \\max(0, 1 - y(\\mathbf{w}\\cdot\\mathbf{x} + b))$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the raw score $h(\\mathbf{x}^{(A)})$ and $h(\\mathbf{x}^{(B)})$.",
+          "numeric": [
+            {
+              "label": "h(x⁽ᴬ⁾)",
+              "value": -1
+            },
+            {
+              "label": "h(x⁽ᴮ⁾)",
+              "value": -0.5
+            }
+          ],
+          "solution": "$$h(\\mathbf{x}^{(A)}) = 1\\cdot 2 - 0.5\\cdot 4 - 1 = 2 - 2 - 1 = -1$$\n\n$$h(\\mathbf{x}^{(B)}) = 1\\cdot 1 - 0.5\\cdot 1 - 1 = -0.5$$"
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "Check if sample $A$ is correctly classified (sign matches label).",
+          "multiple": false,
+          "options": [
+            {
+              "id": "yes",
+              "text": "Yes"
+            },
+            {
+              "id": "no",
+              "text": "No"
+            }
+          ],
+          "correct": [
+            "no"
+          ],
+          "solution": "**No.** $\\operatorname{sign}(h(\\mathbf{x}^{(A)})) = \\operatorname{sign}(-1) = -1$, but $y^{(A)} = +1$: sample $A$ is **misclassified** ($y\\,h = -1 < 0$)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Hinge Loss** for sample $A$.",
+          "numeric": [
+            {
+              "label": "L_A",
+              "value": 2
+            }
+          ],
+          "solution": "$$L_A = \\max(0, 1 - (+1)(-1)) = \\max(0, 2) = 2$$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Calculate the **Hinge Loss** for sample $B$.",
+          "numeric": [
+            {
+              "label": "L_B",
+              "value": 0.5
+            }
+          ],
+          "solution": "$$L_B = \\max(0, 1 - (-1)(-0.5)) = \\max(0, 0.5) = 0.5$$\n\n$B$ is correctly classified ($y\\,h = 0.5 > 0$) but lies **inside the margin** ($y\\,h < 1$), so it still has a positive loss."
+        },
+        {
+          "label": "5",
+          "type": "numeric",
+          "text": "Calculate the **Total Loss** (sum of losses).",
+          "numeric": [
+            {
+              "label": "Total loss",
+              "value": 2.5
+            }
+          ],
+          "solution": "$$L_{tot} = 2 + 0.5 = 2.5$$"
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 5 parts."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "models"
+      ],
+      "points": 4,
+      "text": "**SVM Margin Geometry.** Consider a hard-margin SVM with weight vector $\\mathbf{w} = [3, 4]$ and bias $b = 0$. The decision boundary is defined by $3x_1 + 4x_2 = 0$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **L2 Norm** of the weight vector: $\\|\\mathbf{w}\\|_2 = \\sqrt{w_1^2 + w_2^2}$.",
+          "numeric": [
+            {
+              "label": "‖w‖₂",
+              "value": 5
+            }
+          ],
+          "solution": "$$\\|\\mathbf{w}\\|_2 = \\sqrt{9 + 16} = \\sqrt{25} = 5$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Geometric Margin** of the classifier. (Formula: $\\gamma = \\frac{2}{\\|\\mathbf{w}\\|}$.)",
+          "numeric": [
+            {
+              "label": "γ",
+              "value": 0.4
+            }
+          ],
+          "solution": "$$\\gamma = \\frac{2}{5} = 0.4$$\n\nThis is the width of the band between the hyperplanes $\\mathbf{w}^T\\mathbf{x} + b = +1$ and $\\mathbf{w}^T\\mathbf{x} + b = -1$."
+        },
+        {
+          "label": "3a",
+          "type": "numeric",
+          "text": "If we multiply the weights by 10 (i.e., $\\mathbf{w}' = [30, 40]$), re-calculate the margin with the same formula.",
+          "numeric": [
+            {
+              "label": "γ' (formula)",
+              "value": 0.04
+            }
+          ],
+          "solution": "$$\\|\\mathbf{w}'\\| = \\sqrt{900 + 1600} = 50 \\qquad \\gamma' = \\frac{2}{50} = 0.04$$"
+        },
+        {
+          "label": "3b",
+          "type": "open",
+          "text": "Does the geometric margin change? Explain.",
+          "solution": "**By the formula, yes:** $\\gamma$ drops from $0.4$ to $0.04$ (10 times smaller), because $2/\\|\\mathbf{w}\\|$ is the distance between the hyperplanes $\\mathbf{w}^T\\mathbf{x} + b = \\pm 1$, and with $\\mathbf{w}' = 10\\mathbf{w}$ these move 10 times closer to the boundary.\n\n**But** the decision boundary itself does not change ($30x_1 + 40x_2 = 0$ is the same line as $3x_1 + 4x_2 = 0$), and the geometric distance of any point to it, $\\frac{|\\mathbf{w}^T\\mathbf{x} + b|}{\\|\\mathbf{w}\\|}$, is invariant to scaling (numerator and denominator are both multiplied by 10). Only the **functional** margin $y(\\mathbf{w}^T\\mathbf{x} + b)$ scales with $\\mathbf{w}$.\n\nThe formula $\\gamma = 2/\\|\\mathbf{w}\\|$ holds only for the **canonical** scaling of the SVM, where the closest points satisfy $y(\\mathbf{w}^T\\mathbf{x} + b) = 1$. After multiplying by 10 the closest points have functional margin 10, so $\\mathbf{w}'$ is no longer canonical and the formula no longer gives the real margin of the data. This is why the SVM fixes the scale (functional margin = 1) and maximises $2/\\|\\mathbf{w}\\|$."
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 4 parts. Part 3 of the PDF was split into 3a (numeric: 2/||w'|| = 0.04) and 3b (open: does it change?). The intended answer is unclear: 'prove it by re-calculating' suggests 'yes, it becomes 0.04', while the textbook answer is that the geometric margin is scale-invariant and only the canonical form makes 2/||w|| valid. The solution explains both; please confirm."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "models"
+      ],
+      "points": 4,
+      "text": "**Decision Boundary Intercepts.** You are given a linear classifier defined by:\n\n$$2x_1 - x_2 - 4 = 0$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Find the **$x_1$-intercept** (the point where the line crosses the horizontal axis, i.e., $x_2 = 0$).",
+          "numeric": [
+            {
+              "label": "x₁ at the intercept",
+              "value": 2
+            }
+          ],
+          "solution": "Set $x_2 = 0$: $2x_1 - 4 = 0 \\Rightarrow x_1 = 2$. The point is $(2, 0)$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Find the **$x_2$-intercept** (the point where the line crosses the vertical axis, i.e., $x_1 = 0$).",
+          "numeric": [
+            {
+              "label": "x₂ at the intercept",
+              "value": -4
+            }
+          ],
+          "solution": "Set $x_1 = 0$: $-x_2 - 4 = 0 \\Rightarrow x_2 = -4$. The point is $(0, -4)$."
+        },
+        {
+          "label": "3",
+          "type": "choice",
+          "text": "Determine the class prediction ($+1$ or $-1$) for the Origin point $(0, 0)$, assuming the decision rule is $\\operatorname{sign}(2x_1 - x_2 - 4)$.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "pos",
+              "text": "$+1$"
+            },
+            {
+              "id": "neg",
+              "text": "$-1$"
+            }
+          ],
+          "correct": [
+            "neg"
+          ],
+          "solution": "$$2\\cdot 0 - 0 - 4 = -4 < 0 \\Rightarrow \\operatorname{sign}(-4) = -1$$\n\nThe origin is on the negative side of the line (the line $x_2 = 2x_1 - 4$ passes below it)."
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 4,
+      "text": "**From Logits to Confusion Matrix.** You have 4 test samples. True Labels: $Y = [1, 0, 1, 0]$. Raw Logits (output of $\\mathbf{w}\\cdot\\mathbf{x} + b$): $Z = [2.5, -0.1, -1.0, -2.0]$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Convert Logits to Predictions using threshold 0 (if $z \\ge 0 \\to 1$, else $0$). List the predicted vector $\\hat Y$.",
+          "numeric": [
+            {
+              "label": "ŷ₁",
+              "value": 1
+            },
+            {
+              "label": "ŷ₂",
+              "value": 0,
+              "abs_tol": 1e-06
+            },
+            {
+              "label": "ŷ₃",
+              "value": 0,
+              "abs_tol": 1e-06
+            },
+            {
+              "label": "ŷ₄",
+              "value": 0,
+              "abs_tol": 1e-06
+            }
+          ],
+          "solution": "$2.5 \\ge 0 \\to 1$; $-0.1 < 0 \\to 0$; $-1.0 < 0 \\to 0$; $-2.0 < 0 \\to 0$.\n\n$$\\hat Y = [1, 0, 0, 0]$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Construct the **Confusion Matrix** (TP, TN, FP, FN).",
+          "numeric": [
+            {
+              "label": "TP",
+              "value": 1
+            },
+            {
+              "label": "TN",
+              "value": 2
+            },
+            {
+              "label": "FP",
+              "value": 0,
+              "abs_tol": 1e-06
+            },
+            {
+              "label": "FN",
+              "value": 1
+            }
+          ],
+          "solution": "| Sample | $y$ | $\\hat y$ | Outcome |\n|:---:|:---:|:---:|:---:|\n| 1 | 1 | 1 | TP |\n| 2 | 0 | 0 | TN |\n| 3 | 1 | 0 | FN |\n| 4 | 0 | 0 | TN |\n\n$TP = 1$, $TN = 2$, $FP = 0$, $FN = 1$.\n\n|  | Predicted 1 | Predicted 0 |\n|---|:---:|:---:|\n| **Actual 1** | TP = 1 | FN = 1 |\n| **Actual 0** | FP = 0 | TN = 2 |"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Accuracy**.",
+          "numeric": [
+            {
+              "label": "Accuracy",
+              "value": 0.75
+            }
+          ],
+          "solution": "$$\\text{Accuracy} = \\frac{TP + TN}{TP + TN + FP + FN} = \\frac{1 + 2}{4} = 0.75$$"
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "models"
+      ],
+      "points": 3,
+      "text": "**Softmax Calculation.** Consider a multi-class problem with 3 classes. The output layer produces the following raw scores (logits) for a specific sample:\n\n$$\\mathbf{z} = [1.0, 0.0, 1.0]$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the exponential of each score: $e^{z_1}, e^{z_2}, e^{z_3}$. (Use $e^1 \\approx 2.72$, $e^0 = 1$.)",
+          "numeric": [
+            {
+              "label": "e^z₁",
+              "value": 2.718282
+            },
+            {
+              "label": "e^z₂",
+              "value": 1
+            },
+            {
+              "label": "e^z₃",
+              "value": 2.718282
+            }
+          ],
+          "solution": "$e^{1} \\approx 2.72$, $e^{0} = 1$, $e^{1} \\approx 2.72$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the sum of exponentials.",
+          "numeric": [
+            {
+              "label": "Σ e^zⱼ",
+              "value": 6.436564
+            }
+          ],
+          "solution": "$$\\sum_j e^{z_j} = 2.72 + 1 + 2.72 = 6.44$$ (exactly $2e + 1 \\approx 6.4366$)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the **Softmax Probabilities**: $P(y = k) = \\dfrac{e^{z_k}}{\\sum_j e^{z_j}}$.",
+          "numeric": [
+            {
+              "label": "P(y = 1)",
+              "value": 0.422319
+            },
+            {
+              "label": "P(y = 2)",
+              "value": 0.155362
+            },
+            {
+              "label": "P(y = 3)",
+              "value": 0.422319
+            }
+          ],
+          "solution": "$$P(y=1) = P(y=3) = \\frac{2.72}{6.44} \\approx 0.422 \\qquad P(y=2) = \\frac{1}{6.44} \\approx 0.155$$\n\nCheck: $0.422 + 0.155 + 0.422 = 1$. Classes 1 and 3 have the same logit, so they get the same probability (a tie for the predicted class)."
+        }
+      ],
+      "source": "ML4N Theme 3, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the 3 parts. Expected values are computed with the exact e; the PDF's approximation e ≈ 2.72 gives answers within the default 2% tolerance."
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "id": "sim-d",
+  "kind": "practice",
+  "title": "ML4N Simulation D (Hard)",
+  "duration_min": 90,
+  "total_points": 32,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "pca"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Principal Component Analysis (PCA) requires feature centering (mean subtraction) to correctly identify the directions of maximum variance.",
+              "answer": true,
+              "explanation": "PCA finds the eigenvectors of the covariance matrix $\\frac{1}{n}X_c^T X_c$, which is defined on **centered** data $X_c = X - \\bar{x}$. Without centering, the first direction found is pulled towards the mean of the data instead of the direction of maximum variance."
+            },
+            {
+              "text": "A covariance matrix is always symmetric and positive semi-definite.",
+              "answer": true,
+              "explanation": "$\\Sigma_{ij} = \\mathrm{cov}(x_i, x_j) = \\mathrm{cov}(x_j, x_i) = \\Sigma_{ji}$, so it is symmetric. For any vector $v$, $v^T \\Sigma v = \\mathrm{Var}(v^T x) \\ge 0$, so it is positive semi-definite."
+            },
+            {
+              "text": "In t-SNE, a higher \"perplexity\" value forces the algorithm to focus only on the very nearest neighbors, ignoring global structure.",
+              "answer": false,
+              "explanation": "Perplexity is roughly the effective number of neighbours each point considers. A **low** perplexity focuses on very close neighbours (local structure); a **higher** perplexity takes more neighbours into account and preserves more of the global structure."
+            },
+            {
+              "text": "Removing features with zero variance is a form of supervised feature selection.",
+              "answer": false,
+              "explanation": "A zero-variance (constant) feature is detected by looking only at the feature values, never at the labels: it is an **unsupervised** filter. Supervised selection uses the target (e.g. mutual information with $y$)."
+            },
+            {
+              "text": "The \"Curse of Dimensionality\" implies that in very high-dimensional spaces, the Euclidean distance between any two random points tends to become equidistant (difference between max and min distance shrinks).",
+              "answer": true,
+              "explanation": "This is the distance-concentration effect: as the dimension $d$ grows, $\\frac{d_{max} - d_{min}}{d_{min}} \\to 0$ for random points, so all points look almost equally far apart and nearest-neighbour methods lose meaning."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Statement 3: t-SNE is not explicitly among the topic labels; filed under 'pca' (dimensionality reduction)."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "gradient-descent",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The optimization problem for Support Vector Machines (SVM) is convex, guaranteeing a global minimum.",
+              "answer": true,
+              "explanation": "The soft-margin SVM minimises the regularized hinge loss $\\frac{\\lambda}{2}\\|w\\|^2 + \\sum_i \\max(0, 1 - y_i(w^T x_i + b))$: a sum of convex functions, hence convex (a quadratic program). Every local minimum is therefore a global one."
+            },
+            {
+              "text": "In a Random Forest, increasing the number of trees indefinitely will cause the model to overfit the training data.",
+              "answer": false,
+              "explanation": "Adding trees only averages more randomized trees: the variance of the ensemble decreases and the error converges to a limit. More trees cost more computation but do not cause overfitting (overfitting is controlled by tree depth, min samples per leaf, etc.)."
+            },
+            {
+              "text": "Gradient Descent with Momentum considers the past gradients to accelerate convergence and reduce oscillation.",
+              "answer": true,
+              "explanation": "Momentum keeps a velocity $v_t = \\beta v_{t-1} + \\nabla R(w_t)$ (an exponential average of past gradients) and updates $w_{t+1} = w_t - \\eta v_t$. Consistent directions accumulate (faster), alternating components cancel (less oscillation)."
+            },
+            {
+              "text": "A Linear Regression model fitted using Ordinary Least Squares (OLS) is sensitive to the scale of the features (without regularization).",
+              "answer": false,
+              "explanation": "If a feature is multiplied by a constant $c$, the OLS solution simply divides its coefficient by $c$: the fitted values, the predictions and the training error are unchanged. Scale matters only when there is regularization (Ridge, Lasso) or for the convergence speed of gradient descent."
+            },
+            {
+              "text": "In k-Means, the \"Elbow Method\" looks for the value of $k$ where the Within-Cluster Sum of Squares (WCSS) starts increasing.",
+              "answer": false,
+              "explanation": "WCSS never increases with $k$ (it decreases down to 0 for $k = n$). The elbow is the value of $k$ after which the WCSS **stops decreasing quickly** (diminishing returns)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 4 is ambiguous: the OLS coefficients do change with the feature scale, but the fitted model (predictions, error) does not. Answer False follows the standard 'OLS is scale-invariant, regularized models are not'. Please confirm."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write **True** or **False** alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Leave-One-Out Cross-Validation (LOOCV) generally has higher variance in its error estimation compared to 10-Fold Cross-Validation.",
+              "answer": true,
+              "explanation": "In LOOCV the $n$ training sets overlap almost completely, so the $n$ fitted models are highly correlated and the average of their (correlated) errors has high variance. 10-fold CV has slightly more bias but lower variance (the classic bias-variance trade-off of $k$ in $k$-fold CV)."
+            },
+            {
+              "text": "In a highly imbalanced dataset (e.g., 99% negative, 1% positive), a high Accuracy score implies a good model.",
+              "answer": false,
+              "explanation": "A trivial classifier that always predicts \"negative\" reaches 99% accuracy while never detecting a positive. Use precision, recall, F1 or the PR curve instead."
+            },
+            {
+              "text": "The Precision-Recall curve is more informative than the ROC curve when the negative class is dominant.",
+              "answer": true,
+              "explanation": "The ROC curve uses the false positive rate $FP/(FP+TN)$: with a huge number of negatives, many false positives still give a small FPR and the ROC looks optimistic. Precision $TP/(TP+FP)$ does not use $TN$, so the PR curve exposes the false positives."
+            },
+            {
+              "text": "Mean Squared Error (MSE) is differentiable everywhere, whereas Mean Absolute Error (MAE) is not differentiable at 0.",
+              "answer": true,
+              "explanation": "$e^2$ is a smooth parabola (derivative $2e$). $|e|$ has a corner at $e = 0$: left derivative $-1$, right derivative $+1$."
+            },
+            {
+              "text": "Two clustering results can have a Rand Index (RI) of 1 only if they are identical partitions.",
+              "answer": true,
+              "explanation": "$RI = \\frac{n_{SS} + n_{DD}}{\\binom{n}{2}} = 1$ means every pair of objects is treated the same way (together/apart) by both clusterings, i.e. the two partitions group the objects identically (the cluster **labels** may differ, e.g. clusters 0/1 swapped)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 1 (LOOCV variance) is the textbook claim (ISLR) but is debated in the literature; statement 5 is True assuming 'identical partitions' means the same grouping up to relabelling. Please confirm."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "distance-similarity"
+      ],
+      "points": 5,
+      "text": "You are given a dataset with 2 numerical features. You want to compute the Mahalanobis Distance between a point $x = [2, 4]$ and the mean vector $\\mu = [0, 0]$. The features are uncorrelated, but they have different variances:\n\n- Variance of Feature 1: $\\sigma_1^2 = 4$\n- Variance of Feature 2: $\\sigma_2^2 = 1$\n\nThe Covariance Matrix is therefore:\n\n$$\\Sigma = \\begin{bmatrix} 4 & 0 \\\\ 0 & 1 \\end{bmatrix}$$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the inverse of the covariance matrix, $\\Sigma^{-1}$.",
+          "numeric": [
+            {
+              "label": "(Σ⁻¹)₁₁",
+              "value": 0.25
+            },
+            {
+              "label": "(Σ⁻¹)₁₂",
+              "value": 0,
+              "abs_tol": 0.001
+            },
+            {
+              "label": "(Σ⁻¹)₂₁",
+              "value": 0,
+              "abs_tol": 0.001
+            },
+            {
+              "label": "(Σ⁻¹)₂₂",
+              "value": 1
+            }
+          ],
+          "solution": "$\\Sigma$ is diagonal, so its inverse is the diagonal matrix of the reciprocals:\n\n$$\\Sigma^{-1} = \\begin{bmatrix} 1/4 & 0 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0.25 & 0 \\\\ 0 & 1 \\end{bmatrix}$$\n\nCheck: $\\Sigma\\,\\Sigma^{-1} = I$."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Write the formula for the squared Mahalanobis distance: $d_M^2(x, \\mu) = (x - \\mu)^T \\Sigma^{-1} (x - \\mu)$.",
+          "solution": "$$d_M^2(x, \\mu) = (x - \\mu)^T \\Sigma^{-1} (x - \\mu)$$\n\nWith a diagonal $\\Sigma$ it reduces to a variance-weighted Euclidean distance:\n\n$$d_M^2(x, \\mu) = \\frac{(x_1 - \\mu_1)^2}{\\sigma_1^2} + \\frac{(x_2 - \\mu_2)^2}{\\sigma_2^2} = \\frac{x_1^2}{4} + \\frac{x_2^2}{1}$$\n\nwith $x - \\mu = [2, 4]^T$."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "Compute the numeric value of the distance $d_M(x, \\mu)$.",
+          "numeric": [
+            {
+              "label": "d_M(x, μ)",
+              "value": 4.123106
+            }
+          ],
+          "solution": "$$d_M^2 = \\begin{bmatrix} 2 & 4 \\end{bmatrix} \\begin{bmatrix} 0.25 & 0 \\\\ 0 & 1 \\end{bmatrix} \\begin{bmatrix} 2 \\\\ 4 \\end{bmatrix} = 0.25 \\cdot 2^2 + 1 \\cdot 4^2 = 1 + 16 = 17$$\n\n$$d_M = \\sqrt{17} \\approx 4.1231$$\n\nNote that the question asks for $d_M$, not $d_M^2$."
+        },
+        {
+          "label": "D",
+          "type": "choice",
+          "text": "If we used standard Euclidean distance, would the distance be larger or smaller than the result in part C?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Larger"
+            },
+            {
+              "id": "b",
+              "text": "Smaller"
+            },
+            {
+              "id": "c",
+              "text": "The same"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "$$d_E = \\sqrt{2^2 + 4^2} = \\sqrt{20} \\approx 4.4721 > \\sqrt{17} \\approx 4.1231$$\n\nThe Euclidean distance is **larger**. Mahalanobis divides the first coordinate by its variance $\\sigma_1^2 = 4$: a deviation of 2 along a feature that naturally varies a lot counts less (it becomes $2^2/4 = 1$ instead of 4), while feature 2 (variance 1) is unchanged."
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 5 points between the parts: split equally."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "probability"
+      ],
+      "points": 4,
+      "text": "Consider a Naive Bayes classification problem with binary features. You want to calculate $P(Y=1 \\mid X=1)$ using Bayes' Theorem:\n\n$$P(Y=1 \\mid X=1) = \\frac{P(X=1 \\mid Y=1)\\cdot P(Y=1)}{P(X=1)}$$\n\nGiven the following data from a training set of 10 samples:\n\n- Total samples $N = 10$.\n- Samples with $Y = 1$ (positive class) $= 4$.\n- Samples with $Y = 0$ (negative class) $= 6$.\n- Among the samples with $Y = 1$, 3 have $X = 1$.\n- Among the samples with $Y = 0$, 2 have $X = 1$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the Prior $P(Y=1)$.",
+          "numeric": [
+            {
+              "label": "P(Y=1)",
+              "value": 0.4
+            }
+          ],
+          "solution": "$$P(Y=1) = \\frac{\\#\\{Y=1\\}}{N} = \\frac{4}{10} = 0.4$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the Likelihood $P(X=1 \\mid Y=1)$.",
+          "numeric": [
+            {
+              "label": "P(X=1 | Y=1)",
+              "value": 0.75
+            }
+          ],
+          "solution": "Restrict to the 4 positive samples: 3 of them have $X = 1$.\n\n$$P(X=1 \\mid Y=1) = \\frac{3}{4} = 0.75$$"
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "Compute the Marginal Probability $P(X=1)$. *(Hint: sum the occurrences of $X=1$ in both classes and divide by $N$.)*",
+          "numeric": [
+            {
+              "label": "P(X=1)",
+              "value": 0.5
+            }
+          ],
+          "solution": "$$P(X=1) = \\frac{3 + 2}{10} = 0.5$$\n\nEquivalently, by the law of total probability: $P(X=1 \\mid Y=1)P(Y=1) + P(X=1 \\mid Y=0)P(Y=0) = 0.75 \\cdot 0.4 + \\frac{2}{6} \\cdot 0.6 = 0.3 + 0.2 = 0.5$."
+        },
+        {
+          "label": "D",
+          "type": "numeric",
+          "text": "Calculate the Posterior $P(Y=1 \\mid X=1)$.",
+          "numeric": [
+            {
+              "label": "P(Y=1 | X=1)",
+              "value": 0.6
+            }
+          ],
+          "solution": "$$P(Y=1 \\mid X=1) = \\frac{0.75 \\cdot 0.4}{0.5} = \\frac{0.3}{0.5} = 0.6$$\n\nCheck by counting: 5 samples have $X = 1$, 3 of them are positive, $3/5 = 0.6$."
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "Consider the Silhouette Score for a specific point $i$. We have 3 points in a 1D space:\n\n- Cluster A: points $p_1 = 2$, $p_2 = 4$\n- Cluster B: point $p_3 = 10$\n\nWe want to compute the Silhouette score $s(i)$ for point $p_1$. Recall:\n\n$$s(i) = \\frac{b(i) - a(i)}{\\max(a(i), b(i))}$$\n\n- $a(i)$: mean distance between $i$ and all other points in the same cluster.\n- $b(i)$: mean distance between $i$ and all points in the nearest other cluster.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute $a(p_1)$ (distance from $p_1$ to $p_2$).",
+          "numeric": [
+            {
+              "label": "a(p₁)",
+              "value": 2
+            }
+          ],
+          "solution": "The only other point in cluster A is $p_2$: $a(p_1) = |2 - 4| = 2$."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute $b(p_1)$ (distance from $p_1$ to $p_3$).",
+          "numeric": [
+            {
+              "label": "b(p₁)",
+              "value": 8
+            }
+          ],
+          "solution": "The nearest (and only) other cluster is B, containing $p_3$: $b(p_1) = |2 - 10| = 8$."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "Calculate the Silhouette Score for $p_1$.",
+          "numeric": [
+            {
+              "label": "s(p₁)",
+              "value": 0.75
+            }
+          ],
+          "solution": "$$s(p_1) = \\frac{8 - 2}{\\max(2, 8)} = \\frac{6}{8} = 0.75$$"
+        },
+        {
+          "label": "D",
+          "type": "open",
+          "text": "Interpret the result: is $p_1$ well-clustered?",
+          "solution": "Yes. The silhouette ranges in $[-1, 1]$; $s = 0.75$ is close to 1, meaning $p_1$ is much closer to its own cluster ($a = 2$) than to the nearest other cluster ($b = 8$). A value near 0 would mean it lies on the border between clusters, a negative value that it is probably in the wrong cluster."
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "decision-trees"
+      ],
+      "points": 4,
+      "text": "You are calculating the Entropy of a dataset to determine the split for a Decision Tree. The dataset has 8 samples with binary labels:\n\n- 6 Positive (+)\n- 2 Negative (−)\n\nEntropy formula: $H(S) = -p_+ \\log_2(p_+) - p_- \\log_2(p_-)$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Calculate $p_+$ and $p_-$.",
+          "numeric": [
+            {
+              "label": "p₊",
+              "value": 0.75
+            },
+            {
+              "label": "p₋",
+              "value": 0.25
+            }
+          ],
+          "solution": "$$p_+ = \\frac{6}{8} = 0.75 \\qquad p_- = \\frac{2}{8} = 0.25$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the Entropy $H(S)$. Use the approximation $\\log_2(0.75) \\approx -0.41$ and $\\log_2(0.25) = -2$.",
+          "numeric": [
+            {
+              "label": "H(S)",
+              "value": 0.811278
+            }
+          ],
+          "solution": "With the given approximation:\n\n$$H(S) = -0.75 \\cdot (-0.41) - 0.25 \\cdot (-2) = 0.3075 + 0.5 = 0.8075$$\n\nWith the exact $\\log_2(0.75) = -0.415037$: $H(S) = 0.811278$ bits. Both values are accepted (the difference is 0.5%).\n\nInterpretation: the entropy is below 1 (the maximum for two classes, reached at a 50/50 split) because the set is skewed towards the positive class."
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 4 points between the parts: split equally. The PDF lists 3 items; item 3 is only the log approximation, so it was merged into part B. The expected value is the exact 0.811278; the approximated 0.8075 is within the default 2% tolerance."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "models",
+        "gradient-descent"
+      ],
+      "points": 3,
+      "text": "Consider a Linear Regression with L2 Regularization (Ridge Regression). The objective function is:\n\n$$J(w) = \\sum_{i=1}^{m} \\left(y^{(i)} - w x^{(i)}\\right)^2 + \\lambda w^2$$\n\n(Assuming 1 feature and bias $= 0$ for simplicity.)",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Compute the derivative $\\dfrac{\\partial J}{\\partial w}$.",
+          "solution": "Chain rule on each squared term: $\\frac{\\partial}{\\partial w}(y^{(i)} - w x^{(i)})^2 = 2(y^{(i)} - w x^{(i)})\\cdot(-x^{(i)})$. The regularizer gives $2\\lambda w$.\n\n$$\\frac{\\partial J}{\\partial w} = -2\\sum_{i=1}^{m} x^{(i)}\\left(y^{(i)} - w x^{(i)}\\right) + 2\\lambda w$$"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Set the derivative to 0 to solve for the optimal $w^*$.",
+          "solution": "$$-2\\sum_i x^{(i)} y^{(i)} + 2w\\sum_i \\left(x^{(i)}\\right)^2 + 2\\lambda w = 0$$\n\n$$w\\left(\\sum_i \\left(x^{(i)}\\right)^2 + \\lambda\\right) = \\sum_i x^{(i)} y^{(i)}$$\n\n$$w^* = \\frac{\\sum_{i=1}^{m} x^{(i)} y^{(i)}}{\\sum_{i=1}^{m} \\left(x^{(i)}\\right)^2 + \\lambda}$$\n\nIt is a minimum because $\\frac{\\partial^2 J}{\\partial w^2} = 2\\sum_i (x^{(i)})^2 + 2\\lambda > 0$ for $\\lambda > 0$. For $\\lambda = 0$ it is the OLS solution. (Checked numerically against a grid search of $J(w)$ on random data.)"
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain mathematically why increasing $\\lambda$ decreases the magnitude of $w^*$.",
+          "solution": "In $w^* = \\frac{\\sum_i x^{(i)} y^{(i)}}{\\sum_i (x^{(i)})^2 + \\lambda}$ the numerator does not depend on $\\lambda$, while the denominator is positive and grows linearly with $\\lambda$. Hence\n\n$$|w^*| = \\frac{\\left|\\sum_i x^{(i)} y^{(i)}\\right|}{\\sum_i (x^{(i)})^2 + \\lambda}$$\n\nis strictly decreasing in $\\lambda$ and tends to 0 as $\\lambda \\to \\infty$ (shrinkage). Intuitively, the penalty $\\lambda w^2$ makes large weights more expensive, so the optimum trades a bit of training error for a smaller weight."
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the parts: split equally."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "numpy",
+        "pandas"
+      ],
+      "points": 3,
+      "text": "You are given the following snippet of Python code using NumPy and Pandas. The goal is to understand array reshaping and pivot tables.\n\n```python\nimport numpy as np\nimport pandas as pd\n\n# Part A: NumPy\narr = np.array([1, 2, 3, 4, 5, 6])\nreshaped = arr.reshape(2, 3)\ncol_sum = reshaped.sum(axis=0)\n\n# Part B: Pandas\ndf = pd.DataFrame({\n    'Date': ['Mon', 'Mon', 'Tue', 'Tue'],\n    'City': ['NY', 'LA', 'NY', 'LA'],\n    'Sales': [100, 200, 150, 50]\n})\n\npivot = df.pivot_table(values='Sales', index='Date', columns='City', aggfunc='sum')\nval = pivot.loc['Tue', 'NY']\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What is the content of the variable `reshaped`? (Write the $2 \\times 3$ matrix.)",
+          "solution": "`reshape(2, 3)` fills the new shape in row-major (C) order, row by row:\n\n```\n[[1 2 3]\n [4 5 6]]\n```"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "What is the content of `col_sum`?",
+          "numeric": [
+            {
+              "label": "col_sum[0]",
+              "value": 5
+            },
+            {
+              "label": "col_sum[1]",
+              "value": 7
+            },
+            {
+              "label": "col_sum[2]",
+              "value": 9
+            }
+          ],
+          "solution": "`axis=0` sums **down the rows**, giving one value per column: $[1+4,\\ 2+5,\\ 3+6]$ = `array([5, 7, 9])` (shape `(3,)`)."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "What is the value of the variable `val`?",
+          "numeric": [
+            {
+              "label": "val",
+              "value": 150
+            }
+          ],
+          "solution": "The pivot table has one row per `Date` and one column per `City`, summing `Sales` (each cell has a single value here):\n\n| Date | LA | NY |\n|:---|---:|---:|\n| Mon | 200 | 100 |\n| Tue | 50 | 150 |\n\n`pivot.loc['Tue', 'NY']` = **150**. (Checked by running the code.)"
+        }
+      ],
+      "source": "ML4N Simulation D, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the parts: split equally. Mixed NumPy + pandas exercise: primary topic 'numpy' (2 of 3 parts), so it lands in the NumPy group of the generated exam."
+    }
+  ]
+}

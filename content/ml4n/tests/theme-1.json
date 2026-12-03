@@ -1,0 +1,597 @@
+{
+  "id": "theme-1",
+  "kind": "practice",
+  "title": "ML4N Theme 1: Data Foundations",
+  "duration_min": 90,
+  "total_points": 38,
+  "source_pdf": "ML4N_TEMI_TEMATICI.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "data-features",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Min-Max normalization guarantees that all features will have the same mean and standard deviation.",
+              "answer": false,
+              "explanation": "Min-Max scaling only maps each feature to the same **range** $[0, 1]$: $x' = \\frac{x - \\min}{\\max - \\min}$. The mean and standard deviation of each scaled feature still depend on how its values are distributed inside the range (e.g. $[0, 0, 1]$ and $[0, 1, 1]$ have different means). Equal mean (0) and std (1) is what **z-score standardization** gives."
+            },
+            {
+              "text": "The Cosine Similarity between two vectors is undefined if one of the vectors is the zero vector.",
+              "answer": true,
+              "explanation": "$\\cos(\\mathbf{a}, \\mathbf{b}) = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|}$: if one vector is $\\mathbf{0}$ its norm is 0 and the ratio is $0/0$, so it is undefined (the zero vector has no direction)."
+            },
+            {
+              "text": "A Covariance Matrix of a set of features is always symmetric.",
+              "answer": true,
+              "explanation": "$\\Sigma_{ij} = \\operatorname{cov}(X_i, X_j) = \\operatorname{cov}(X_j, X_i) = \\Sigma_{ji}$, so $\\Sigma = \\Sigma^T$ (it is also positive semi-definite)."
+            },
+            {
+              "text": "The Manhattan Distance ($L_1$) is always less than or equal to the Euclidean Distance ($L_2$) for any pair of points.",
+              "answer": false,
+              "explanation": "It is the opposite: $\\|\\mathbf{x}\\|_2 \\le \\|\\mathbf{x}\\|_1$. Example: $(0,0)$ and $(1,1)$ have $L_1 = 2$ and $L_2 = \\sqrt 2 \\approx 1.41$. The two are equal only when the points differ in a single coordinate."
+            },
+            {
+              "text": "In the context of the \"Curse of Dimensionality\", data becomes sparser as the number of dimensions increases.",
+              "answer": true,
+              "explanation": "The volume of the space grows exponentially with the number of dimensions, so a fixed number of samples covers it more and more sparsely (and distances between points become similar to each other)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "pca"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Principal Component Analysis (PCA) is a supervised learning technique that uses class labels to find the best separation.",
+              "answer": false,
+              "explanation": "PCA is **unsupervised**: it ignores labels and finds the directions of maximum variance. Using class labels to find the best separation is what LDA (Linear Discriminant Analysis) does."
+            },
+            {
+              "text": "t-SNE aims to preserve the global structure of the data more than the local neighborhood structure.",
+              "answer": false,
+              "explanation": "t-SNE preserves **local** neighbourhoods (close points stay close); distances between far-apart clusters in a t-SNE plot are not meaningful."
+            },
+            {
+              "text": "The sum of the eigenvalues of the covariance matrix equals the total variance of the original dataset.",
+              "answer": true,
+              "explanation": "$\\sum_i \\lambda_i = \\operatorname{tr}(\\Sigma) = \\sum_j \\operatorname{Var}(X_j)$, the total variance. This is why $\\lambda_k / \\sum_i \\lambda_i$ is the fraction of variance explained by component $k$."
+            },
+            {
+              "text": "Centering the data (subtracting the mean) is a mandatory step before performing PCA.",
+              "answer": true,
+              "explanation": "PCA looks for directions of maximum variance around the mean: the covariance matrix is computed on mean-centred data, and without centering the first component would point towards the mean instead of along the spread. (Libraries such as scikit-learn do it automatically, but the step is still required.)"
+            },
+            {
+              "text": "A scree plot is used to determine the optimal number of clusters in K-Means.",
+              "answer": false,
+              "explanation": "A scree plot shows the eigenvalues (explained variance) of the principal components and is used to choose how many **components** to keep in PCA. For K-Means one uses the elbow plot of the SSE (inertia) versus $k$, or the silhouette."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 4 is debatable (some libraries center automatically, and PCA via SVD on uncentered data exists): True follows the standard course definition. Statement 5: the K-Means elbow plot looks similar to a scree plot; False assumes the strict meaning (PCA eigenvalues). Please confirm both."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "data-features",
+        "statistics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Pearson Correlation Coefficient is robust to outliers compared to Spearman Rank Correlation.",
+              "answer": false,
+              "explanation": "It is the opposite: Pearson uses the raw values, so a single extreme point can change it a lot. Spearman works on **ranks**, which limits the influence of outliers."
+            },
+            {
+              "text": "Imputing missing values with the mean of the feature reduces the variance of that feature.",
+              "answer": true,
+              "explanation": "The imputed values sit exactly at the mean, so they add 0 to the sum of squared deviations while increasing the number of samples: the variance shrinks."
+            },
+            {
+              "text": "One-Hot Encoding introduces multicollinearity if all generated binary features are kept (Dummy Variable Trap).",
+              "answer": true,
+              "explanation": "With $k$ categories, the $k$ dummy columns always sum to 1, so any one column is a linear combination of the others (and of the intercept). Dropping one column ($k-1$ dummies) avoids it."
+            },
+            {
+              "text": "Discretization (Binning) transforms a continuous variable into a categorical one.",
+              "answer": true,
+              "explanation": "Binning maps each continuous value to an interval (bin), so the result is a (usually ordinal) categorical variable."
+            },
+            {
+              "text": "Data with values \"Missing Not At Random\" (MNAR) can be safely ignored or dropped without introducing bias.",
+              "answer": false,
+              "explanation": "With MNAR the probability of being missing depends on the missing value itself (e.g. people with high income do not report it). Dropping those rows removes a specific part of the distribution and **biases** the data. Only MCAR (Missing Completely At Random) can be dropped without bias."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "data-features",
+        "statistics"
+      ],
+      "points": 5,
+      "text": "**Comprehensive Normalization.** Consider the following raw feature vector $X$ containing 5 samples:\n\n$$X = [10,\\ 20,\\ 30,\\ 40,\\ 100]$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Sample Mean** ($\\bar x$) and **Sample Standard Deviation** ($s$) of $X$. (Note: use $N-1$ for the sample standard deviation.)",
+          "numeric": [
+            {
+              "label": "Sample mean x̄",
+              "value": 40
+            },
+            {
+              "label": "Sample std s",
+              "value": 35.355339
+            }
+          ],
+          "solution": "$$\\bar x = \\frac{10+20+30+40+100}{5} = \\frac{200}{5} = 40$$\n\nDeviations from the mean: $-30, -20, -10, 0, 60$; squares: $900, 400, 100, 0, 3600$, sum $= 5000$.\n\n$$s = \\sqrt{\\frac{5000}{N-1}} = \\sqrt{\\frac{5000}{4}} = \\sqrt{1250} \\approx 35.3553$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Apply **Min-Max Normalization** to the entire vector to scale it into the range $[0, 1]$. List the 5 transformed values.",
+          "numeric": [
+            {
+              "label": "x₁'",
+              "value": 0,
+              "abs_tol": 0.005
+            },
+            {
+              "label": "x₂'",
+              "value": 0.111111
+            },
+            {
+              "label": "x₃'",
+              "value": 0.222222
+            },
+            {
+              "label": "x₄'",
+              "value": 0.333333
+            },
+            {
+              "label": "x₅'",
+              "value": 1
+            }
+          ],
+          "solution": "$x' = \\dfrac{x - \\min}{\\max - \\min} = \\dfrac{x - 10}{100 - 10} = \\dfrac{x - 10}{90}$\n\n$$X' = \\left[0,\\ \\tfrac{1}{9},\\ \\tfrac{2}{9},\\ \\tfrac{1}{3},\\ 1\\right] \\approx [0,\\ 0.111,\\ 0.222,\\ 0.333,\\ 1]$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Apply **Z-Score Standardization** to the value $x_5 = 100$.",
+          "numeric": [
+            {
+              "label": "z₅",
+              "value": 1.697056
+            }
+          ],
+          "solution": "$$z_5 = \\frac{x_5 - \\bar x}{s} = \\frac{100 - 40}{35.3553} = \\frac{60}{35.3553} \\approx 1.697$$"
+        },
+        {
+          "label": "4",
+          "type": "numeric",
+          "text": "Apply **Decimal Scaling** to the value $x_5 = 100$. (Choose the smallest $j$ such that $\\max(|X'|) < 1$.)",
+          "numeric": [
+            {
+              "label": "j",
+              "value": 3
+            },
+            {
+              "label": "x₅'",
+              "value": 0.1
+            }
+          ],
+          "solution": "Decimal scaling: $x' = x / 10^j$. The largest absolute value is 100.\n\n- $j = 2$: $100 / 100 = 1$, which is **not** $< 1$.\n- $j = 3$: $100 / 1000 = 0.1 < 1$. ✓\n\nSo $j = 3$ and $x_5' = 0.1$."
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 4 parts. Part 4: j = 3 follows the strict inequality max(|X'|) < 1 stated in the PDF (j = 2 would give exactly 1). Students who answer j = 2 and 1 are marked wrong."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "distance-similarity"
+      ],
+      "points": 4,
+      "text": "**Similarity Measures.** Consider two binary vectors representing the presence (1) or absence (0) of items in two transactions:\n\n$$A = [1, 0, 1, 1, 0] \\qquad B = [1, 1, 0, 1, 1]$$\n\nAnd consider two continuous vectors:\n\n$$P = [1, 2] \\qquad Q = [2, 4]$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Jaccard Coefficient** for vectors $A$ and $B$.",
+          "numeric": [
+            {
+              "label": "Jaccard J(A, B)",
+              "value": 0.4
+            }
+          ],
+          "solution": "Count the position types: $M_{11} = 2$ (positions 1 and 4), $M_{10} = 1$ (position 3), $M_{01} = 2$ (positions 2 and 5), $M_{00} = 0$.\n\n$$J = \\frac{M_{11}}{M_{11} + M_{10} + M_{01}} = \\frac{2}{2 + 1 + 2} = \\frac{2}{5} = 0.4$$\n\n(The $0$–$0$ matches are ignored: the absence of an item in both transactions says nothing about their similarity.)"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Cosine Similarity** between vectors $P$ and $Q$.",
+          "numeric": [
+            {
+              "label": "cos(P, Q)",
+              "value": 1
+            }
+          ],
+          "solution": "$$\\cos(P, Q) = \\frac{P\\cdot Q}{\\|P\\|\\,\\|Q\\|} = \\frac{1\\cdot 2 + 2\\cdot 4}{\\sqrt{5}\\cdot\\sqrt{20}} = \\frac{10}{\\sqrt{100}} = 1$$\n\n$Q = 2P$: the two vectors point in the same direction, so the cosine similarity is maximal."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **Chebyshev Distance** ($L_\\infty$ norm) between vectors $P$ and $Q$.",
+          "numeric": [
+            {
+              "label": "Chebyshev distance",
+              "value": 2
+            }
+          ],
+          "solution": "$$d_\\infty(P, Q) = \\max_i |P_i - Q_i| = \\max(|1 - 2|, |2 - 4|) = \\max(1, 2) = 2$$"
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 3 parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "distance-similarity",
+        "statistics"
+      ],
+      "points": 5,
+      "text": "**Mahalanobis Distance.** You are given a 2D dataset with 2 samples:\n\n$$x^{(1)} = [2, 2] \\qquad x^{(2)} = [4, 4]$$\n\nYou want to calculate the **Mahalanobis Distance** of a new point $P = [3, 2]$ from the distribution defined by $x^{(1)}$ and $x^{(2)}$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Mean Vector** $\\mu$ of the dataset.",
+          "numeric": [
+            {
+              "label": "μ₁",
+              "value": 3
+            },
+            {
+              "label": "μ₂",
+              "value": 3
+            }
+          ],
+          "solution": "$$\\mu = \\frac{[2,2] + [4,4]}{2} = [3, 3]$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Sample Covariance Matrix** $\\Sigma$. (Recall: $\\Sigma = \\frac{1}{N-1}\\sum (x - \\mu)(x - \\mu)^T$.)",
+          "numeric": [
+            {
+              "label": "Σ₁₁",
+              "value": 2
+            },
+            {
+              "label": "Σ₁₂ = Σ₂₁",
+              "value": 2
+            },
+            {
+              "label": "Σ₂₂",
+              "value": 2
+            }
+          ],
+          "solution": "Deviations: $x^{(1)} - \\mu = [-1, -1]$, $x^{(2)} - \\mu = [1, 1]$. Each outer product is $\\begin{bmatrix}1 & 1\\\\ 1 & 1\\end{bmatrix}$.\n\n$$\\Sigma = \\frac{1}{2-1}\\left(\\begin{bmatrix}1 & 1\\\\ 1 & 1\\end{bmatrix} + \\begin{bmatrix}1 & 1\\\\ 1 & 1\\end{bmatrix}\\right) = \\begin{bmatrix}2 & 2\\\\ 2 & 2\\end{bmatrix}$$"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Compute the **Inverse Covariance Matrix** $\\Sigma^{-1}$.",
+          "solution": "$$\\det\\Sigma = 2\\cdot 2 - 2\\cdot 2 = 0$$\n\n$\\Sigma$ is **singular**, so $\\Sigma^{-1}$ **does not exist**. The reason: with only 2 samples, both lying on the line $x_1 = x_2$, all the variance is along the direction $[1, 1]$ and there is zero variance along $[1, -1]$ (rank 1). In general you need more samples than dimensions (and not all collinear) for an invertible covariance matrix.\n\nPossible workarounds (only if asked): the Moore–Penrose pseudo-inverse $\\Sigma^{+} = \\begin{bmatrix}0.125 & 0.125\\\\ 0.125 & 0.125\\end{bmatrix}$, or regularisation $\\Sigma + \\epsilon I$."
+        },
+        {
+          "label": "4",
+          "type": "open",
+          "text": "Compute the squared Mahalanobis Distance $d_M^2(P, \\mu) = (P - \\mu)^T \\Sigma^{-1} (P - \\mu)$.",
+          "solution": "$P - \\mu = [3, 2] - [3, 3] = [0, -1]$.\n\nSince $\\Sigma^{-1}$ does not exist, $d_M^2$ is **not defined** with the formula. Intuitively the distance is **infinite**: $P - \\mu$ has a component along $[1, -1]$, a direction in which the data has zero variance, so any deviation in that direction is infinitely many standard deviations away.\n\nIf the pseudo-inverse is used instead, $d_M^2 = [0, -1]\\,\\Sigma^{+}\\,[0, -1]^T = 0.125$; but this only measures the part of $P - \\mu$ along $[1, 1]$ and silently ignores the off-line component, so it is not a proper Mahalanobis distance."
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 4 parts. The exercise is ill-posed: with these 2 samples the sample covariance matrix [[2,2],[2,2]] is singular (det = 0), so parts 3 and 4 have no numeric answer. The solution explains the singularity and gives the pseudo-inverse value (d² = 0.125) as an aside. Parts 3–4 are open for this reason. Check whether the PDF intended different data."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "statistics"
+      ],
+      "points": 4,
+      "text": "**Pearson vs Spearman.** Consider the following dataset with 4 samples:\n\n| Feature X | Feature Y |\n|---:|---:|\n| 1 | 10 |\n| 2 | 100 |\n| 3 | 40 |\n| 4 | 50 |",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Ranks** for Feature X ($R_X$) and Feature Y ($R_Y$). Give the rank of each sample, in table order.",
+          "numeric": [
+            {
+              "label": "R_X sample 1",
+              "value": 1
+            },
+            {
+              "label": "R_X sample 2",
+              "value": 2
+            },
+            {
+              "label": "R_X sample 3",
+              "value": 3
+            },
+            {
+              "label": "R_X sample 4",
+              "value": 4
+            },
+            {
+              "label": "R_Y sample 1",
+              "value": 1
+            },
+            {
+              "label": "R_Y sample 2",
+              "value": 4
+            },
+            {
+              "label": "R_Y sample 3",
+              "value": 2
+            },
+            {
+              "label": "R_Y sample 4",
+              "value": 3
+            }
+          ],
+          "solution": "Rank 1 = smallest value.\n\n- $X = 1, 2, 3, 4$ is already sorted: $R_X = [1, 2, 3, 4]$.\n- $Y = 10, 100, 40, 50$: sorted order $10 < 40 < 50 < 100$, so $R_Y = [1, 4, 2, 3]$."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Spearman Rank Correlation Coefficient** $\\rho_s$. (You can use the formula based on differences of ranks $d_i$: $\\rho_s = 1 - \\frac{6\\sum d_i^2}{n(n^2-1)}$.)",
+          "numeric": [
+            {
+              "label": "ρ_s",
+              "value": 0.4
+            }
+          ],
+          "solution": "$d_i = R_X - R_Y = [0, -2, 1, 1]$, $\\sum d_i^2 = 0 + 4 + 1 + 1 = 6$, $n = 4$.\n\n$$\\rho_s = 1 - \\frac{6\\cdot 6}{4\\,(16 - 1)} = 1 - \\frac{36}{60} = 0.4$$"
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Without calculating it, would the **Pearson** coefficient be $1.0$? Explain why based on the data values.",
+          "solution": "**No.** Pearson $= 1$ only if all points lie exactly on a straight line with positive slope. Here $Y$ is not even monotonic in $X$ (it jumps to 100 at $X = 2$ and then drops to 40), so the relation is far from linear; the value 100 also acts as an outlier that pulls Pearson down. (For reference, Pearson $\\approx 0.21$; even Spearman, which only needs monotonicity, is only 0.4.)"
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the 3 parts. Part 1 asks for 8 rank values as numeric fields (R_X is trivial)."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "pca"
+      ],
+      "points": 5,
+      "text": "**PCA From Scratch.** Perform Principal Component Analysis on the following dataset of 2 samples with 2 features:\n\n$$D = \\begin{bmatrix} 1 & 1 \\\\ 3 & 3 \\end{bmatrix}$$\n\n(Rows are samples, columns are features.)",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "**Center** the data (compute mean vector and subtract it). Call the centered matrix $Z$.",
+          "numeric": [
+            {
+              "label": "Mean of feature 1",
+              "value": 2
+            },
+            {
+              "label": "Mean of feature 2",
+              "value": 2
+            },
+            {
+              "label": "Z₁₁",
+              "value": -1
+            },
+            {
+              "label": "Z₁₂",
+              "value": -1
+            },
+            {
+              "label": "Z₂₁",
+              "value": 1
+            },
+            {
+              "label": "Z₂₂",
+              "value": 1
+            }
+          ],
+          "solution": "$\\mu = \\left[\\frac{1+3}{2}, \\frac{1+3}{2}\\right] = [2, 2]$\n\n$$Z = D - \\mu = \\begin{bmatrix} -1 & -1 \\\\ 1 & 1 \\end{bmatrix}$$"
+        },
+        {
+          "label": "2",
+          "type": "open",
+          "text": "Compute the **Covariance Matrix** of $Z$.",
+          "solution": "With the sample covariance ($N - 1 = 1$, as in Exercise 6):\n\n$$C = \\frac{1}{N-1} Z^T Z = \\frac{1}{1}\\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix} = \\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix}$$\n\nWith the population convention ($\\frac{1}{N} = \\frac12$) you get $C = \\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}$. Both are accepted if the convention is stated; the eigenvectors are the same."
+        },
+        {
+          "label": "3",
+          "type": "open",
+          "text": "Calculate the **Eigenvalues** of the covariance matrix.",
+          "solution": "For $C = \\begin{bmatrix} a & a \\\\ a & a \\end{bmatrix}$: $\\det(C - \\lambda I) = (a - \\lambda)^2 - a^2 = \\lambda(\\lambda - 2a) = 0$.\n\n- Sample covariance ($a = 2$): $\\lambda_1 = 4$, $\\lambda_2 = 0$.\n- Population covariance ($a = 1$): $\\lambda_1 = 2$, $\\lambda_2 = 0$.\n\n$\\lambda_2 = 0$: all the variance lies along one direction (the two points are on the line $x_1 = x_2$)."
+        },
+        {
+          "label": "4",
+          "type": "open",
+          "text": "Calculate the **Eigenvector** associated with the largest eigenvalue. Normalize it to unit length.",
+          "solution": "Solve $(C - \\lambda_1 I)\\mathbf{v} = 0$ with $C = \\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix}$, $\\lambda_1 = 4$:\n\n$$\\begin{bmatrix} -2 & 2 \\\\ 2 & -2 \\end{bmatrix}\\mathbf{v} = 0 \\Rightarrow v_1 = v_2$$\n\nNormalised: $\\mathbf{v}_1 = \\frac{1}{\\sqrt 2}[1, 1] \\approx [0.7071, 0.7071]$ (the opposite sign $-\\frac{1}{\\sqrt2}[1,1]$ is equally valid)."
+        },
+        {
+          "label": "5",
+          "type": "open",
+          "text": "**Project** the first sample $x^{(1)} = [1, 1]$ (original value) onto the first principal component. (Remember to use the centered version of the sample.)",
+          "solution": "Centred sample: $z^{(1)} = [1, 1] - [2, 2] = [-1, -1]$.\n\n$$p = z^{(1)}\\cdot\\mathbf{v}_1 = \\frac{-1 - 1}{\\sqrt 2} = -\\sqrt 2 \\approx -1.414$$\n\n(With the opposite eigenvector sign the projection is $+\\sqrt 2$.)"
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split: points are split equally across the 5 parts. The PDF does not say which covariance normalisation to use (1/N or 1/(N-1)) and the eigenvector sign is arbitrary: parts 2–5 are open (self-assessed) for this reason, with both conventions in the solution. Part 1 is numeric (6 fields: mean vector and Z)."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "statistics",
+        "data-features"
+      ],
+      "points": 3,
+      "text": "**Outlier Detection.** Consider the dataset:\n\n$$S = \\{2, 4, 5, 7, 100\\}$$",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Calculate the **Median** and the **First Quartile ($Q_1$)** and **Third Quartile ($Q_3$)**. (Use the standard interpolation method or simply select the middle value of the lower/upper halves.)",
+          "numeric": [
+            {
+              "label": "Median",
+              "value": 5
+            },
+            {
+              "label": "Q1",
+              "value": 4
+            },
+            {
+              "label": "Q3",
+              "value": 7
+            }
+          ],
+          "solution": "Sorted data: $2, 4, 5, 7, 100$ ($n = 5$). The median is the 3rd value: **5**.\n\n- Linear interpolation (NumPy default): $Q_1$ at position $0.25\\cdot(n-1) = 1$ → $4$; $Q_3$ at position $3$ → $7$.\n- Middle value of the halves (including the median): lower half $\\{2, 4, 5\\}$ → $Q_1 = 4$; upper half $\\{5, 7, 100\\}$ → $Q_3 = 7$.\n\nBoth give $Q_1 = 4$, $Q_3 = 7$. (If the median is excluded from the halves, $\\{2,4\\}$ and $\\{7,100\\}$ give $Q_1 = 3$, $Q_3 = 53.5$: a very different result, see the note in part 4.)"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Calculate the **Interquartile Range (IQR)**.",
+          "numeric": [
+            {
+              "label": "IQR",
+              "value": 3
+            }
+          ],
+          "solution": "$$IQR = Q_3 - Q_1 = 7 - 4 = 3$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Define the fences for outliers (Lower: $Q_1 - 1.5\\cdot IQR$, Upper: $Q_3 + 1.5\\cdot IQR$).",
+          "numeric": [
+            {
+              "label": "Lower fence",
+              "value": -0.5
+            },
+            {
+              "label": "Upper fence",
+              "value": 11.5
+            }
+          ],
+          "solution": "$$\\text{Lower} = 4 - 1.5\\cdot 3 = -0.5 \\qquad \\text{Upper} = 7 + 1.5\\cdot 3 = 11.5$$"
+        },
+        {
+          "label": "4",
+          "type": "open",
+          "text": "Identify if there are any outliers in $S$.",
+          "solution": "Every value must lie in $[-0.5, 11.5]$. $2, 4, 5, 7$ do; **$100 > 11.5$ is an outlier** (the only one).\n\nNote: the median (5) is not affected by the outlier, while the mean ($118/5 = 23.6$) is pulled far up by it, which is why quartile-based fences are used.\n\n(With the halves-excluding-median quartiles, $IQR = 50.5$ and the upper fence is $129.25$, so 100 would *not* be flagged: the quartile method matters for very small samples.)"
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the 4 parts. Quartiles depend on the method. Both methods named in the PDF (linear interpolation, middle value of 3-element halves) give Q1 = 4, Q3 = 7; the numeric answers use these. A student who excludes the median from the halves gets Q1 = 3, Q3 = 53.5 and no outlier, and would be marked wrong in parts 1–3."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "**Pairwise Distance Matrix.** Given three points in 1D space:\n\n$$A = 2, \\quad B = 5, \\quad C = 10$$\n\nConstruct the full **Pairwise Distance Matrix** using the **Euclidean Distance**. (The result should be a $3\\times 3$ symmetric matrix with zeros on the diagonal.)",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Give the off-diagonal entries of the matrix.",
+          "numeric": [
+            {
+              "label": "d(A, B)",
+              "value": 3
+            },
+            {
+              "label": "d(A, C)",
+              "value": 8
+            },
+            {
+              "label": "d(B, C)",
+              "value": 5
+            }
+          ],
+          "solution": "In 1D the Euclidean distance is $|a - b|$: $d(A,B) = |2-5| = 3$, $d(A,C) = |2-10| = 8$, $d(B,C) = |5-10| = 5$.\n\n$$\\mathbf{D} = \\begin{array}{c|ccc} & A & B & C\\\\ \\hline A & 0 & 3 & 8\\\\ B & 3 & 0 & 5\\\\ C & 8 & 5 & 0\\end{array}$$\n\nThe diagonal is 0 ($d(x, x) = 0$) and the matrix is symmetric ($d(x, y) = d(y, x)$)."
+        }
+      ],
+      "source": "ML4N Theme 1, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF asks for the full matrix; the numeric part checks only the 3 independent off-diagonal entries (diagonal = 0, symmetric)."
+    }
+  ]
+}

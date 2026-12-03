@@ -1,0 +1,472 @@
+{
+  "id": "2024-01-30",
+  "kind": "official",
+  "title": "ML4N Exam – January 30, 2024",
+  "date": "2024-01-30",
+  "duration_min": 90,
+  "total_points": 32,
+  "source_pdf": "ML4N_exam_01_2024.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "data-features",
+        "models",
+        "empirical-risk"
+      ],
+      "points": 2,
+      "text": "What are the main three components of ML? State them and briefly describe them in max 2 lines each.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "solution": "The three components of ML are **data**, **model** and **loss**:\n\n1. **Data**: a set of data points, each described by **features** $\\mathbf{x}$ (quantities we can measure/compute) and, in supervised learning, a **label** $y$ (the quantity of interest we want to predict).\n2. **Model** (hypothesis space $\\mathcal{H}$): the set of candidate predictor maps $h: \\mathcal{X} \\to \\mathcal{Y}$ among which the learning method searches (e.g. all linear maps $h(\\mathbf{x}) = \\mathbf{w}^T\\mathbf{x}$).\n3. **Loss**: a function $L((\\mathbf{x}, y), h)$ that measures the error made by a hypothesis $h$ on a data point; averaged over the training set it gives the empirical risk, which ML minimises (ERM) to pick the best $h \\in \\mathcal{H}$."
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Answer follows the course framework (A. Jung, 'Machine Learning: The Basics'): data, model, loss. Primary topic set to data-features (no dedicated 'ML fundamentals' topic exists)."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "gradient-descent"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "If the loss function is differentiable, then also the empirical risk is differentiable.",
+              "answer": true,
+              "explanation": "The empirical risk is the average of the losses over the training samples, $\\hat{L}(h) = \\frac{1}{m}\\sum_{i=1}^{m} L((\\mathbf{x}^{(i)}, y^{(i)}), h)$. A finite sum of differentiable functions is differentiable, so the empirical risk inherits differentiability from the loss."
+            },
+            {
+              "text": "In supervised learning, gradient descent on the parameters is the only method to find the best hypothesis $h$ in $\\mathcal{H}$.",
+              "answer": false,
+              "explanation": "Gradient descent is only one option. Linear regression with squared loss has a closed-form solution (normal equations), decision trees are built greedily, k-NN does no optimisation at all, and other optimisers exist (Newton methods, coordinate descent, ...)."
+            },
+            {
+              "text": "The learning rate is a hyper-parameter of an ML model $\\mathcal{H}$.",
+              "answer": false,
+              "explanation": "The learning rate is a hyper-parameter of the **training algorithm** (gradient descent), not of the model $\\mathcal{H}$: it does not change which hypotheses belong to $\\mathcal{H}$, only how the optimiser moves through the parameter space. Model hyper-parameters are e.g. the polynomial degree, the tree depth or the number of layers."
+            },
+            {
+              "text": "In gradient-descent methods, the empirical risk function of the trainable parameters is locally approximated.",
+              "answer": true,
+              "explanation": "Gradient descent uses a first-order (linear) Taylor approximation of the empirical risk around the current parameter vector $\\mathbf{w}^{(k)}$ and takes a small step in the direction of steepest descent $-\\nabla \\hat{L}(\\mathbf{w}^{(k)})$."
+            },
+            {
+              "text": "The 0/1 loss function is continuous in all its domain.",
+              "answer": false,
+              "explanation": "The 0/1 loss jumps from 0 to 1 when the prediction becomes wrong: it is a step function, hence discontinuous."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 3 is ambiguous: many sources simply call the learning rate 'a hyper-parameter'. False is chosen because the statement says 'of an ML model H' (the learning rate belongs to the optimiser, not to the hypothesis space). Please confirm. Statement 1: True assumes the loss is differentiable with respect to the parameters (as in the course)."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Naive Bayes supervised method uses the Hinge loss.",
+              "answer": false,
+              "explanation": "The hinge loss $\\max(0, 1 - y\\,h(\\mathbf{x}))$ is the loss of the **SVM**. Naive Bayes is a probabilistic classifier: it estimates class-conditional probabilities (maximum likelihood / log-loss) and predicts the most probable class (minimising the 0/1 loss)."
+            },
+            {
+              "text": "The number of trees is a hyper-parameter of decision tree models.",
+              "answer": false,
+              "explanation": "A decision tree model is a **single** tree; its hyper-parameters are e.g. the maximum depth or the minimum number of samples per leaf. The number of trees is a hyper-parameter of **ensembles** such as Random Forests."
+            },
+            {
+              "text": "The logistic regressor is a regressor model and technique for supervised learning.",
+              "answer": false,
+              "explanation": "Despite its name, logistic regression is a **classification** method: it uses a linear model whose output, passed through the sigmoid, is the probability of the positive class, and it is trained with the logistic loss. It is not a regression model."
+            },
+            {
+              "text": "The SVM technique uses as model the space of linear maps.",
+              "answer": true,
+              "explanation": "The (linear) SVM learns a linear hypothesis $h(\\mathbf{x}) = \\mathbf{w}^T\\mathbf{x}$ (classifying with its sign) by minimising the regularized hinge loss. Kernel SVMs are still linear, but in a transformed feature space."
+            },
+            {
+              "text": "Random forests can be used for regression problems and for classification problems.",
+              "answer": true,
+              "explanation": "Random forests average (regression) or take a majority vote (classification) over many decision trees, so they handle both tasks."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 3: False is based on logistic regression being a classification method; some students may argue it 'regresses' a probability. Statement 4: True follows the course view (SVM = linear maps + hinge loss); kernel SVMs are non-linear in the input space. Please confirm both."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "pca"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Dimensionality reduction creates a compressed representation of data.",
+              "answer": true,
+              "explanation": "Dimensionality reduction maps each sample from $n$ features to $k < n$ new features while keeping most of the information: it is a (lossy) compressed representation."
+            },
+            {
+              "text": "After applying PCA, the new data with the new features will have a diagonalized covariance matrix.",
+              "answer": true,
+              "explanation": "PCA projects the data onto the eigenvectors of the covariance matrix. In the new coordinates the features are uncorrelated, so the covariance matrix is diagonal, with the eigenvalues (variances of the principal components) on the diagonal."
+            },
+            {
+              "text": "t-SNE stands for total-Sample Normalized Estimation.",
+              "answer": false,
+              "explanation": "t-SNE stands for **t-distributed Stochastic Neighbor Embedding**, a non-linear dimensionality reduction method mainly used for visualisation."
+            },
+            {
+              "text": "You cannot perform standardization before applying PCA to the dataset.",
+              "answer": false,
+              "explanation": "Standardization before PCA is not only allowed but usually **recommended**: PCA maximises variance, so features with large scales would otherwise dominate the principal components."
+            },
+            {
+              "text": "In PCA, a principal component can be defined as a non-linear combination of observed variables.",
+              "answer": false,
+              "explanation": "Each principal component is a **linear** combination of the original variables, $z_j = \\mathbf{u}_j^T \\mathbf{x}$, where $\\mathbf{u}_j$ is an eigenvector of the covariance matrix."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 4",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "gradient-descent"
+      ],
+      "points": 5,
+      "text": "Consider the following regression model:\n\n$$h(\\mathbf{x}) = w_1 x_1 + w_2 x_2^2$$\n\nand the following training data (with features $x_1$ and $x_2$ and label $y$):\n\n| $x_1$ | $x_2$ | $y$ |\n|---:|---:|---:|\n| 0 | -2 | 2 |\n| -1 | 3 | 0.5 |\n| 0 | 0 | 0 |\n| -10 | 0 | -10 |",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the empirical risk minimization problem for the training data, using absolute error loss. This should be a function of only $w_1$ and $w_2$.",
+          "solution": "Absolute error loss: $L((\\mathbf{x}, y), h) = |y - h(\\mathbf{x})|$. Plugging in the $m = 4$ samples:\n\n- sample 1: $|2 - (0\\cdot w_1 + 4 w_2)| = |2 - 4w_2|$\n- sample 2: $|0.5 - (-w_1 + 9 w_2)| = |0.5 + w_1 - 9w_2|$\n- sample 3: $|0 - 0| = 0$\n- sample 4: $|-10 - (-10 w_1)| = |10 w_1 - 10|$\n\nERM problem:\n\n$$\\min_{w_1, w_2 \\in \\mathbb{R}} \\; \\hat{L}(w_1, w_2) = \\frac{1}{4}\\Big( |2 - 4w_2| + |0.5 + w_1 - 9w_2| + |10w_1 - 10| \\Big)$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Now assume that $w_1$ and $w_2$ are given, $w_1 = 1$ and $w_2 = 1$. Compute the updated value of weight $w_2$ by applying a single step of the gradient descent algorithm on the whole training data. Use a learning rate equal to $0.25$.\n\n*Hint: since $w_1 = 1$, you can rewrite the ERM as a function of only $w_2$. You need to compute the partial derivative only with respect to $w_2$, and evaluate it only on $w_2 = 1$. There is no need to write the general formulation of the full gradient with respect to all possible values of $w_1$ and $w_2$.*",
+          "numeric": [
+            {
+              "label": "∂L̂/∂w₂ at w₂ = 1",
+              "value": 3.25,
+              "accept": [
+                13
+              ]
+            },
+            {
+              "label": "Updated w₂",
+              "value": 0.1875,
+              "accept": [
+                -2.25
+              ]
+            }
+          ],
+          "solution": "With $w_1 = 1$:\n\n$$\\hat{L}(w_2) = \\frac{1}{4}\\Big( |2 - 4w_2| + |1.5 - 9w_2| + 0 \\Big)$$\n\n(sample 4 gives $|10 - 10| = 0$ and does not depend on $w_2$; sample 3 is always 0).\n\nAt $w_2 = 1$ the residuals are $2 - 4 = -2 < 0$ and $1.5 - 9 = -7.5 < 0$, so near $w_2 = 1$: $|2 - 4w_2| = 4w_2 - 2$ and $|1.5 - 9w_2| = 9w_2 - 1.5$. Both terms are differentiable there:\n\n$$\\frac{\\partial \\hat{L}}{\\partial w_2}\\Big|_{w_2=1} = \\frac{1}{4}(4 + 9) = \\frac{13}{4} = 3.25$$\n\nGradient-descent step with $\\eta = 0.25$:\n\n$$w_2 \\leftarrow 1 - 0.25 \\cdot 3.25 = 0.1875$$\n\n(Checked with NumPy: residuals $[-2, -7.5, 0, 0]$, per-sample derivatives $[4, 9, 0, 0]$, mean $3.25$.)\n\nNote: if the empirical risk is written as a **sum** (without the $\\frac{1}{4}$), the derivative is $13$ and $w_2 \\leftarrow 1 - 0.25\\cdot 13 = -2.25$."
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split. Part B assumes the empirical risk is the AVERAGE loss (1/m), as in the course: w2 = 0.1875. With the SUM convention the answer is -2.25 (and the derivative 13); the numeric checker only accepts 0.1875 and 3.25. Please confirm the professor's convention. Also accepted (accept): sum convention instead of mean (13, -2.25)."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "data-split"
+      ],
+      "points": 3,
+      "text": "Consider the following data:\n\n| $x_1$ | $x_2$ | $x_3$ | $y$ |\n|---:|---:|---:|:---:|\n| 0 | -2 | -2 | True |\n| -1 | 3 | 3 | False |\n| 0 | 0 | 0 | True |\n| -10 | 0 | 0 | False |\n| 0 | 1 | -2 | True |\n| -1 | 0 | 3 | False |\n| 0 | 0 | 0 | True |\n| -10 | -5 | 0 | False |\n\n*Hint: to simplify your work, you can assign identifiers/names to samples (e.g. a, b, ...).*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Split all data into training, validation and test set. Choose the proportion as you wish and state it.",
+          "solution": "Name the samples in order $a, b, c, d, e, f, g, h$ (labels: $a, c, e, g$ = True; $b, d, f, h$ = False).\n\nAny explained split is fine. Example with proportion **50% / 25% / 25%** (4 / 2 / 2 samples), keeping each set balanced (stratified):\n\n- Training: $\\{b, c, d, g\\}$\n- Validation: $\\{a, f\\}$\n- Test: $\\{e, h\\}$\n\nWhat matters: the three sets are disjoint and together contain all 8 samples, the training set is the largest, and the proportion is stated. Bonus remark: $c$ and $g$ are identical samples $(0, 0, 0, \\text{True})$; keeping them in the same set (here training) avoids leaking a test sample into training."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Split all data according to a 4-fold cross validation. State the content of the different training and validation sets.",
+          "solution": "With 8 samples, 4 folds of 2 samples each, e.g. $F_1 = \\{a, b\\}$, $F_2 = \\{c, d\\}$, $F_3 = \\{e, f\\}$, $F_4 = \\{g, h\\}$ (each fold contains one True and one False sample). In each of the 4 iterations one fold is the validation set and the other three form the training set:\n\n| Iteration | Training set | Validation set |\n|:---:|:---|:---|\n| 1 | $\\{c, d, e, f, g, h\\}$ | $\\{a, b\\}$ |\n| 2 | $\\{a, b, e, f, g, h\\}$ | $\\{c, d\\}$ |\n| 3 | $\\{a, b, c, d, g, h\\}$ | $\\{e, f\\}$ |\n| 4 | $\\{a, b, c, d, e, f\\}$ | $\\{g, h\\}$ |\n\nEvery sample is used exactly once for validation; the final estimate is the average of the 4 validation metrics."
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "Both parts depend on the student's own choices (proportion, fold assignment), so they are open (self-assessed). The PDF does not split the 3 points between A and B. Samples 3 and 7 are identical in the PDF (0, 0, 0, True): transcription checked, it is in the original."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "You are given the following dataset with 1 feature and its corresponding cluster assignment after a hard-clustering algorithm is run. As distance measure, consider Euclidean distance (absolute value of the difference, in 1D).\n\n| Object ID | $x_1$ | Cluster assignment |\n|:---:|---:|:---:|\n| a | 4 | 1 |\n| b | 0 | 0 |\n| c | 6 | 1 |\n| d | 6 | 1 |\n| e | -1.5 | 0 |\n| f | 4 | 1 |\n| g | 3 | 0 |\n| h | 4 | 0 |\n| i | -0.5 | 0 |",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the silhouette score for point a.",
+          "numeric": [
+            {
+              "label": "s(a)",
+              "value": 0.555556
+            }
+          ],
+          "solution": "Silhouette of a point: $s = \\dfrac{b - a}{\\max(a, b)}$, where $a$ is the mean distance to the other points of its own cluster and $b$ the mean distance to the points of the nearest other cluster (here there is only one other cluster).\n\nCluster 1 = $\\{a{:}4,\\ c{:}6,\\ d{:}6,\\ f{:}4\\}$, cluster 0 = $\\{b{:}0,\\ e{:}-1.5,\\ g{:}3,\\ h{:}4,\\ i{:}-0.5\\}$.\n\nPoint a ($x = 4$, cluster 1):\n\n- intra: distances to c, d, f = $2, 2, 0$ → $a(a) = \\frac{4}{3} \\approx 1.333$\n- inter: distances to b, e, g, h, i = $4, 5.5, 1, 0, 4.5$ → $b(a) = \\frac{15}{5} = 3$\n\n$$s(a) = \\frac{3 - 4/3}{3} = \\frac{5}{9} \\approx 0.556$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the silhouette score for point c.",
+          "numeric": [
+            {
+              "label": "s(c)",
+              "value": 0.733333
+            }
+          ],
+          "solution": "Point c ($x = 6$, cluster 1):\n\n- intra: distances to a, d, f = $2, 0, 2$ → $a(c) = \\frac{4}{3} \\approx 1.333$\n- inter: distances to b, e, g, h, i = $6, 7.5, 3, 2, 6.5$ → $b(c) = \\frac{25}{5} = 5$\n\n$$s(c) = \\frac{5 - 4/3}{5} = \\frac{11}{15} \\approx 0.733$$"
+        },
+        {
+          "label": "C",
+          "type": "choice",
+          "text": "Which of the two points (a or c) has a better Silhouette metric?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Point a"
+            },
+            {
+              "id": "c",
+              "text": "Point c"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "The silhouette ranges in $[-1, 1]$ and higher is better. $s(c) \\approx 0.733 > s(a) \\approx 0.556$, so **c** is better clustered: it is as close to its own cluster as a, but farther from cluster 0 (a has the same value as h, which belongs to cluster 0)."
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split (three questions, presumably 1 point each). Silhouette values computed with a Python script."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "decision-trees",
+        "evaluation-metrics"
+      ],
+      "points": 5,
+      "text": "Consider the following flowchart schema of a decision tree hypothesis $h$ for classification trained on some training data.\n\nConsider now the following validation and test data.\n\n**Validation data**\n\n| $x_1$ | $x_2$ | $y$ |\n|---:|---:|---:|\n| 1 | 1 | 0 |\n| 3 | -9 | 1 |\n| 4 | -1 | 1 |\n| -1 | 10 | 1 |\n\n**Test data**\n\n| $x_1$ | $x_2$ | $y$ |\n|---:|---:|---:|\n| 33 | 3 | 1 |\n| 0 | 1 | 0 |\n| -3 | 3 | 1 |\n| 3 | -3 | 0 |",
+      "images": [
+        {
+          "src": "img/2024-01-30-ex8-decision-tree.png",
+          "alt": "Decision tree: root x1<0; True gives h(x)=1. False goes to x2<-2. If x2<-2 is True, test x2<-8: True gives h(x)=1, False gives h(x)=0. If x2<-2 is False, test x1>3: True gives h(x)=1, False gives h(x)=0."
+        }
+      ],
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Draw the decision boundary of the hypothesis $h$ on a two dimensional Cartesian plane. Mark each defined area with the corresponding output of the hypothesis.",
+          "solution": "Follow each root-to-leaf path; every leaf is an axis-aligned region of the $(x_1, x_2)$ plane:\n\n| Region | $h(\\mathbf{x})$ |\n|:---|:---:|\n| $x_1 < 0$ (whole left half-plane) | 1 |\n| $x_1 \\ge 0$ and $x_2 < -8$ | 1 |\n| $x_1 \\ge 0$ and $-8 \\le x_2 < -2$ | 0 |\n| $x_1 > 3$ and $x_2 \\ge -2$ | 1 |\n| $0 \\le x_1 \\le 3$ and $x_2 \\ge -2$ | 0 |\n\nDrawing: a vertical line at $x_1 = 0$ (everything on the left is 1). On the right of it, two horizontal half-lines at $x_2 = -2$ and $x_2 = -8$; below $-8$ the output is 1, between $-8$ and $-2$ it is 0. Above $x_2 = -2$ a vertical segment/half-line at $x_1 = 3$ separates the strip $0 \\le x_1 \\le 3$ (output 0) from $x_1 > 3$ (output 1)."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "What is the output of the decision tree $h(\\mathbf{x})$ on the validation data? (one value per validation sample, in table order)",
+          "numeric": [
+            {
+              "label": "h(1, 1)",
+              "value": 0,
+              "abs_tol": 0.01
+            },
+            {
+              "label": "h(3, -9)",
+              "value": 1,
+              "abs_tol": 0.01
+            },
+            {
+              "label": "h(4, -1)",
+              "value": 1,
+              "abs_tol": 0.01
+            },
+            {
+              "label": "h(-1, 10)",
+              "value": 1,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "- $(1, 1)$: $x_1 < 0$? No → $x_2 < -2$? No → $x_1 > 3$? No → **0**\n- $(3, -9)$: $x_1 < 0$? No → $x_2 < -2$? Yes → $x_2 < -8$? Yes → **1**\n- $(4, -1)$: $x_1 < 0$? No → $x_2 < -2$? No → $x_1 > 3$? Yes → **1**\n- $(-1, 10)$: $x_1 < 0$? Yes → **1**\n\nOutput on the validation data: $[0, 1, 1, 1]$ (all four match the labels)."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "What is the accuracy on test data? (as a fraction between 0 and 1)",
+          "numeric": [
+            {
+              "label": "Test accuracy",
+              "value": 1
+            }
+          ],
+          "solution": "- $(33, 3)$: $x_1 \\ge 0$, $x_2 \\ge -2$, $x_1 > 3$ → 1; label 1 ✓\n- $(0, 1)$: $x_1 < 0$ is **false** ($0 \\nless 0$), $x_2 \\ge -2$, $x_1 \\le 3$ → 0; label 0 ✓\n- $(-3, 3)$: $x_1 < 0$ → 1; label 1 ✓\n- $(3, -3)$: $x_1 \\ge 0$, $x_2 < -2$, $x_2 \\ge -8$ → 0; label 0 ✓\n\n$$\\text{accuracy} = \\frac{4}{4} = 1 \\;(100\\%)$$"
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 5 points for the whole exercise without a per-part split. Part B uses one numeric field per validation sample (0/1 outputs). Part C expects the accuracy as a fraction (1), a student typing 100 would be marked wrong. Decision-tree flowchart cropped from page 6."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "numpy"
+      ],
+      "points": 3,
+      "text": "You are given a dataset `X` with target classes `y`. Both `X` and `y` are represented as NumPy arrays. The contents of `X` and `y` are unknown, you only know the following:\n\n- `X.ndim == 2`\n- `y.ndim == 1`\n- `X.shape[0] == y.shape[0]`\n- `X.shape[1] > 10`\n- `X` and `y` do not contain any missing values\n- `y` contains integers from 0 to 9, representing one of 10 classes\n\nConsider the following snippet of Python code:\n\n```python\nimport numpy as np\nX = ...\ny = ...\n\nW = np.random.random((X.shape[1], 10))\nb = np.random.random(10)\nprint((W+b).shape)\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "text": "What is the output of the code? There is only one correct answer.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`(10, 10)`"
+            },
+            {
+              "id": "b",
+              "text": "`(10, X.shape[1])`"
+            },
+            {
+              "id": "c",
+              "text": "`(10, X.shape[0])`"
+            },
+            {
+              "id": "d",
+              "text": "`(X.shape[1], 10)`"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "solution": "`W` has shape `(X.shape[1], 10)` and `b` has shape `(10,)`. Broadcasting aligns the trailing dimensions (10 and 10, equal) and repeats `b` over the `X.shape[1]` rows, so `W + b` keeps the shape of `W`: **`(X.shape[1], 10)`**. (Checked with NumPy, e.g. `X.shape[1] = 13` prints `(13, 10)`.)"
+        },
+        {
+          "label": "B",
+          "type": "choice",
+          "text": "The code continues as follows:\n\n```python\ny_pred = np.argmax(X * W + b, axis=1)\naccuracy = np.mean(y_pred == y)\nprint(accuracy)\n```\n\nWhat is the output of the code? There is only one correct answer.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "~0.1"
+            },
+            {
+              "id": "b",
+              "text": "~0.5"
+            },
+            {
+              "id": "c",
+              "text": "~0.0"
+            },
+            {
+              "id": "d",
+              "text": "~1.0"
+            },
+            {
+              "id": "e",
+              "text": "An error occurs"
+            },
+            {
+              "id": "f",
+              "text": "None of the other answers is correct"
+            }
+          ],
+          "correct": [
+            "e"
+          ],
+          "solution": "`*` is the **element-wise** product, not the matrix product (`@`). `X` has shape `(N, d)` and `W` has shape `(d, 10)` with $d > 10$. Broadcasting compares the trailing dimensions first: $d$ vs $10$, which are different and neither is 1, so NumPy raises\n\n`ValueError: operands could not be broadcast together with shapes (N,d) (d,10)`\n\n**An error occurs.** (Had the code used `X @ W + b`, the shape would be `(N, 10)` and, with random weights, the accuracy would be about 0.1.)"
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between A and B. Both answers verified by running the code with NumPy (X of shape (50, 13) and (13, 13): ValueError in both cases)."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas",
+        "numpy"
+      ],
+      "points": 2,
+      "text": "You are given the following snippet of Python code (exactly as printed in the exam):\n\n```python\nimport numpy as np\na = list(range(0,4,2))\nb = np.ones(len(a), dtype=int)\nc = (1 + b) - a\n\nM = pd.DataFrame([\n[4, 2, 0, 3, 3],\n[4, 1, 4, 0, 0],\n[0, 2, 3, 4, 1],\n[4, 3, 0, 2, 2]\n], columns=range(0,5))\nX = M.loc[a,c].values\nprint(X)\n```\n\nAnswer format:\n\n- If an error occurs, write \"an error occurs at [LINE NUMBER]\".\n- If the answer is a DataFrame, use `|` to separate columns and newline to separate rows. Remember that the first column represents the index.\n- If the answer is a `np.ndarray`, separate each row with a new line, and each column with a space. For example, for `np.array([[1,2,3,4],[5,6,7,8],[9,10,11,12]])`, write:\n\n```\n1 2 3 4\n5 6 7 8\n9 10 11 12\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What is the content of variable `X`?",
+          "solution": "**Taken literally**, the snippet never imports pandas, so line 6 (`M = pd.DataFrame([`, counting the blank line) raises `NameError: name 'pd' is not defined` → \"an error occurs at line 6\".\n\n**Assuming `import pandas as pd`** (most likely intended, since the question also asks for the type of `X`):\n\n- `a = list(range(0, 4, 2))` → `[0, 2]`\n- `b = np.ones(2, dtype=int)` → `array([1, 1])`\n- `c = (1 + b) - a` → `array([2, 2]) - [0, 2]` = `array([2, 0])`\n- `M.loc[[0, 2], [2, 0]]` selects rows with labels 0 and 2 and columns with labels 2 and 0, **in that order**:\n  - row 0 = `[4, 2, 0, 3, 3]` → column 2 = 0, column 0 = 4\n  - row 2 = `[0, 2, 3, 4, 1]` → column 2 = 3, column 0 = 0\n\n```\n0 4\n3 0\n```\n\n(Both behaviours verified by running the code.)"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "What is the type of `X`?",
+          "solution": "`.values` converts the selected DataFrame into a NumPy array: `X` is a **`numpy.ndarray`** (2×2, dtype `int64`). (If the missing pandas import is taken literally, `X` is never created because the error at line 6 stops the program.)"
+        }
+      ],
+      "source": "ML4N Exam 30/01/2024, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "IMPORTANT: the snippet in the PDF does not contain `import pandas as pd` (transcribed exactly as printed). Literally it raises NameError at line 6 (line 7 if the blank line is not counted). The solution gives both the literal answer and the intended answer (X = [[0 4],[3 0]], numpy.ndarray). Please decide which one is the official answer. The PDF does not split the 2 points between parts 1 and 2."
+    }
+  ]
+}

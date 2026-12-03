@@ -1,0 +1,180 @@
+{
+  "id": "ml4n",
+  "name": "Machine Learning for Networking",
+  "short": "ML4N",
+  "duration_min": 90,
+  "total_points": 32,
+  "grading": {
+    "true_false": {
+      "mode": "equal_split",
+      "wrong_penalty": 0
+    }
+  },
+  "topics": [
+    {
+      "id": "true-false",
+      "label": "True / False theory"
+    },
+    {
+      "id": "data-features",
+      "label": "Data, datasets & features"
+    },
+    {
+      "id": "data-split",
+      "label": "Train / validation / test split"
+    },
+    {
+      "id": "empirical-risk",
+      "label": "Loss & empirical risk"
+    },
+    {
+      "id": "gradient-descent",
+      "label": "Gradient descent"
+    },
+    {
+      "id": "evaluation-metrics",
+      "label": "Evaluation metrics & model selection"
+    },
+    {
+      "id": "models",
+      "label": "Classic models (k-NN, SVM, linear, ensembles)"
+    },
+    {
+      "id": "distance-similarity",
+      "label": "Distance & similarity"
+    },
+    {
+      "id": "clustering",
+      "label": "Clustering & its evaluation"
+    },
+    {
+      "id": "pca",
+      "label": "PCA & dimensionality reduction"
+    },
+    {
+      "id": "neural-networks",
+      "label": "Neural networks"
+    },
+    {
+      "id": "decision-trees",
+      "label": "Decision trees"
+    },
+    {
+      "id": "probability",
+      "label": "Probability & distributions"
+    },
+    {
+      "id": "statistics",
+      "label": "Descriptive statistics & correlation"
+    },
+    {
+      "id": "numpy",
+      "label": "NumPy"
+    },
+    {
+      "id": "pandas",
+      "label": "pandas"
+    }
+  ],
+  "generated_structure": [
+    {
+      "id": "tf",
+      "label": "True / False",
+      "count": 4,
+      "part_type": "true_false"
+    },
+    {
+      "id": "data-erm",
+      "label": "Data, features & empirical risk",
+      "count": 1,
+      "topics": [
+        "data-features",
+        "data-split",
+        "empirical-risk",
+        "gradient-descent",
+        "evaluation-metrics",
+        "models"
+      ]
+    },
+    {
+      "id": "distance-clustering",
+      "label": "Distance, similarity & clustering",
+      "count": 1,
+      "topics": [
+        "distance-similarity",
+        "clustering",
+        "pca"
+      ]
+    },
+    {
+      "id": "nn-trees",
+      "label": "Neural networks & decision trees",
+      "count": 1,
+      "topics": [
+        "neural-networks",
+        "decision-trees"
+      ]
+    },
+    {
+      "id": "probability",
+      "label": "Probability & distributions",
+      "count": 1,
+      "topics": [
+        "probability",
+        "statistics"
+      ]
+    },
+    {
+      "id": "numpy",
+      "label": "NumPy",
+      "count": 1,
+      "topics": [
+        "numpy"
+      ]
+    },
+    {
+      "id": "pandas",
+      "label": "pandas",
+      "count": 1,
+      "topics": [
+        "pandas"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Exciting notes",
+      "file": "notes/ml4n-exciting-notes.pdf",
+      "description": "Student notes covering the whole course."
+    },
+    {
+      "title": "Boring notes",
+      "file": "notes/ml4n-boring-notes.pdf",
+      "description": "Detailed student notes, longer and more formal."
+    }
+  ],
+  "tests": [
+    "2025-09-11",
+    "2025-01-28",
+    "2024-06-20",
+    "2024-01-30",
+    "sample-2024",
+    "sim-a",
+    "sim-b",
+    "sim-c",
+    "sim-d",
+    "sim-e",
+    "sim-f",
+    "sim-g",
+    "sim-h",
+    "sim-i",
+    "theme-1",
+    "theme-2",
+    "theme-3",
+    "theme-4",
+    "theme-5",
+    "theme-6",
+    "theme-7",
+    "theme-8"
+  ]
+}

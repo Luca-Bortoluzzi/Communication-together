@@ -1,0 +1,406 @@
+{
+  "id": "2025-01-28",
+  "kind": "official",
+  "title": "ML4N Exam – January 28, 2025",
+  "date": "2025-01-28",
+  "duration_min": 90,
+  "total_points": 32,
+  "source_pdf": "ML4N_exam_01_2025_v1.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "A similarity measure between two objects is lower when the two objects are more alike.",
+              "answer": false,
+              "explanation": "A similarity is **higher** the more alike two objects are; it is the dissimilarity (distance) that gets lower."
+            },
+            {
+              "text": "A similarity measure can assume values in the range $[-1, 1]$.",
+              "answer": true,
+              "explanation": "Yes: e.g. cosine similarity and Pearson correlation take values in $[-1, 1]$. Other similarities use $[0, 1]$."
+            },
+            {
+              "text": "A similarity measure can be a distance metric.",
+              "answer": false,
+              "explanation": "A distance metric measures **dissimilarity** (0 for identical objects, growing as they differ), the opposite behaviour of a similarity. A similarity can be *derived* from a distance (e.g. $s = 1/(1+d)$), but it is not itself a distance."
+            },
+            {
+              "text": "Euclidean distance is a popular dissimilarity measure.",
+              "answer": true,
+              "explanation": "Euclidean distance (Minkowski with $p=2$) is the most common dissimilarity measure."
+            },
+            {
+              "text": "For Minkowski distance, the distance from sample $x$ to sample $y$ is always the same as the distance from $y$ to $x$.",
+              "answer": true,
+              "explanation": "Symmetry: $d(x,y) = \\left(\\sum_i |x_i-y_i|^p\\right)^{1/p} = d(y,x)$ because $|x_i - y_i| = |y_i - x_i|$."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Statement 3 is worded ambiguously (a similarity can be derived from a distance). Answer False follows the course definition: distance = dissimilarity. Please confirm."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "A metric function should be chosen in order to be easy to optimize.",
+              "answer": false,
+              "explanation": "The **loss** is chosen to be easy to optimize. The **metric** is chosen to reflect what matters for the application; it does not need to be differentiable or easy to optimize."
+            },
+            {
+              "text": "For a binary classification problem, Precision can be computed as 1 minus the Recall.",
+              "answer": false,
+              "explanation": "$P = \\frac{TP}{TP+FP}$ and $R = \\frac{TP}{TP+FN}$ have different denominators; there is no relation $P = 1 - R$."
+            },
+            {
+              "text": "F-measure is the simple average of Precision and Recall.",
+              "answer": false,
+              "explanation": "F1 is the **harmonic** mean: $F_1 = \\frac{2PR}{P+R}$."
+            },
+            {
+              "text": "You can choose a function for the loss in ERM and another function as metric for choosing the hyper-parameters.",
+              "answer": true,
+              "explanation": "Typical setup: train by minimising a convenient loss (e.g. cross-entropy) and select hyper-parameters on the validation set with the application metric (e.g. accuracy, F1)."
+            },
+            {
+              "text": "A grid search is an efficient way to compute the best possible combination of hyper-parameters.",
+              "answer": false,
+              "explanation": "Grid search is exhaustive: its cost grows exponentially with the number of hyper-parameters, and it only finds the best combination **on the grid**, not the best possible one."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Lasso regressor is a regressor model.",
+              "answer": true,
+              "explanation": "Lasso is linear regression with an $L_1$ regularization term: it is a regression model."
+            },
+            {
+              "text": "SVM uses the regularized hinge loss.",
+              "answer": true,
+              "explanation": "The (soft-margin) SVM minimises the hinge loss $\\max(0, 1 - y\\,h(x))$ plus an $L_2$ regularization term on the weights."
+            },
+            {
+              "text": "A large $k$ in k-NN classification with majority voting can lead to be sensitive to (rare) noise points.",
+              "answer": false,
+              "explanation": "It is a **small** $k$ (e.g. $k=1$) that is sensitive to isolated noisy points. A large $k$ averages them out (and risks underfitting)."
+            },
+            {
+              "text": "k-NN uses as model the space of linear maps.",
+              "answer": false,
+              "explanation": "k-NN is non-parametric: it stores the training set and predicts from the nearest neighbours. Its decision boundary is in general not linear."
+            },
+            {
+              "text": "The number of trees is a hyper-parameter of Random Forests, in the range $[1, 100]$.",
+              "answer": false,
+              "explanation": "The number of trees is a hyper-parameter, but it has no upper bound of 100: any positive integer is allowed (hundreds or thousands are common)."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5: answer False is based on the [1, 100] bound being wrong. Please confirm the intended answer."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "empirical-risk"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "0/1 loss is continuous in all its domain.",
+              "answer": false,
+              "explanation": "The 0/1 loss is a step function: it jumps from 0 to 1, so it is discontinuous."
+            },
+            {
+              "text": "If the loss function is continuous, then the empirical risk is differentiable.",
+              "answer": false,
+              "explanation": "Continuity does not imply differentiability: the absolute loss $|y - h(x)|$ is continuous but not differentiable at 0, and so is the resulting empirical risk."
+            },
+            {
+              "text": "In gradient-descent methods, the empirical risk function of the model is locally approximated around its hyper-parameters.",
+              "answer": false,
+              "explanation": "Gradient descent approximates the risk locally (first-order Taylor expansion) around the current **parameters** (weights), not the hyper-parameters."
+            },
+            {
+              "text": "Absolute error loss is differentiable in all its domain.",
+              "answer": false,
+              "explanation": "$|e|$ is not differentiable at $e = 0$."
+            },
+            {
+              "text": "A larger learning rate always leads to a hypothesis with smaller empirical risk.",
+              "answer": false,
+              "explanation": "A too-large learning rate can overshoot the minimum and make the risk oscillate or diverge."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 4",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "data-split",
+        "empirical-risk"
+      ],
+      "points": 3,
+      "text": "Consider the following dataset $D$:\n\n| feature1 | feature2 | Label |\n|---:|---:|---:|\n| 0 | 1 | 1 |\n| 3 | -3 | 0 |\n| 0.5 | 1.5 | 3 |\n| -1 | 1 | 0 |\n| 6 | 4 | 10 |\n| 23 | -30 | -7 |\n| 0 | 0 | 1 |\n| 10 | 0 | 0 |\n| -1 | -20 | 20 |\n| 100 | 1 | 0 |",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Split data into a training set $T$ and a validation set $V$. List the elements of the two sets and explain how you performed the split.",
+          "solution": "Any reasonable split is accepted if it is explained. A common choice is a **70/30 hold-out split** without shuffling (or after a random shuffle):\n\n- $T$ = the first 7 samples (rows 1–7)\n- $V$ = the last 3 samples (rows 8–10)\n\nWhat matters: $T \\cap V = \\emptyset$, $T \\cup V = D$, the training set is larger than the validation set, and you state how the split was done (random shuffle, or keeping the order)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Consider the hypothesis $h(\\text{feature1}, \\text{feature2}) = \\text{feature1} + \\text{feature2}$ and the absolute error loss. What is the empirical risk that you obtain on the different sets $T$ and $V$? Comment on the results (Is there overfitting? Is there underfitting?).",
+          "solution": "With $h = \\text{feature1} + \\text{feature2}$ the predictions are $1, 0, 2, 0, 10, -7, 0, 10, -21, 101$ and the absolute errors $|y - h|$ are\n$0, 0, 1, 0, 0, 0, 1, 10, 41, 101$.\n\nWith the split of part A ($T$ = rows 1–7, $V$ = rows 8–10):\n\n$$R_T = \\frac{0+0+1+0+0+0+1}{7} = \\frac{2}{7} \\approx 0.29 \\qquad R_V = \\frac{10+41+101}{3} = \\frac{152}{3} \\approx 50.67$$\n\nThe empirical risk is low on $T$ and very high on $V$: the hypothesis fits the training samples but does not generalise, which is the typical sign of **overfitting** (not underfitting, since the training risk is low).\n\nWith a different split the numbers change, but the reasoning is the same: compute the mean absolute error separately on $T$ and on $V$ and compare."
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "Part B depends on the split chosen in part A, so it is an open (self-assessed) part instead of numeric. Since h was not trained on T, 'overfitting' is the expected comment but the professor's exact wording is unknown."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Consider the following dataset $D$ with 6 samples and 3 features $x_1$, $x_2$ and $x_3$. We ran two clustering algorithms on the dataset, obtaining two different assignment partitions $A$ and $B$.\n\n| Object ID | $x_1$ | $x_2$ | $x_3$ | Clustering assignment A | Clustering assignment B |\n|:---:|---:|---:|---:|:---:|:---:|\n| a | 4 | -2 | 4 | 1 | 0 |\n| b | 0 | 0.75 | 0 | 0 | 1 |\n| c | 100 | 3 | 6 | 1 | 0 |\n| d | 3 | 2 | 6 | 1 | 0 |\n| e | -1.5 | 10 | -1.5 | 0 | 0 |\n| f | 4 | -0.5 | 4 | 1 | 3 |\n\nChoose a metric to measure the similarity of the two clustering assignments. Then, compute the value of this similarity.\n\n*Hint: use a notation that does not overlap with the variables already defined (A, B, a, b, c, …).*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "solution": "Use a pair-counting measure, e.g. the **Rand index**. The features are not needed: only the two assignments matter.\n\nWith 6 objects there are $\\binom{6}{2} = 15$ pairs. Count, for each pair, whether the two objects are in the same cluster (S) or in different clusters (D) in $A$ and in $B$:\n\n- $n_{SS}$ (same in A, same in B): (a,c), (a,d), (c,d) → **3**\n- $n_{SD}$ (same in A, different in B): (a,f), (c,f), (d,f), (b,e) → **4**\n- $n_{DS}$ (different in A, same in B): (a,e), (c,e), (d,e) → **3**\n- $n_{DD}$ (different in both): (a,b), (b,c), (b,d), (b,f), (e,f) → **5**\n\n$$RI = \\frac{n_{SS} + n_{DD}}{15} = \\frac{3 + 5}{15} = \\frac{8}{15} \\approx 0.533$$\n\nAlternative accepted metric, the **Jaccard index**: $J = \\frac{n_{SS}}{n_{SS} + n_{SD} + n_{DS}} = \\frac{3}{10} = 0.3$."
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 6",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "gradient-descent",
+        "empirical-risk"
+      ],
+      "points": 6,
+      "text": "Consider a Neural Network that processes a 2-dimensional input and provides a single output. The Neural Network consists of two layers with a single neuron each. The flowchart below shows a hypothesis $h$ for the network ($w_1 = w_2 = w_3 = 1$, no bias).\n\n- The activation function $S_1$ in the first layer is a ReLU.\n- The activation function $S_2$ in the second layer is a sigmoid: $S_2(z_2) = \\dfrac{1}{1 + e^{-z_2}}$\n- The neural network is used for a binary classification task.\n- Loss: the standard cross-entropy loss (labels 0 and 1):\n$$L((\\mathbf{x}, y), h) = -y \\ln(h(\\mathbf{x})) - (1 - y)\\ln(1 - h(\\mathbf{x}))$$\n\nDataset $D$ with two samples:\n\n| $x_1$ | $x_2$ | $y$ |\n|---:|---:|---:|\n| 1 | -7.5 | 1 |\n| 2.5 | 0.5 | 0 |\n\n*Hints: call $z_1$ the summation in the first neuron and $z_2$ the one in the second neuron. The derivative of the sigmoid is $S_2'(z) = S_2(z)\\,(1 - S_2(z))$. For the derivative of the ReLU, take it as 0 when the input is 0.*",
+      "images": [
+        {
+          "src": "img/2025-01-28-ex7-nn.png",
+          "alt": "Flowchart: inputs x1 and x2 enter neuron Σ|S1 with weights w1=1 and w2=1; its output enters neuron Σ|S2 with weight w3=1; the output is ŷ."
+        }
+      ],
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Evaluate the empirical risk on dataset $D$ with the hypothesis $h$ provided by the Neural Network.",
+          "numeric": [
+            {
+              "label": "Empirical risk",
+              "value": 1.870867
+            }
+          ],
+          "solution": "$z_1 = w_1 x_1 + w_2 x_2$, $S_1 = \\max(0, z_1)$, $z_2 = w_3 S_1$, $h = S_2(z_2)$.\n\n- Sample 1: $z_1 = 1 - 7.5 = -6.5 \\Rightarrow S_1 = 0 \\Rightarrow z_2 = 0 \\Rightarrow h = 0.5$. With $y = 1$: $L_1 = -\\ln 0.5 = 0.693147$.\n- Sample 2: $z_1 = 2.5 + 0.5 = 3 \\Rightarrow S_1 = 3 \\Rightarrow z_2 = 3 \\Rightarrow h = \\frac{1}{1+e^{-3}} = 0.952574$. With $y = 0$: $L_2 = -\\ln(1 - 0.952574) = 3.048587$.\n\nEmpirical risk = mean of the losses:\n$$\\hat R = \\frac{0.693147 + 3.048587}{2} = 1.870867$$"
+        },
+        {
+          "label": "B1",
+          "type": "open",
+          "text": "Formulate a stochastic gradient descent update step for the weight $w_1$ by considering a generic batch of 1 sample.",
+          "solution": "Chain rule for one sample $(\\mathbf{x}, y)$:\n\n$$\\frac{\\partial L}{\\partial w_1} = \\frac{\\partial L}{\\partial h}\\,\\frac{\\partial h}{\\partial z_2}\\,\\frac{\\partial z_2}{\\partial S_1}\\,\\frac{\\partial S_1}{\\partial z_1}\\,\\frac{\\partial z_1}{\\partial w_1}$$\n\n- $\\frac{\\partial L}{\\partial h} = -\\frac{y}{h} + \\frac{1-y}{1-h}$\n- $\\frac{\\partial h}{\\partial z_2} = S_2(z_2)(1 - S_2(z_2)) = h(1-h)$\n- $\\frac{\\partial z_2}{\\partial S_1} = w_3$\n- $\\frac{\\partial S_1}{\\partial z_1} = 1$ if $z_1 > 0$, else $0$\n- $\\frac{\\partial z_1}{\\partial w_1} = x_1$\n\nThe first two factors simplify to $h - y$, so\n\n$$\\frac{\\partial L}{\\partial w_1} = (h(\\mathbf{x}) - y)\\, w_3\\, \\mathbb{1}[z_1 > 0]\\, x_1$$\n\nSGD update with learning rate $\\eta$ and a batch of one sample:\n$$w_1 \\leftarrow w_1 - \\eta\\, (h(\\mathbf{x}) - y)\\, w_3\\, \\mathbb{1}[z_1 > 0]\\, x_1$$"
+        },
+        {
+          "label": "B2",
+          "type": "numeric",
+          "text": "Update the weight $w_1$ using only the **second** sample of the dataset as a batch, with learning rate $\\eta = 0.5$.",
+          "numeric": [
+            {
+              "label": "Gradient ∂L/∂w₁",
+              "value": 2.381435
+            },
+            {
+              "label": "Updated w₁",
+              "value": -0.190718
+            }
+          ],
+          "solution": "Second sample: $x_1 = 2.5$, $y = 0$, $z_1 = 3 > 0$, $h = 0.952574$.\n\n$$\\frac{\\partial L}{\\partial w_1} = (0.952574 - 0)\\cdot 1 \\cdot 1 \\cdot 2.5 = 2.381435$$\n\n$$w_1 \\leftarrow 1 - 0.5 \\cdot 2.381435 = -0.190718$$"
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 6 points for the whole exercise without a per-part split: points are split equally across A, B1 and B2 (2 each). Part B was split into B1 (formula, open) and B2 (numeric update)."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "probability"
+      ],
+      "points": 2,
+      "text": "You are given a continuous uniform distribution with probability density function\n\n$$f(x) = \\begin{cases} \\dfrac{1}{b-a} & \\text{for } a \\le x \\le b, \\\\[4pt] 0 & \\text{for } x < a \\text{ or } x > b, \\end{cases}$$\n\nwith bounds $[a, b] = [0, 10]$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Compute the cumulative distribution function $F(x)$ of the distribution.",
+          "solution": "$F(x) = \\int_{-\\infty}^{x} f(t)\\,dt$ with $f(t) = \\frac{1}{10}$ on $[0, 10]$:\n\n$$F(x) = \\begin{cases} 0 & x < 0 \\\\ \\dfrac{x}{10} & 0 \\le x \\le 10 \\\\ 1 & x > 10 \\end{cases}$$"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Draw the obtained function on the Cartesian plane.",
+          "solution": "The graph is 0 for $x < 0$, a straight line rising from $(0, 0)$ to $(10, 1)$ with slope $0.1$, then constant at 1 for $x > 10$. It is continuous and non-decreasing."
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 2 points between A and B: split equally."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "numpy"
+      ],
+      "points": 3,
+      "text": "Consider the following snippet of Python code:\n\n```python\nimport numpy as np\ndata = np.random.random((100, 5))  # 100 measurements, 5 frequency bands\nnormalized = (data - data.min(axis=0)) / (data.max(axis=0) - data.min(axis=0))\nprint(normalized.shape)\n```\n\nThe 2D NumPy array `data` represents signal strength measurements, where each row corresponds to a measurement, and each column corresponds to a frequency band.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "text": "What is the printed output? There is only one correct answer.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`(100, 5)`"
+            },
+            {
+              "id": "b",
+              "text": "`(5,)`"
+            },
+            {
+              "id": "c",
+              "text": "`(100,)`"
+            },
+            {
+              "id": "d",
+              "text": "`(5, 100)`"
+            },
+            {
+              "id": "e",
+              "text": "An error occurs"
+            },
+            {
+              "id": "f",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "`data.min(axis=0)` and `data.max(axis=0)` have shape `(5,)` (one value per column). Broadcasting `(100, 5)` with `(5,)` works by repeating the row vector over the 100 rows, so `normalized` keeps the shape of `data`: **`(100, 5)`**."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Write a function `zscore` that takes a 2D NumPy array and performs a z-score normalization, i.e. it normalizes each column by subtracting the mean and dividing by the standard deviation of that column. The function should return the normalized array.",
+          "solution": "```python\nimport numpy as np\n\ndef zscore(X):\n    return (X - X.mean(axis=0)) / X.std(axis=0)\n```\n\n`axis=0` computes one mean and one standard deviation **per column**; broadcasting subtracts/divides them row by row. (Optionally guard against a zero standard deviation.)"
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between A and B: split equally (1.5 each)."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 3,
+      "text": "You are working with a pandas DataFrame `network_traffic` containing daily measurements of network traffic from different devices:\n\n```python\nimport pandas as pd\n\nnetwork_traffic = pd.DataFrame({\n    \"Day\": [\"Monday\", \"Monday\", \"Monday\", \"Tuesday\", \"Tuesday\", \"Tuesday\",\n            \"Wednesday\", \"Wednesday\", \"Wednesday\"],\n    \"Measurement\": [30, 20, 10, 60, 40, 50, 70, 80, 90],\n    \"Device\": [\"Device_A\", \"Device_B\", \"Device_C\", \"Device_A\", \"Device_B\",\n               \"Device_C\", \"Device_A\", \"Device_B\", \"Device_C\"]\n})\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write one line of code that finds the maximum amount of network traffic ever seen in the network (across all devices and days) and save it to a variable called `highest_traffic`.",
+          "solution": "```python\nhighest_traffic = network_traffic[\"Measurement\"].max()\n```\n\nThe value is `90`."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "The code continues as follows:\n\n```python\ngrouped_df = network_traffic.groupby(\"Day\")['Measurement']   # line 10\nmax_df = grouped_df.max()                                    # line 11\nselected_df = max_df.loc[network_traffic['Device']=='Device_A']  # line 12\n```\n\nWhat is the content of `selected_df`? If it is a Series, write one row per line as `index|value`. If an error occurs, write \"an error occurs at line N\".",
+          "solution": "**An error occurs at line 12.**\n\n- Line 10–11: `max_df` is a Series indexed by day: `Monday 30`, `Tuesday 60`, `Wednesday 90`.\n- Line 12: `network_traffic['Device'] == 'Device_A'` is a boolean Series with the **row index 0–8** of `network_traffic`. Using it in `.loc` on `max_df` (indexed by `Monday/Tuesday/Wednesday`) requires aligning the two indexes, which is impossible, so pandas raises `IndexingError: Unalignable boolean Series provided as indexer`.\n\n(Checked by running the code with pandas.)"
+        }
+      ],
+      "source": "ML4N Exam 28/01/2025, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between A and B: split equally (1.5 each)."
+    }
+  ]
+}

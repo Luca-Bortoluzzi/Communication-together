@@ -1,0 +1,559 @@
+{
+  "id": "sim-a",
+  "kind": "practice",
+  "title": "ML4N Simulation A",
+  "duration_min": 90,
+  "total_points": 33,
+  "source_pdf": "ML4N_SIM.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "data-features"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Z-Score standardization transforms data such that the new mean is 1 and standard deviation is 0.",
+              "answer": false,
+              "explanation": "It is the other way round: $z = \\frac{x - \\mu}{\\sigma}$ gives mean **0** and standard deviation **1**. A standard deviation of 0 would mean all values are identical."
+            },
+            {
+              "text": "Principal Component Analysis (PCA) is a supervised learning technique used for feature selection.",
+              "answer": false,
+              "explanation": "PCA is **unsupervised** (it never uses the labels) and it performs feature **extraction**: the principal components are new features, linear combinations of the original ones, not a subset of them."
+            },
+            {
+              "text": "In a Box Plot, points lying beyond the whiskers are typically considered outliers.",
+              "answer": true,
+              "explanation": "The whiskers usually extend to the last data point within $1.5 \\cdot IQR$ from the box ($Q_1 - 1.5\\,IQR$, $Q_3 + 1.5\\,IQR$); points beyond them are drawn individually as outliers."
+            },
+            {
+              "text": "Min-Max normalization is less sensitive to outliers compared to Z-Score standardization.",
+              "answer": false,
+              "explanation": "Min-Max uses the minimum and the maximum, which **are** the outliers when outliers exist: one extreme value squeezes all the other values into a tiny sub-interval of $[0, 1]$. Z-Score (mean and standard deviation) is also affected, but less dramatically, so Min-Max is the **more** sensitive one."
+            },
+            {
+              "text": "Covariance matrices are used to visualize linear dependencies between numerical features.",
+              "answer": true,
+              "explanation": "The covariance (or, normalised, the correlation) matrix measures the **linear** dependence between every pair of numerical features, and it is commonly shown as a heatmap to inspect those dependencies."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 1",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5: 'visualize' is loose wording (the matrix measures linear dependence; the visualization is its heatmap). Answer True assumes the intended meaning; please confirm."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "models",
+        "data-split"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Empirical Risk is an unbiased estimator of the True Risk only if evaluated on the Test Set.",
+              "answer": true,
+              "explanation": "The empirical risk is an unbiased estimate of the true risk only on data that played no role in choosing the hypothesis. On the training set it is optimistic (the parameters were fitted on it), and on the validation set it becomes optimistic after model selection (the hyper-parameters were chosen on it). Only the held-out test set gives an unbiased estimate of the final model."
+            },
+            {
+              "text": "In K-Fold Cross-Validation, the model is trained K times on different subsets of the data.",
+              "answer": true,
+              "explanation": "The data are split into $K$ folds; each time one fold is held out for validation and the model is trained on the other $K-1$ folds, so there are $K$ trainings on different subsets."
+            },
+            {
+              "text": "A high value of k in k-Nearest Neighbors (k-NN) leads to a model with high variance (Overfitting).",
+              "answer": false,
+              "explanation": "A **small** $k$ (e.g. $k = 1$) gives high variance and overfitting. A large $k$ averages over many neighbours: the decision boundary gets smoother, which means higher bias and, in the limit, underfitting."
+            },
+            {
+              "text": "Logistic Regression uses the Hinge Loss function to optimize parameters.",
+              "answer": false,
+              "explanation": "Logistic Regression minimises the **logistic loss** (binary cross-entropy / log-loss). The hinge loss is the loss of the SVM."
+            },
+            {
+              "text": "L1 Regularization (LASSO) tends to produce sparse weight vectors (many weights become zero).",
+              "answer": true,
+              "explanation": "The $L_1$ penalty $\\lambda \\sum_i |w_i|$ has corners on the axes, so the optimum often lies where some weights are exactly 0: LASSO performs implicit feature selection."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 1: the 'only if' is strict. The validation set also gives an unbiased estimate for a fixed hypothesis before model selection; True follows the usual course reasoning (training and validation risks are optimistic for the selected model). Please confirm."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of true statements ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "The Silhouette Score ranges from 0 to 1, where 1 indicates perfect clustering.",
+              "answer": false,
+              "explanation": "The silhouette $s = \\frac{b - a}{\\max(a, b)}$ ranges from **−1** to 1. Values near 1 mean well-separated clusters, near 0 overlapping clusters, negative values suggest samples assigned to the wrong cluster."
+            },
+            {
+              "text": "In binary classification, if the dataset is perfectly balanced, Accuracy is a sufficient metric.",
+              "answer": false,
+              "explanation": "Balance removes the main pitfall of accuracy (a trivial majority-class classifier no longer scores high), but accuracy still mixes the two error types: it does not tell whether the errors are false positives or false negatives. When the two errors have different costs (e.g. missing an attack vs. a false alarm) you still need precision, recall or the confusion matrix, so accuracy alone is not *sufficient*."
+            },
+            {
+              "text": "K-Means clustering is guaranteed to find the global optimum regardless of initialization.",
+              "answer": false,
+              "explanation": "K-Means (Lloyd's algorithm) converges to a **local** optimum of the within-cluster sum of squares, which depends on the initial centroids. That is why it is run several times with different initializations (or with k-means++)."
+            },
+            {
+              "text": "Recall is defined as $\\frac{TP}{TP+FP}$.",
+              "answer": false,
+              "explanation": "$\\frac{TP}{TP+FP}$ is the **Precision**. Recall is $\\frac{TP}{TP+FN}$."
+            },
+            {
+              "text": "DBSCAN does not require the user to specify the number of clusters in advance.",
+              "answer": true,
+              "explanation": "DBSCAN needs only $\\varepsilon$ and $MinPts$; the number of clusters comes out of the density-connectivity of the data."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 2 is ambiguous: 'sufficient' is a strong word. False is chosen because accuracy hides the type of errors even on balanced data; some readers may expect True (balance is the condition under which accuracy is meaningful). Please confirm."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "empirical-risk",
+        "gradient-descent"
+      ],
+      "points": 4,
+      "text": "Consider the following regression dataset with 1 feature $x$ and label $y$:\n\n| $x$ | $y$ |\n|---:|---:|\n| 1 | 2 |\n| 2 | 4 |\n| 3 | 0 |\n\nConsider the linear hypothesis $h(x) = w \\cdot x$ (with no bias).",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Write the formulation of the **Empirical Risk** $\\hat{R}(h)$ using the **Squared Error Loss**.",
+          "solution": "With $m$ samples and the squared error loss $L(y, h(x)) = (y - h(x))^2$:\n\n$$\\hat{R}(h) = \\frac{1}{m}\\sum_{i=1}^{m} \\left(y_i - h(x_i)\\right)^2 = \\frac{1}{m}\\sum_{i=1}^{m} \\left(y_i - w\\,x_i\\right)^2$$\n\nFor this dataset ($m = 3$):\n$$\\hat{R}(w) = \\frac{1}{3}\\left[(2 - w)^2 + (4 - 2w)^2 + (0 - 3w)^2\\right]$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the value of the Empirical Risk for $w = 2$.",
+          "numeric": [
+            {
+              "label": "Empirical risk",
+              "value": 12
+            }
+          ],
+          "solution": "Predictions with $w = 2$: $h(1) = 2$, $h(2) = 4$, $h(3) = 6$.\n\nSquared errors: $(2-2)^2 = 0$, $(4-4)^2 = 0$, $(0-6)^2 = 36$.\n\n$$\\hat{R} = \\frac{0 + 0 + 36}{3} = 12$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Perform a single step of Gradient Descent to update $w$. Assume the learning rate $\\alpha = 0.1$ and the starting value $w^{(0)} = 2$.",
+          "numeric": [
+            {
+              "label": "Gradient dR/dw at w = 2",
+              "value": 12
+            },
+            {
+              "label": "Updated w⁽¹⁾",
+              "value": 0.8
+            }
+          ],
+          "solution": "Derivative of the empirical risk:\n\n$$\\frac{d\\hat{R}}{dw} = \\frac{1}{m}\\sum_{i=1}^{m} 2\\,(y_i - w x_i)(-x_i) = -\\frac{2}{m}\\sum_{i=1}^{m} x_i\\,(y_i - w x_i)$$\n\nAt $w = 2$ the residuals $y_i - w x_i$ are $0, 0, -6$:\n\n$$\\frac{d\\hat{R}}{dw} = -\\frac{2}{3}\\left[1\\cdot 0 + 2 \\cdot 0 + 3 \\cdot (-6)\\right] = -\\frac{2}{3}(-18) = 12$$\n\nUpdate:\n$$w^{(1)} = w^{(0)} - \\alpha \\frac{d\\hat{R}}{dw} = 2 - 0.1 \\cdot 12 = 0.8$$\n\nThe weight decreases because the third sample ($x = 3$, $y = 0$) is strongly over-predicted."
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts. Parts 2-3 assume the empirical risk is the MEAN of the losses (1/m), as in the course. Without 1/m the answers would be R = 36, gradient 36, w = -1.6; with the 1/2 convention, gradient 6 and w = 1.4. Please confirm the convention."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "distance-similarity",
+        "models"
+      ],
+      "points": 4,
+      "text": "You are given the following training dataset with two numerical features $(X_1, X_2)$ and a binary label $y$:\n\n| $X_1$ | $X_2$ | $y$ |\n|---:|---:|:---:|\n| 0 | 0 | Positive |\n| 2 | 2 | Negative |\n| 0 | 3 | Negative |\n| -1 | 1 | Positive |\n\nYou are given a query point (test sample) $x_q = (1, 1)$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the Manhattan Distance ($L_1$ norm) between $x_q$ and all training samples (in the order of the table).",
+          "numeric": [
+            {
+              "label": "d(x_q, (0, 0))",
+              "value": 2
+            },
+            {
+              "label": "d(x_q, (2, 2))",
+              "value": 2
+            },
+            {
+              "label": "d(x_q, (0, 3))",
+              "value": 3
+            },
+            {
+              "label": "d(x_q, (−1, 1))",
+              "value": 2
+            }
+          ],
+          "solution": "$d_1(x_q, x_i) = |1 - x_{i1}| + |1 - x_{i2}|$:\n\n| Sample | $y$ | Distance |\n|:---:|:---:|---:|\n| $(0, 0)$ | Positive | $1 + 1 = 2$ |\n| $(2, 2)$ | Negative | $1 + 1 = 2$ |\n| $(0, 3)$ | Negative | $1 + 2 = 3$ |\n| $(-1, 1)$ | Positive | $2 + 0 = 2$ |"
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "What is the predicted class for $x_q$ using a 3-Nearest Neighbor (3-NN) classifier with majority voting?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "pos",
+              "text": "Positive"
+            },
+            {
+              "id": "neg",
+              "text": "Negative"
+            }
+          ],
+          "correct": [
+            "pos"
+          ],
+          "solution": "The 3 nearest neighbours are the three samples at distance 2: $(0, 0)$ Positive, $(2, 2)$ Negative, $(-1, 1)$ Positive. The farthest sample $(0, 3)$ (distance 3) is excluded, so there is no tie at the boundary.\n\nMajority vote: 2 Positive vs 1 Negative → **Positive**."
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "clustering",
+        "distance-similarity"
+      ],
+      "points": 3,
+      "text": "Consider a clustering problem with 1-dimensional data: $D = \\{2, 4, 10, 12, 3, 20\\}$. We initialize k-Means with $k = 2$ and initial centroids $\\mu_1 = 3$ and $\\mu_2 = 15$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "choice",
+          "text": "**Assignment Step:** assign each point in $D$ to the nearest centroid using Euclidean distance. Select all the points that belong to **Cluster 1** (the remaining points belong to Cluster 2).",
+          "multiple": true,
+          "options": [
+            {
+              "id": "p2",
+              "text": "2"
+            },
+            {
+              "id": "p4",
+              "text": "4"
+            },
+            {
+              "id": "p10",
+              "text": "10"
+            },
+            {
+              "id": "p12",
+              "text": "12"
+            },
+            {
+              "id": "p3",
+              "text": "3"
+            },
+            {
+              "id": "p20",
+              "text": "20"
+            }
+          ],
+          "correct": [
+            "p2",
+            "p4",
+            "p3"
+          ],
+          "solution": "In 1-D the Euclidean distance is $|x - \\mu|$:\n\n| $x$ | $|x - 3|$ | $|x - 15|$ | Cluster |\n|---:|---:|---:|:---:|\n| 2 | 1 | 13 | 1 |\n| 4 | 1 | 11 | 1 |\n| 10 | 7 | 5 | 2 |\n| 12 | 9 | 3 | 2 |\n| 3 | 0 | 12 | 1 |\n| 20 | 17 | 5 | 2 |\n\nCluster 1 = $\\{2, 4, 3\\}$, Cluster 2 = $\\{10, 12, 20\\}$. Note that 10 goes to cluster 2: it is closer to 15 (distance 5) than to 3 (distance 7)."
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "**Update Step:** compute the new centroids $\\mu'_1$ and $\\mu'_2$ based on the assignments in step 1.",
+          "numeric": [
+            {
+              "label": "μ′₁",
+              "value": 3
+            },
+            {
+              "label": "μ′₂",
+              "value": 14
+            }
+          ],
+          "solution": "Each new centroid is the mean of its points:\n\n$$\\mu'_1 = \\frac{2 + 4 + 3}{3} = 3 \\qquad \\mu'_2 = \\frac{10 + 12 + 20}{3} = 14$$"
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts. Part 1 asks to list the points of both clusters; it is turned into a multiple-choice selection of Cluster 1 (Cluster 2 is the complement)."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "gradient-descent",
+        "empirical-risk"
+      ],
+      "points": 4,
+      "text": "Consider a Neural Network with 2 inputs $(x_1, x_2)$, 1 hidden neuron, and 1 output. The structure is:\n\n$$h(\\mathbf{x}) = W_{out} \\cdot S(W_1 x_1 + W_2 x_2)$$\n\nwhere $S(z)$ is the ReLU activation function ($S(z) = \\max(0, z)$). The output layer has no activation (linear).\n\nCurrent weights are: $W_1 = 1$, $W_2 = -1$, $W_{out} = 2$. Consider a single training sample: $\\mathbf{x} = [2, 1]$ with label $y = 4$.",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the predicted output $\\hat{y} = h(\\mathbf{x})$.",
+          "numeric": [
+            {
+              "label": "ŷ",
+              "value": 2
+            }
+          ],
+          "solution": "$z = W_1 x_1 + W_2 x_2 = 1 \\cdot 2 + (-1) \\cdot 1 = 1$\n\n$S(z) = \\max(0, 1) = 1$\n\n$\\hat{y} = W_{out} \\cdot S(z) = 2 \\cdot 1 = 2$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the loss using Absolute Error Loss: $L(y, \\hat{y}) = |y - \\hat{y}|$.",
+          "numeric": [
+            {
+              "label": "Loss",
+              "value": 2
+            }
+          ],
+          "solution": "$L = |4 - 2| = 2$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Compute the gradient of the loss with respect to $W_{out}$ and update $W_{out}$ using a learning rate $\\eta = 0.5$.",
+          "numeric": [
+            {
+              "label": "∂L/∂W_out",
+              "value": -1
+            },
+            {
+              "label": "Updated W_out",
+              "value": 2.5
+            }
+          ],
+          "solution": "Chain rule, with $\\hat{y} = W_{out}\\,S(z)$:\n\n$$\\frac{\\partial L}{\\partial W_{out}} = \\frac{\\partial L}{\\partial \\hat{y}} \\cdot \\frac{\\partial \\hat{y}}{\\partial W_{out}} = -\\operatorname{sign}(y - \\hat{y}) \\cdot S(z)$$\n\nHere $y - \\hat{y} = 2 > 0$, so $\\frac{\\partial L}{\\partial \\hat{y}} = -1$, and $S(z) = 1$:\n\n$$\\frac{\\partial L}{\\partial W_{out}} = -1 \\cdot 1 = -1$$\n\nUpdate:\n$$W_{out} \\leftarrow W_{out} - \\eta \\frac{\\partial L}{\\partial W_{out}} = 2 - 0.5 \\cdot (-1) = 2.5$$\n\nCheck: with $W_{out} = 2.5$ the prediction becomes $2.5$, closer to $y = 4$."
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 4 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "Given the following Confusion Matrix for a binary classification problem (Positive/Negative):\n\n| | Predicted Pos | Predicted Neg |\n|:---|---:|---:|\n| **Actual Pos** | 40 | 10 |\n| **Actual Neg** | 5 | 45 |",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Compute the **Precision** of the model.",
+          "numeric": [
+            {
+              "label": "Precision",
+              "value": 0.888889
+            }
+          ],
+          "solution": "From the matrix: $TP = 40$, $FN = 10$, $FP = 5$, $TN = 45$.\n\n$$P = \\frac{TP}{TP + FP} = \\frac{40}{45} = \\frac{8}{9} \\approx 0.8889$$"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Compute the **Recall** (Sensitivity) of the model.",
+          "numeric": [
+            {
+              "label": "Recall",
+              "value": 0.8
+            }
+          ],
+          "solution": "$$R = \\frac{TP}{TP + FN} = \\frac{40}{50} = 0.8$$"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Calculate the **F1-Score**.",
+          "numeric": [
+            {
+              "label": "F1",
+              "value": 0.842105
+            }
+          ],
+          "solution": "$$F_1 = \\frac{2PR}{P + R} = \\frac{2 \\cdot \\frac{8}{9} \\cdot 0.8}{\\frac{8}{9} + 0.8} = \\frac{2\\,TP}{2\\,TP + FP + FN} = \\frac{80}{95} \\approx 0.8421$$"
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "pca"
+      ],
+      "points": 3,
+      "text": "Consider a dataset $X$ centered at zero with covariance matrix:\n\n$$\\Sigma = \\begin{bmatrix} 4 & 0 \\\\ 0 & 1 \\end{bmatrix}$$\n\nYou want to apply **PCA** (Principal Component Analysis).",
+      "parts": [
+        {
+          "label": "1",
+          "type": "numeric",
+          "text": "Identify the eigenvalues $\\lambda_1, \\lambda_2$ (with $\\lambda_1 \\ge \\lambda_2$) and the corresponding eigenvectors $v_1, v_2$.",
+          "numeric": [
+            {
+              "label": "λ₁",
+              "value": 4
+            },
+            {
+              "label": "λ₂",
+              "value": 1
+            }
+          ],
+          "solution": "$\\Sigma$ is diagonal, so its eigenvalues are the diagonal entries and its eigenvectors are the axes of the canonical basis:\n\n- $\\lambda_1 = 4$, $v_1 = (1, 0)^T$ (check: $\\Sigma v_1 = (4, 0)^T = 4 v_1$)\n- $\\lambda_2 = 1$, $v_2 = (0, 1)^T$ (check: $\\Sigma v_2 = (0, 1)^T = 1 \\cdot v_2$)\n\n(Any non-zero multiple, e.g. $(-1, 0)^T$, is also a valid eigenvector; unit-norm vectors are the usual choice.)"
+        },
+        {
+          "label": "2",
+          "type": "choice",
+          "text": "Which eigenvector corresponds to the **first principal component** (PC1)? Explain why.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$v = (1, 0)^T$"
+            },
+            {
+              "id": "b",
+              "text": "$v = (0, 1)^T$"
+            },
+            {
+              "id": "c",
+              "text": "$v = \\frac{1}{\\sqrt{2}}(1, 1)^T$"
+            },
+            {
+              "id": "d",
+              "text": "$v = \\frac{1}{\\sqrt{2}}(1, -1)^T$"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "PC1 is the direction of **maximum variance**, i.e. the eigenvector with the **largest eigenvalue** (the eigenvalue is the variance of the data projected on that eigenvector). Here $\\lambda_1 = 4 > \\lambda_2 = 1$, so PC1 $= v_1 = (1, 0)^T$: the first feature has variance 4, the second only 1, and they are uncorrelated (off-diagonal zeros)."
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "Given a point $x = (2, 3)$, compute its projection onto the first principal component (PC1).",
+          "numeric": [
+            {
+              "label": "Coordinate of x on PC1",
+              "value": 2
+            }
+          ],
+          "solution": "The projection (score) on PC1 is the dot product with the unit vector $v_1$ (the data are already centred, so no mean is subtracted):\n\n$$z_1 = v_1^T x = 1 \\cdot 2 + 0 \\cdot 3 = 2$$\n\nAs a vector in the original space the projection is $z_1 v_1 = (2, 0)^T$."
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts. Part 1 also asks for the eigenvectors: they are not auto-graded, they appear in the solution and are tested by the choice in part 2. Part 3 expects the scalar score 2 (the vector form (2, 0) is mentioned in the solution)."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "pandas",
+        "numpy"
+      ],
+      "points": 3,
+      "text": "You are given the following snippet of Python code using Pandas and NumPy.\n\n```python\nimport pandas as pd\nimport numpy as np\n\ndata = {\n    'ID': [1, 2, 3, 4, 5],\n    'Department': ['Sales', 'IT', 'Sales', 'HR', 'IT'],\n    'Salary': [50000, 60000, 55000, 45000, 70000],\n    'Years': [2, 5, 3, 1, 8]\n}\n\ndf = pd.DataFrame(data)\n\n# Operation 1\nres1 = df.loc[df['Years'] > 2, 'Salary'].values\n\n# Operation 2\nres2 = df.groupby('Department')['Salary'].mean()\n\nprint(\"Result 1:\", res1)\nprint(\"Result 2:\\n\", res2)\n```",
+      "parts": [
+        {
+          "label": "1",
+          "type": "open",
+          "text": "Write the output of `print(\"Result 1:\", res1)`.",
+          "solution": "```\nResult 1: [60000 55000 70000]\n```\n\n`df['Years'] > 2` is True for the rows with ID 2 (5 years), 3 (3 years) and 5 (8 years). `.loc[mask, 'Salary']` keeps their salaries and `.values` turns them into a NumPy integer array, printed without commas. (Checked by running the code.)"
+        },
+        {
+          "label": "2",
+          "type": "numeric",
+          "text": "Write the content of `res2` (approximate format is fine, but values must be correct).",
+          "numeric": [
+            {
+              "label": "HR",
+              "value": 45000
+            },
+            {
+              "label": "IT",
+              "value": 65000
+            },
+            {
+              "label": "Sales",
+              "value": 52500
+            }
+          ],
+          "solution": "`groupby('Department')` creates the groups HR = {45000}, IT = {60000, 70000}, Sales = {50000, 55000}; `.mean()` returns a float Series sorted by the group key:\n\n```\nDepartment\nHR       45000.0\nIT       65000.0\nSales    52500.0\nName: Salary, dtype: float64\n```"
+        },
+        {
+          "label": "3",
+          "type": "numeric",
+          "text": "If we added the line `df['Bonus'] = df['Salary'].apply(lambda x: x * 0.1)`, what would be the value of the `'Bonus'` column for the row with `ID=2`?",
+          "numeric": [
+            {
+              "label": "Bonus for ID = 2",
+              "value": 6000
+            }
+          ],
+          "solution": "Row ID = 2 has `Salary = 60000`, so `Bonus = 60000 * 0.1 = 6000.0` (a float, because of the multiplication by 0.1)."
+        }
+      ],
+      "source": "ML4N Simulation A, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF gives 3 points for the whole exercise without a per-part split: points are split equally across the parts."
+    }
+  ]
+}

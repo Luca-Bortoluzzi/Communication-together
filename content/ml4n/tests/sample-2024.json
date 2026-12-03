@@ -1,0 +1,540 @@
+{
+  "id": "sample-2024",
+  "kind": "sample",
+  "title": "ML4N Sample Exam 2024",
+  "duration_min": 90,
+  "total_points": 31,
+  "source_pdf": "ML4N_exam_sample_2024.pdf",
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "A confusion matrix for a binary classification problem is a $2 \\times 2$ matrix.",
+              "answer": true,
+              "explanation": "With 2 classes the confusion matrix has one row per true class and one column per predicted class: TP, FN, FP, TN, i.e. $2 \\times 2$ (in general $K \\times K$ for $K$ classes)."
+            },
+            {
+              "text": "For a binary classification problem: True Positive + True Negative = False Positive + False Negative.",
+              "answer": false,
+              "explanation": "$TP + TN$ is the number of correct predictions and $FP + FN$ the number of errors; they are equal only by coincidence (accuracy = 50%). The identity that always holds is $TP + TN + FP + FN = N$."
+            },
+            {
+              "text": "The metric F-measure (also called F-Score) can assume the value 0.",
+              "answer": true,
+              "explanation": "$F_1 = \\frac{2PR}{P+R} = \\frac{2TP}{2TP + FP + FN}$. If the classifier has no true positives ($TP = 0$) while $FP + FN > 0$, then $F_1 = 0$."
+            },
+            {
+              "text": "For supervised learning, a hypothesis with a small loss on the training set and a large loss on the validation set might indicate overfitting.",
+              "answer": true,
+              "explanation": "This is the textbook symptom of overfitting: the hypothesis fits the training data well but does not generalise to unseen (validation) data."
+            },
+            {
+              "text": "The metric Precision can be defined for each class of the classification problem.",
+              "answer": true,
+              "explanation": "Precision of class $k$ = (samples correctly predicted as $k$) / (samples predicted as $k$), treating $k$ as the positive class (one-vs-rest). Per-class precisions are then averaged (macro/micro/weighted) for a global score."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "statistics"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "Outliers of a sample distribution might represent errors in measurements.",
+              "answer": true,
+              "explanation": "An outlier is a sample that differs markedly from the others: it may be a real rare event or an error (faulty sensor, wrong logging, typo)."
+            },
+            {
+              "text": "The mean of a Gaussian distribution might be an outlier of that distribution.",
+              "answer": false,
+              "explanation": "For a Gaussian the mean coincides with the median and the mode: it is the most likely and most central value, the opposite of an outlier (outliers lie in the tails, e.g. beyond $\\mu \\pm 3\\sigma$)."
+            },
+            {
+              "text": "Outliers of a sample distribution can be detected through a boxplot.",
+              "answer": true,
+              "explanation": "In a boxplot the whiskers usually extend to $1.5 \\cdot IQR$ beyond the quartiles; points outside the whiskers are drawn individually as outliers."
+            },
+            {
+              "text": "Outliers of a sample distribution can be detected through the GESD test.",
+              "answer": true,
+              "explanation": "The Generalized Extreme Studentized Deviate (GESD) test is a statistical test that iteratively detects one or more outliers in (approximately) normal data."
+            },
+            {
+              "text": "Outliers of a sample distribution can be detected through the k-Means clustering algorithm.",
+              "answer": true,
+              "explanation": "Clustering can be used for outlier detection: after k-Means, samples very far from their centroid (or forming tiny clusters) are flagged as outliers. k-Means is not designed for it and is itself sensitive to outliers, but it can be used for detection."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 2",
+      "solution_author": "ai",
+      "admin_notes": "Statement 5 is ambiguous: True follows the 'clustering-based outlier detection' idea (distance from centroid / tiny clusters). If the course states that only density-based methods (DBSCAN) detect outliers, the answer would be False. Please confirm."
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "true-false",
+        "clustering"
+      ],
+      "points": 3,
+      "text": "Which of the following statements are true? Write True or False alongside each sentence. The number of True answers ranges from 0 to 5.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "true_false",
+          "statements": [
+            {
+              "text": "k-Means final clusters depend on the initial condition of the algorithm (means or assignments).",
+              "answer": true,
+              "explanation": "k-Means converges to a **local** minimum of the within-cluster sum of squares; different initial centroids can lead to different final clusters (hence multiple restarts / k-means++)."
+            },
+            {
+              "text": "Gaussian Mixture Model is a soft clustering technique.",
+              "answer": true,
+              "explanation": "A GMM assigns to each sample a probability (responsibility) of belonging to each Gaussian component, i.e. a soft assignment."
+            },
+            {
+              "text": "The silhouette metric is not defined for DBSCAN clustering algorithm.",
+              "answer": false,
+              "explanation": "The silhouette only needs a hard partition and a distance, so it can be computed for the clusters found by DBSCAN (noise points must be handled, e.g. excluded or treated as their own group). It is defined independently of the algorithm."
+            },
+            {
+              "text": "k-Means uses gradient descent to obtain the clusters.",
+              "answer": false,
+              "explanation": "k-Means (Lloyd's algorithm) alternates two closed-form steps: assign each point to the nearest centroid, then recompute each centroid as the mean of its points. No gradient is computed."
+            },
+            {
+              "text": "k-Means is a technique to find the average of $k$ different samples.",
+              "answer": false,
+              "explanation": "k-Means partitions the dataset into $k$ clusters; each centroid is the mean of all the samples in its cluster, not the average of $k$ samples."
+            }
+          ],
+          "solution": "See the explanation under each statement."
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 3",
+      "solution_author": "ai",
+      "admin_notes": "Statement 3: False assumes 'not defined' means 'cannot be computed'. Silhouette is computable on DBSCAN output (noise points need special handling). Please confirm."
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "statistics"
+      ],
+      "points": 2,
+      "text": "Consider the following one-dimensional empirical samples from the same one-dimensional distribution:\n\n$$[11,\\ 2,\\ 5,\\ 6,\\ 7,\\ -1.5,\\ 5.5]$$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the sample mean of the empirical distribution.",
+          "numeric": [
+            {
+              "label": "Sample mean",
+              "value": 5
+            }
+          ],
+          "solution": "$$\\bar{x} = \\frac{11 + 2 + 5 + 6 + 7 - 1.5 + 5.5}{7} = \\frac{35}{7} = 5$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the sample variance of the empirical distribution.",
+          "numeric": [
+            {
+              "label": "Sample variance",
+              "value": 15.416667,
+              "accept": [
+                13.214286
+              ]
+            }
+          ],
+          "solution": "Deviations from the mean: $6, -3, 0, 1, 2, -6.5, 0.5$. Squares: $36, 9, 0, 1, 4, 42.25, 0.25$, sum $= 92.5$.\n\nSample (unbiased) variance, dividing by $n - 1 = 6$:\n\n$$s^2 = \\frac{92.5}{6} \\approx 15.417$$\n\n(Dividing by $n = 7$ gives the biased/population estimate $92.5 / 7 \\approx 13.214$. Both values checked with NumPy: `var(ddof=1)` and `var(ddof=0)`.)"
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 4",
+      "solution_author": "ai",
+      "admin_notes": "Part B uses the unbiased sample variance (n-1) = 15.4167; with 1/n it would be 13.2143 and the checker would reject it. Please confirm the convention used in the course. The PDF does not split the 2 points between the two bullets. Also accepted (accept): population variance with 1/n (13.214286)."
+    },
+    {
+      "id": "ex5",
+      "status": "draft",
+      "topics": [
+        "distance-similarity"
+      ],
+      "points": 2,
+      "text": "Consider the following two samples:\n\n- $a = [0, 2]$\n- $b = [2, 1]$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the Euclidean distance $d_E(a, b)$ between the two samples.",
+          "numeric": [
+            {
+              "label": "d_E(a, b)",
+              "value": 2.236068
+            }
+          ],
+          "solution": "$$d_E(a, b) = \\sqrt{(0-2)^2 + (2-1)^2} = \\sqrt{4 + 1} = \\sqrt{5} \\approx 2.236$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the Minkowski distance $d_M(a, b)$ with parameter $r = 1$ between the two samples.",
+          "numeric": [
+            {
+              "label": "d_M(a, b), r = 1",
+              "value": 3
+            }
+          ],
+          "solution": "With $r = 1$ the Minkowski distance is the Manhattan distance:\n\n$$d_M(a, b) = |0 - 2| + |2 - 1| = 2 + 1 = 3$$"
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 5",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 2 points between the two bullets."
+    },
+    {
+      "id": "ex6",
+      "status": "draft",
+      "topics": [
+        "models"
+      ],
+      "points": 2,
+      "text": "Make two examples of non-linear parametrized hypothesis space for 3 dimensions (number of features $n = 3$):\n\n$$h_1: \\mathbb{R}^3 \\to \\mathbb{R} \\qquad h_2: \\mathbb{R}^3 \\to \\mathbb{R}$$\n\nWrite down the two example parametrized models $h_1(\\mathbf{x})$ and $h_2(\\mathbf{x})$ and make the range for each parameter explicit.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "solution": "Any two hypothesis spaces that are non-linear in $\\mathbf{x} = (x_1, x_2, x_3)$ and whose parameters (and their ranges) are stated. Examples:\n\n1. **Polynomial (degree 2) model**:\n$$h_1(\\mathbf{x}) = w_1 x_1^2 + w_2 x_2^2 + w_3 x_3^2 + w_4 x_1 x_2 + w_0, \\qquad w_0, \\dots, w_4 \\in \\mathbb{R}$$\n\n2. **Single neuron with sigmoid activation** (logistic model):\n$$h_2(\\mathbf{x}) = \\frac{1}{1 + e^{-(w_1 x_1 + w_2 x_2 + w_3 x_3 + b)}}, \\qquad w_1, w_2, w_3, b \\in \\mathbb{R}$$\n\nOther valid examples: $h(\\mathbf{x}) = w_1 \\sin(x_1) + w_2 e^{x_2} + w_3 \\ln(1 + x_3^2)$ with $w_i \\in \\mathbb{R}$; a Gaussian RBF $h(\\mathbf{x}) = w\\, e^{-\\|\\mathbf{x} - \\mathbf{c}\\|^2 / (2\\sigma^2)}$ with $w \\in \\mathbb{R}$, $\\mathbf{c} \\in \\mathbb{R}^3$, $\\sigma > 0$. Each hypothesis space is the set of all maps obtained by letting the parameters vary in their stated ranges."
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 6",
+      "solution_author": "ai",
+      "admin_notes": "Free-answer exercise (student's own examples), so it is open. Primary topic 'models' (hypothesis spaces) is the closest available."
+    },
+    {
+      "id": "ex7",
+      "status": "draft",
+      "topics": [
+        "empirical-risk"
+      ],
+      "points": 4,
+      "text": "Consider the following 3 samples (training data):\n\n| Sample | $x_1$ | $x_2$ | Label $y$ |\n|:---:|---:|---:|---:|\n| a | 1 | -1 | 1 |\n| b | 0 | 1 | -8 |\n| c | -1 | 2 | 4 |\n\nConsider the following hypotheses:\n\n$$h_1(\\mathbf{x}) = x_1 + 2x_2 - 10 \\qquad h_2(\\mathbf{x}) = x_2^2$$",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Evaluate the empirical risk with hypothesis $h_1$ and $h_2$ with the **absolute error loss** (average over the 3 samples).",
+          "numeric": [
+            {
+              "label": "Empirical risk of h₁ (absolute error)",
+              "value": 7.666667,
+              "accept": [
+                23
+              ]
+            },
+            {
+              "label": "Empirical risk of h₂ (absolute error)",
+              "value": 3,
+              "accept": [
+                9
+              ]
+            }
+          ],
+          "solution": "Predictions:\n\n| Sample | $y$ | $h_1$ | $h_2$ |\n|:---:|---:|---:|---:|\n| a | 1 | $1 - 2 - 10 = -11$ | $(-1)^2 = 1$ |\n| b | -8 | $0 + 2 - 10 = -8$ | $1^2 = 1$ |\n| c | 4 | $-1 + 4 - 10 = -7$ | $2^2 = 4$ |\n\nAbsolute errors $|y - h|$:\n\n- $h_1$: $12, 0, 11$ → sum $23$, empirical risk $\\frac{23}{3} \\approx 7.667$\n- $h_2$: $0, 9, 0$ → sum $9$, empirical risk $\\frac{9}{3} = 3$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Evaluate the empirical risk with hypothesis $h_1$ and $h_2$ with the **0/1 loss** (average over the 3 samples).",
+          "numeric": [
+            {
+              "label": "Empirical risk of h₁ (0/1 loss)",
+              "value": 0.666667,
+              "accept": [
+                2
+              ]
+            },
+            {
+              "label": "Empirical risk of h₂ (0/1 loss)",
+              "value": 0.333333,
+              "accept": [
+                1
+              ]
+            }
+          ],
+          "solution": "0/1 loss: 1 if $h(\\mathbf{x}) \\ne y$, else 0.\n\n- $h_1$: $1, 0, 1$ (only b is exact) → empirical risk $\\frac{2}{3} \\approx 0.667$\n- $h_2$: $0, 1, 0$ (a and c are exact) → empirical risk $\\frac{1}{3} \\approx 0.333$"
+        },
+        {
+          "label": "C",
+          "type": "choice",
+          "text": "Which of the two hypotheses is better for ERM when considering these losses?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$h_1$"
+            },
+            {
+              "id": "b",
+              "text": "$h_2$"
+            },
+            {
+              "id": "c",
+              "text": "$h_1$ with one loss, $h_2$ with the other"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "ERM picks the hypothesis with the smallest empirical risk. $h_2$ has a lower risk with **both** losses ($3 < 7.667$ and $\\frac13 < \\frac23$), so **$h_2$** is better."
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 7",
+      "solution_author": "ai",
+      "admin_notes": "The PDF asks for the 'total empirical risk': values are given as the AVERAGE (course definition of empirical risk). If 'total' means the SUM, the answers are 23 and 9 (absolute) and 2 and 1 (0/1), which the numeric checker would reject. Please confirm. The original question is a single bullet list; it was split into A (absolute), B (0/1), C (comparison). The PDF does not split the 4 points. Also accepted (accept): total risk as a sum (23, 9 and 2, 1)."
+    },
+    {
+      "id": "ex8",
+      "status": "draft",
+      "topics": [
+        "models",
+        "distance-similarity",
+        "evaluation-metrics"
+      ],
+      "points": 3,
+      "text": "**Train data**\n\n| Feature 1 | Feature 2 | Feature 3 | Label |\n|---:|---:|---:|---:|\n| 0 | 1 | 0 | -1 |\n| -1 | 0 | 1 | 1 |\n| 4 | 1 | 1 | -1 |\n| 0 | 0.5 | 0 | 1 |\n\n**Test data**\n\n| Feature 1 | Feature 2 | Feature 3 | Label |\n|---:|---:|---:|---:|\n| -1 | 1 | 1 | 1 |\n| 3 | 1 | 0 | -1 |",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Given the training data, what would a 3-Nearest Neighbor (3-NN) classifier predict on the test data, using Manhattan distance (Minkowski distance with parameter $r = 1$) and majority voting?",
+          "numeric": [
+            {
+              "label": "Prediction for test sample 1 (-1, 1, 1)",
+              "value": 1,
+              "abs_tol": 0.01
+            },
+            {
+              "label": "Prediction for test sample 2 (3, 1, 0)",
+              "value": -1,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "Name the training samples $t_1 = (0, 1, 0)$ [-1], $t_2 = (-1, 0, 1)$ [1], $t_3 = (4, 1, 1)$ [-1], $t_4 = (0, 0.5, 0)$ [1].\n\n**Test sample 1** $(-1, 1, 1)$, Manhattan distances:\n\n- $t_1$: $1 + 0 + 1 = 2$\n- $t_2$: $0 + 1 + 0 = 1$\n- $t_3$: $5 + 0 + 0 = 5$\n- $t_4$: $1 + 0.5 + 1 = 2.5$\n\n3 nearest: $t_2$ (1), $t_1$ (-1), $t_4$ (1) → majority **1**.\n\n**Test sample 2** $(3, 1, 0)$:\n\n- $t_1$: $3 + 0 + 0 = 3$\n- $t_2$: $4 + 1 + 1 = 6$\n- $t_3$: $1 + 0 + 1 = 2$\n- $t_4$: $3 + 0.5 + 0 = 3.5$\n\n3 nearest: $t_3$ (-1), $t_1$ (-1), $t_4$ (1) → majority **-1**."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "What is the accuracy of the 3-NN on the test data? (as a fraction between 0 and 1)",
+          "numeric": [
+            {
+              "label": "Test accuracy",
+              "value": 1
+            }
+          ],
+          "solution": "Predictions $[1, -1]$, labels $[1, -1]$: both correct, accuracy $= \\frac{2}{2} = 1$ (100%)."
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 8",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the two questions. Distances and votes verified with NumPy. Part B expects a fraction (1), not 100."
+    },
+    {
+      "id": "ex9",
+      "status": "draft",
+      "topics": [
+        "neural-networks",
+        "gradient-descent"
+      ],
+      "points": 4,
+      "text": "The following neural network processes a 3-dimensional input and provides a single output. There is a single neuron and no activation function. The weights are $w_1 = 1$, $w_2 = -1$, $w_3 = 1$ and the bias is $\\mu = 1$.\n\nConsider the sample $\\mathbf{x} = [1, 2, 0]$ with label $y = 0$.\n\nGradient-descent update rule:\n\n$$\\underbrace{\\mathbf{w}^{(k+1)}}_{\\text{new guess}} = \\underbrace{\\mathbf{w}^{(k)}}_{\\text{current guess}} - \\underbrace{\\alpha^{(k)}}_{\\text{step size}}\\, \\mathbf{g}^{(k)} \\quad \\text{with } \\mathbf{g}^{(k)} \\approx \\nabla f\\big(\\mathbf{w}^{(k)}\\big)$$",
+      "images": [
+        {
+          "src": "img/sample-2024-ex9-neuron.png",
+          "alt": "Single neuron Σ with three inputs: x1 with weight W1=1, x2 with weight W2=-1, x3 with weight W3=1, plus a bias input μ=1 entering the neuron directly; one output arrow."
+        }
+      ],
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the output of the neural network $h(\\mathbf{x})$ for sample $\\mathbf{x}$.",
+          "numeric": [
+            {
+              "label": "h(x)",
+              "value": 0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "No activation, so the output is the weighted sum plus the bias:\n\n$$h(\\mathbf{x}) = w_1 x_1 + w_2 x_2 + w_3 x_3 + \\mu = 1\\cdot 1 + (-1)\\cdot 2 + 1 \\cdot 0 + 1 = 0$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Compute the squared error loss for sample $\\mathbf{x}$.",
+          "numeric": [
+            {
+              "label": "Squared error loss",
+              "value": 0,
+              "abs_tol": 0.01
+            }
+          ],
+          "solution": "$$L = (y - h(\\mathbf{x}))^2 = (0 - 0)^2 = 0$$\n\nThe prediction is already exact."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "Do a backward pass to update the weight $w_1$ (only this single weight) with a single step of standard stochastic gradient descent, with step size (learning rate) $0.1$. What is the new value of $w_1$?",
+          "numeric": [
+            {
+              "label": "∂L/∂w₁",
+              "value": 0,
+              "abs_tol": 0.01
+            },
+            {
+              "label": "New w₁",
+              "value": 1
+            }
+          ],
+          "solution": "Chain rule: $\\dfrac{\\partial L}{\\partial w_1} = \\dfrac{\\partial L}{\\partial h}\\,\\dfrac{\\partial h}{\\partial w_1} = -2\\,(y - h(\\mathbf{x}))\\, x_1 = -2 \\cdot (0 - 0) \\cdot 1 = 0$\n\n$$w_1^{(k+1)} = w_1^{(k)} - \\alpha\\, \\frac{\\partial L}{\\partial w_1} = 1 - 0.1 \\cdot 0 = 1$$\n\nThe loss is already 0 (minimum), so the gradient vanishes and $w_1$ does not change. (The same holds with the $\\frac12 (y-h)^2$ convention.)"
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 9",
+      "solution_author": "ai",
+      "admin_notes": "Interpretation: the node 'μ=1' in the figure is read as the bias term added to the sum (it has no weight label). With this reading h = 0, loss = 0 and w1 stays 1. If μ were ignored, h = -1, loss = 1, gradient = -2 and w1 = 1.2. Please confirm. Single-neuron diagram cropped from page 4; the GD update formula (an image in the PDF) was transcribed in LaTeX. The PDF typo 'acstep size' was corrected to 'step size'. The PDF does not split the 4 points."
+    },
+    {
+      "id": "ex10",
+      "status": "draft",
+      "topics": [
+        "numpy"
+      ],
+      "points": 3,
+      "text": "Consider the following snippet of Python code:\n\n```python\nimport numpy as np\na = np.linspace(0, 50, 100)\nb = np.ones((75,2))\nc = np.random.random((25,2))\nprint(a.shape, b.shape)\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "text": "What is the output of the code? There is only one correct answer.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`(100, 2), (75, 2)`"
+            },
+            {
+              "id": "b",
+              "text": "`(100, 2), (25, 2)`"
+            },
+            {
+              "id": "c",
+              "text": "`(100,), (75, 2)`"
+            },
+            {
+              "id": "d",
+              "text": "`(100,), (25, 2)`"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "`np.linspace(0, 50, 100)` returns a 1-D array of 100 evenly spaced values → shape `(100,)`. `np.ones((75, 2))` has shape `(75, 2)`. Printed: `(100,) (75, 2)`."
+        },
+        {
+          "label": "B",
+          "type": "choice",
+          "text": "The code continues as follows:\n\n```python\nd = np.concatenate([b,c], axis=0) * a.reshape(-1, 1)\ne = d.reshape(25, -1, 2)\nprint(e.shape)\n```\n\nWhat is the output of this second part of the code? There is only one correct answer.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`(25, -1, 2)`"
+            },
+            {
+              "id": "b",
+              "text": "`(25, 4, 2)`"
+            },
+            {
+              "id": "c",
+              "text": "`(25, 100, 2)`"
+            },
+            {
+              "id": "d",
+              "text": "`(75, 2)`"
+            },
+            {
+              "id": "e",
+              "text": "`(25, 2)`"
+            },
+            {
+              "id": "f",
+              "text": "An error occurs"
+            },
+            {
+              "id": "g",
+              "text": "None of the other answers is correct"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "- `np.concatenate([b, c], axis=0)` stacks the rows: `(75, 2)` + `(25, 2)` → `(100, 2)`.\n- `a.reshape(-1, 1)` → `(100, 1)`; broadcasting `(100, 2) * (100, 1)` → `d` has shape `(100, 2)` (200 elements).\n- `d.reshape(25, -1, 2)`: $-1$ is inferred as $200 / (25 \\cdot 2) = 4$ → **`(25, 4, 2)`**.\n\n(Verified by running the code.)"
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 10",
+      "solution_author": "ai",
+      "admin_notes": "The PDF does not split the 3 points between the two questions."
+    },
+    {
+      "id": "ex11",
+      "status": "draft",
+      "topics": [
+        "pandas"
+      ],
+      "points": 2,
+      "text": "Consider the following pandas DataFrame `df`:\n\n| | Age | Gender | Occupation |\n|---:|---:|:---:|:---|\n| 0 | 23 | M | student |\n| 1 | 27 | M | consultant |\n| 2 | 34 | F | manager |\n| 3 | 44 | F | manager |\n| 4 | 54 | M | manager |\n| 5 | 29 | M | freelancer |\n| 6 | 21 | F | student |\n\nWhat is the output of the following operation?\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\n   \"Age\": [23, 27, 34, 44, 54, 29, 21],\n   \"Gender\": [\"M\", \"M\", \"F\", \"F\", \"M\", \"M\", \"F\"],\n   \"Occupation\": [\"student\", \"consultant\", \"manager\", \"manager\", \"manager\", \"freelancer\", \"student\"]\n})\n\nprint(df.loc[df[\"Gender\"]==\"F\"].\n    groupby(\"Occupation\")['Age'].\n    mean())\n```\n\nAnswer format:\n\n- If an error occurs, write \"an error occurs at [LINE NUMBER]\".\n- If the answer is a DataFrame, use `|` to separate columns and newline to separate rows. Remember that the first column represents the index.\n- If the answer is a Series, use newline to separate rows and `|` to separate index and values. For example, for `pd.Series([1,2,3], index=['a','b','c'])`, write:\n\n```\na|1\nb|2\nc|3\n```",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "solution": "The result is a **Series** (indexed by `Occupation`, values = mean `Age`):\n\n```\nmanager|39.0\nstudent|21.0\n```\n\nSteps:\n\n1. `df.loc[df[\"Gender\"] == \"F\"]` keeps rows 2, 3, 6: (34, manager), (44, manager), (21, student).\n2. `.groupby(\"Occupation\")['Age']` groups them: manager → [34, 44], student → [21] (groups are sorted by key).\n3. `.mean()` → manager $= 39.0$, student $= 21.0$ (float, because `mean` returns floats).\n\nThe line breaks after the `.` are legal because they are inside the parentheses of `print(...)`. (Verified by running the code with pandas.)"
+        }
+      ],
+      "source": "ML4N Sample Exam 2024, Exercise 11",
+      "solution_author": "ai"
+    }
+  ]
+}
