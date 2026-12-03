@@ -1,0 +1,71 @@
+{
+  "id": "sim-5",
+  "kind": "practice",
+  "title": "IVPL Simulation 5 (unofficial)",
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "published",
+      "topics": [
+        "video"
+      ],
+      "points": 12,
+      "text": "**Video compression.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Why does video need to be compressed, and what kind of redundancy do video coders exploit beyond those of still images? Explain chroma subsampling.",
+          "solution": "- Uncompressed Full HD in 4:2:0 at 30 frames/s: $1920\\cdot1080\\cdot1.5$ bytes $\\approx 3.1$ MB per frame → about 93 MB/s ≈ **750 Mbit/s**, while a stream uses ≈ 5 Mbit/s: a compression ratio of about 150.\n- Besides **spatial** redundancy (exploited as in JPEG: transform, quantization, entropy coding), video has **temporal** redundancy: consecutive frames are almost identical, so a frame is predicted from previous (or future) ones and only the difference is coded.\n- **Chroma subsampling**: the eye is less sensitive to colour, so Cb and Cr are stored at lower resolution. 4:2:0 = Cb, Cr at half resolution in both directions (1.5 bytes/pixel instead of 3)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Describe motion estimation by block matching and motion compensation. What is the DFD?",
+          "solution": "- The current frame is divided into **macroblocks** (e.g. 16×16). For each block, **motion estimation** searches the reference frame within a window $\\pm S$ for the most similar block, measured by the **SAD**:\n$$\\mathrm{SAD}(d_y, d_x) = \\sum_{(m,n)\\in\\text{block}} |I_t(m,n) - I_{t-1}(m + d_y, n + d_x)|$$\nThe displacement with minimum SAD is the **motion vector** (MV).\n- **Motion compensation**: the block pointed to by the MV is the prediction; the residual **DFD** (displaced frame difference) = current block − prediction is coded like an image (DCT, quantization, entropy coding) together with the MV. A good MV makes the DFD small (often almost 0) → few bits; without compensation the plain frame difference contains the whole moving object.\n- Exhaustive search costs $(2S+1)^2$ candidates per block (289 for $S = 8$, each with 256 subtractions): encoding is expensive, decoding is cheap."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain I, P and B frames, the GOP and the difference between display and coding order. How does the encoder choose the coding mode of each macroblock?",
+          "solution": "- **I** frames are coded alone (like JPEG): expensive, depend on nothing. **P** frames are predicted from a previous I/P frame (MV + DFD). **B** frames are predicted from a previous and/or a following frame (can average both): the cheapest, and no other frame depends on them (they can be dropped: temporal scalability).\n- Macroblock modes in a P frame: **I-mode** (no prediction, e.g. new content), **P-mode** (MV + DFD), **SKIP** (copy the prediction, no DFD, almost 0 bits).\n- **GOP**: e.g. I B B P B B P … up to the next I. I frames are repeated for **random access** and **error resilience** (errors propagate through P/B frames until the next I).\n- Since B frames need a future P, the **coding order** differs from the **display order**: I0 B1 B2 P3 B4 B5 P6 is sent as I0 P3 B1 B2 P6 B4 B5.\n- **RDO**: for each macroblock choose the mode minimising $J = D + \\lambda R$ (distortion + λ × bits). Small λ (cheap bits) → low-distortion modes such as I; large λ → SKIP. Changing λ moves along the rate–distortion curve."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "published",
+      "topics": [
+        "vision-tasks"
+      ],
+      "points": 12,
+      "text": "**Inverse problems in imaging and denoising with neural networks.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the linear inverse problem model and give examples. Why are these problems ill-posed, and how were they solved traditionally?",
+          "solution": "- Model: $y = Ax + n$, with $x$ the original image (vectorised), $A$ the forward model (the damage), $n$ the noise and $y$ the observation.\n- Examples: $A = I$ **denoising**; $A = H$ (convolution) **deblurring**; $A = DB$ (blur + downsampling) **super-resolution**; $A = D$ (keep some pixels) **inpainting**; MRI.\n- **Ill-posed**: a solution may not exist (noise), may not be unique (many large images give the same small one) or may be very sensitive to small changes.\n- **Traditional approach**: add a prior on natural images and solve $\\hat x = \\arg\\min_x \\|y - Ax\\|_2^2 + \\lambda R(x)$: data fidelity + a regulariser such as **Total Variation** (few abrupt variations)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Explain how DnCNN performs denoising with residual learning and how it is trained. What happens if the noise level changes?",
+          "solution": "- Additive white Gaussian noise: $y = x + n$, $n_i \\sim \\mathcal{N}(0, \\sigma^2)$.\n- **Residual learning**: the CNN estimates the **noise** rather than the clean image: $\\hat n = f_\\theta(y)$, $\\hat x = y - f_\\theta(y)$, cost $\\|n - f_\\theta(y)\\|_2^2$ (or L1). Estimating a correction is easier and converges better (same idea as ResNet).\n- **Training**: a dataset of clean patches (e.g. 32×32: denoising is local); at every minibatch draw fresh noise, form $y = x + n$, minimise the cost. Quality is measured with PSNR $= 20\\log_{10}\\big(255/\\mathrm{RMSE}\\big)$ (e.g. BM3D 26.21 dB vs DnCNN 26.92 dB in the course example).\n- The noise model matters: trained at $\\sigma = 25$ and tested at $\\sigma = 50$ it works badly. **Blind training** draws a different $\\sigma \\in [10, 50]$ at each minibatch: slightly worse at each level, but robust. Real camera noise is more complex than AWGN."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How can a denoiser be trained without clean images? Describe Noise2Noise and blind-spot networks.",
+          "solution": "- **Noise2Noise**: with several noisy versions of the same scene, train with input one noisy version and **target another noisy version**: $C = \\sum \\|f_\\theta(y^{(i)}) - y^{(j)}\\|^2$. Since the noise has zero mean, the MSE learns the average of the targets, i.e. the clean image; with enough data it matches training on clean images.\n- **Blind-spot networks**: only one noisy image. Assumption: the noise of a pixel is independent of its neighbours, but the clean value can be predicted from them. The network predicts each pixel **without seeing it** (the pixel is excluded from its receptive field), and the cost is the MSE with the noisy image itself: it cannot copy the noise, so it outputs the clean estimate.\n- Implementation: 4 branches on the image rotated by 0°, 90°, −90°, 180°, each with a receptive field restricted to the half-plane above the pixel (shift the feature maps by one pixel), then undo the rotations and combine."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

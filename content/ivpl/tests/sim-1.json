@@ -1,0 +1,72 @@
+{
+  "id": "sim-1",
+  "kind": "practice",
+  "title": "IVPL Simulation 1 (unofficial)",
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "published",
+      "topics": [
+        "transform-coding",
+        "compression"
+      ],
+      "points": 12,
+      "text": "**The JPEG coding standard.** Describe the JPEG baseline encoder for a grayscale image.\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "List the stages of the encoder, in order, and say what each one does.",
+          "solution": "1. **Split into 8×8 blocks** (each block is coded independently).\n2. **Level shift**: subtract 128, so the values are centred on 0 (from −128 to 127).\n3. **2D DCT** of each block: 64 pixels → 64 coefficients. $F(0,0)$ is the **DC** coefficient ($= 8\\times$ the block mean with the orthonormal DCT); the other 63 are the **AC** coefficients.\n4. **Quantization**: $F_q(u,v) = \\mathrm{round}\\big(F(u,v)/Q(u,v)\\big)$. This is the only lossy step.\n5. **Zig-zag scan** of the 8×8 block, from low to high frequency.\n6. **DC**: differential coding (difference from the DC of the previous block). **AC**: run-length coding as pairs (RUNLENGTH, SIZE)(AMPLITUDE), with an **EOB** symbol when only zeros remain.\n7. **Huffman coding** of the symbols → bitstream."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Why does JPEG use the DCT and not the DFT? What are the two properties of the transform that make compression possible?",
+          "solution": "- The **DFT** implicitly repeats the block periodically: the last sample is glued to the first, creating an artificial **jump** at the border, i.e. high frequencies and many significant coefficients.\n- The **DCT** implicitly repeats the block **mirrored**: the extension is continuous, so the energy stays in few low-frequency coefficients. It is also **real** (no complex numbers) and close to the KLT, the optimal transform, for natural images. Result: better energy compaction and less visible blocking.\n\nTwo key properties:\n1. **Decorrelation**: neighbouring pixels are strongly correlated, the transform coefficients almost not.\n2. **Energy compaction / approximation**: most of the energy is in a few (low-frequency) coefficients, so the others can be quantized coarsely or set to zero with a small error."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain the role of the quantization matrix $Q$ and of the quality factor (QF). Which artifacts appear at low QF?",
+          "solution": "- $Q(u,v)$ is the **step size** for each coefficient: small in the top-left corner (low frequencies, which the eye sees well: kept precise) and large in the bottom-right (high frequencies: most of them become 0). Dividing by a large step and rounding is where the bits are saved: many zeros → long zero runs → few bits.\n- The **QF** (1–100) scales the standard matrix: $S = 5000/\\mathrm{QF}$ if QF < 50, $S = 200 - 2\\,\\mathrm{QF}$ otherwise, and $Q_\\text{new} \\approx Q \\cdot S/100$. QF = 50 gives the standard matrix, QF = 75 halves the steps, QF = 10 multiplies them by 5.\n- Lower QF → fewer bits (lower rate) but more distortion (lower PSNR): it moves along the rate–distortion curve.\n- **Artifacts at low QF**: **blocking** (each 8×8 block becomes almost only its DC: visible flat squares), **ringing** (oscillations near edges, because high-frequency coefficients were removed) and loss of fine detail/texture."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "published",
+      "topics": [
+        "nn-training"
+      ],
+      "points": 12,
+      "text": "**Training deep networks: backpropagation and the vanishing gradient.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Explain how backpropagation computes the gradient of the cost with respect to every weight, and how the gradient is then used (gradient descent).",
+          "solution": "- Training minimises a cost $C(w)$ with **gradient descent**: $w \\leftarrow w - \\eta\\,\\nabla_w C$, where $\\eta$ is the learning rate. Moving against the gradient lowers the cost (first-order Taylor: $\\Delta C \\approx -\\eta\\|\\nabla_w C\\|^2 \\le 0$ for small steps). In practice the gradient is estimated on a **minibatch** (SGD).\n- **Backpropagation** computes $\\partial C/\\partial w$ for all weights with the **chain rule**:\n  1. **Forward pass**: compute and store $h^{(l)} = W^{(l)} a^{(l-1)} + b^{(l)}$ and $a^{(l)} = \\sigma(h^{(l)})$ for every layer.\n  2. **Backward pass**, for $l = L$ down to 1: $\\delta^{(l)} = \\sigma'(h^{(l)}) \\odot \\partial C/\\partial a^{(l)}$ (at the output, $\\partial C/\\partial a^{(L)}$ comes from the cost, e.g. $2(a^{(L)}-y)$); then $\\partial C/\\partial W^{(l)} = \\delta^{(l)} (a^{(l-1)})^T$, $\\partial C/\\partial b^{(l)} = \\delta^{(l)}$, and the error passed back is $\\partial C/\\partial a^{(l-1)} = (W^{(l)})^T \\delta^{(l)}$.\n- Each layer reuses the result of the layer after it, so the cost of the backward pass is comparable to that of the forward pass. Frameworks do it automatically (automatic differentiation on the computational graph)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "What is the vanishing (or exploding) gradient problem? Explain the role of the activation function and of the weight initialization.",
+          "solution": "- The gradient of an early layer is a **product of many factors**, one per layer ($\\sigma'(h)$ and the weights). If the factors are mostly $< 1$ the product goes to 0 (**vanishing**: e.g. $0.25^{20} \\approx 10^{-12}$, the first layers stop learning); if they are $> 1$ it blows up (**exploding**).\n- **Activation**: the sigmoid has $\\sigma'(h) = \\sigma(h)(1-\\sigma(h)) \\le 0.25$ and saturates ($\\sigma' \\approx 0$) for large $|h|$, so every layer divides the gradient by at least 4. **ReLU** / Leaky ReLU have derivative exactly 1 for $h > 0$ and do not saturate.\n- **Initialization**: all-zero weights never break the symmetry (all neurons stay equal). Random weights $\\mathcal{N}(0,\\sigma^2)$ need the right variance so that the norm of activations (forward) and of gradients (backward) is preserved: $\\sigma^2 = 1/F_\\text{out}$ and $\\sigma^2 = 1/F_\\text{in}$ respectively (preserving the variance of each neuron instead gives the swapped values, as in most textbooks). **Glorot (Xavier)** compromise: $\\sigma^2 = 2/(F_\\text{in}+F_\\text{out})$. With $\\sigma^2 = 1$ and 256 neurons the norm grows by $\\sqrt{256}$ per layer and explodes."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How do Batch Normalization and skip connections (ResNet) help to train deep networks?",
+          "solution": "- **Batch Normalization**: after a layer, each feature is normalised with the minibatch mean and standard deviation, then rescaled with learned $\\gamma, \\beta$: $z = \\gamma \\odot (h - \\mu)/\\sigma + \\beta$. It keeps activations, and therefore many derivatives, on a standard scale → faster and more stable training, less sensitivity to initialization. At test time, moving averages of $\\mu,\\sigma$ collected during training are used.\n- **Skip connections**: a residual block computes $y = x + \\mathcal{F}(x)$, so it only has to learn a correction. By the chain rule $\\partial L/\\partial x = \\partial L/\\partial y + \\partial L/\\partial y\\,\\partial\\mathcal{F}/\\partial x$: the first term reaches earlier layers **without being multiplied** by anything, so the gradient cannot vanish along the identity path. This made networks with hundreds of layers trainable (ResNet-50, 101, …)."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

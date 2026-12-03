@@ -1,0 +1,71 @@
+{
+  "id": "sim-3",
+  "kind": "practice",
+  "title": "IVPL Simulation 3 (unofficial)",
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "published",
+      "topics": [
+        "compression"
+      ],
+      "points": 12,
+      "text": "**Information theory and lossless coding.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Define the information of a symbol and the entropy of a source. What does the lossless source coding theorem state?",
+          "solution": "- Source $X$ with symbols $x_i$ of probability $p_i$. **Information** of a symbol: $I(x_i) = \\log_2(1/p_i)$ bits: rare symbols carry a lot of information, a certain symbol ($p=1$) carries none.\n- **Entropy**: $H(X) = \\sum_i p_i \\log_2(1/p_i)$ bits/symbol, the average information. $0 \\le H \\le \\log_2 M$: 0 if only one symbol occurs, $\\log_2 M$ if all $M$ symbols are equally likely (nothing is predictable).\n- **Source coding theorem (Shannon)**: the source can be coded losslessly with $H(X) + \\varepsilon$ bits/symbol on average, with $\\varepsilon$ as small as desired (by coding blocks of symbols), and **never with fewer than $H(X)$**."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Build the Huffman code for a source with probabilities $\\{a: 0.4,\\ b: 0.2,\\ c: 0.2,\\ d: 0.1,\\ e: 0.1\\}$. Compute the average length and compare it with the entropy.",
+          "solution": "Rule: repeatedly merge the **two least probable** nodes, with probability equal to the sum, and give 0/1 to the two branches.\n1. $d + e = 0.2$.\n2. $c + (de) = 0.4$ (tie with $b$; any choice gives an optimal code).\n3. $b + (cde) = 0.6$.\n4. $a + (bcde) = 1$: the root.\n\nOne resulting code: $a = 1$, $b = 01$, $c = 000$, $d = 0010$, $e = 0011$ (prefix-free).\n\nAverage length: $\\bar l = 0.4\\cdot1 + 0.2\\cdot2 + 0.2\\cdot3 + 0.1\\cdot4 + 0.1\\cdot4 = 2.2$ bits/symbol.\n\nEntropy: $H = 0.4\\log_2 2.5 + 2\\cdot0.2\\log_2 5 + 2\\cdot0.1\\log_2 10 = 0.529 + 0.929 + 0.664 = 2.122$ bits.\n\nSo $H \\le \\bar l < H + 1$: only 0.08 bit above the minimum, against 3 bits for a fixed-length code (5 symbols do not fit in 2 bits)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why must codes be prefix-free? When does Huffman coding perform badly, and how do run-length or predictive coding help?",
+          "solution": "- The codewords arrive concatenated with no separator. In a **prefix-free** code no codeword is the beginning of another, so the decoder can read bit by bit and recognise each symbol as soon as it is complete (codes are the leaves of a binary tree). With $a = 0$, $b = 01$, reading \"0\" would be ambiguous.\n- Huffman spends **at least 1 bit per symbol**, so it is inefficient when one symbol dominates: $p = \\{0.8, 0.18, 0.02\\}$ gives $\\bar l = 1.2$ bits while $H = 0.82$. Remedies: code **groups** of symbols together, or change the model.\n- **Run-length coding**: send \"how many times in a row\" instead of the repeated symbol (e.g. long runs of zeros after quantization, as in JPEG).\n- **Predictive (differential) coding**: send differences from the previous value, $e_n = x_n - x_{n-1}$; for slowly varying data they are small and frequent, so they need fewer bits. Both are **modelling** stages that make the data more predictable before the entropy coder."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "published",
+      "topics": [
+        "nn-training"
+      ],
+      "points": 12,
+      "text": "**Overfitting and how to fight it.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What is overfitting? How do you detect it, and why are data split into training, validation and test sets?",
+          "solution": "- **Overfitting**: the model memorises the training examples, noise included, instead of learning the general rule. Example: a degree-11 polynomial through 12 noisy points passes through all of them but oscillates wildly between them. The opposite, a model too simple to follow the data, is **underfitting**.\n- **Symptom**: very good performance on training data, much worse on new data (validation/test).\n- **Split** (e.g. 60/20/20): **training** to learn the weights; **validation** to compare design choices (hyperparameters: number of layers, learning rate…) and to watch generalisation; **test** only once, for the final grade. Choosing the model on the test set would make it a disguised validation set and the final number too optimistic. Normalisation statistics are computed on the training set only."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Explain early stopping, data augmentation and L2/L1 regularization.",
+          "solution": "- **Early stopping**: monitor the validation error during training and stop when it stops decreasing or starts rising (the training error keeps decreasing while the network memorises).\n- **More data / data augmentation**: create new examples by flipping, small rotations, crops, brightness/contrast changes, noise. They must not change the label (turning a \"6\" upside down makes a \"9\").\n- **Regularization**: add a penalty on large weights, which make the model too sensitive to small input changes: $C = C_0 + \\lambda R$.\n  - **L2**: $R = \\sum w^2$, update $w \\leftarrow w - \\eta(\\partial C_0/\\partial w + 2\\lambda w)$: every step pulls weights towards 0 (weight decay) → small weights.\n  - **L1**: $R = \\sum |w|$, update with $\\lambda\\,\\mathrm{sign}(w)$ → **sparse** weights (many exactly 0)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain dropout, including what changes between training and test time.",
+          "solution": "- At every training iteration, a random fraction $p$ of the neurons of a layer is **switched off** (output 0).\n- Each neuron must be useful on its own, not relying on specific others (less co-adaptation), and every iteration trains a different thinned network: the result behaves like an **average of many networks**.\n- **Scale correction**: at test time all neurons are on, so the input of the next layer would be about $1/(1-p)$ times larger than in training. Either multiply the weights by $1-p$ at test time, or (**inverted dropout**, used in practice) multiply the surviving outputs by $1/(1-p)$ during training and change nothing at test time. With $p = 0.5$ the factor is 2."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

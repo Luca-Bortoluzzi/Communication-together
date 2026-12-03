@@ -1,0 +1,468 @@
+{
+  "id": "question-list-a",
+  "kind": "sample",
+  "title": "CS official question list: items 1–15 (Exam A and B)",
+  "duration_min": 90,
+  "total_points": 150,
+  "source_pdf": "cs-question-list-2025-2026.pdf",
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "published",
+      "topics": [
+        "arq-crc"
+      ],
+      "points": 10,
+      "text": "Write the expressions for $P(\\text{Cor}, i)$, $P(\\text{UE}, i)$ and $P(\\text{Rej}, i)$ (probabilities of correct reception, undetected error and rejection) after a total of $i$ transmissions. What are the main trade-offs when increasing $i$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the expressions for $P(\\text{Cor}, i)$, $P(\\text{UE}, i)$ and $P(\\text{Rej}, i)$ after a total of $i$ transmissions.",
+          "solution": "**Setting (assumed).** A codeword of $n$ bits protected by an error-detecting code (e.g. a CRC) is sent over a binary symmetric channel with bit error probability $p$. When the receiver detects an error it asks for a retransmission; at most $i$ transmissions are allowed in total. Transmissions are independent.\n\n**One transmission** has three disjoint outcomes:\n- correct reception (no bit errors): $P_C = (1-p)^n$;\n- undetected error (the error vector is itself a nonzero codeword, so the syndrome is zero): $P_{UE} = \\sum_{w=d_{min}}^{n} A_w\\, p^w (1-p)^{n-w}$, with $A_w$ the number of codewords of weight $w$;\n- detected error, i.e. retransmission request: $P_D = 1 - P_C - P_{UE}$.\n\n**After a total of $i$ transmissions.** The codeword is accepted correctly at attempt $j \\le i$ if the first $j-1$ attempts were detected errors and attempt $j$ is correct:\n\n$$P(\\text{Cor}, i) = \\sum_{j=1}^{i} P_D^{\\,j-1} P_C = P_C\\,\\frac{1-P_D^{\\,i}}{1-P_D}$$\n\nIn the same way, an undetected error is accepted at attempt $j$:\n\n$$P(\\text{UE}, i) = \\sum_{j=1}^{i} P_D^{\\,j-1} P_{UE} = P_{UE}\\,\\frac{1-P_D^{\\,i}}{1-P_D}$$\n\nThe codeword is rejected (discarded) only if all $i$ attempts are detected errors:\n\n$$P(\\text{Rej}, i) = P_D^{\\,i}$$\n\n**Check:** $P(\\text{Cor},i)+P(\\text{UE},i) = (P_C+P_{UE})\\frac{1-P_D^i}{1-P_D} = 1-P_D^i$ because $P_C + P_{UE} = 1-P_D$; adding $P(\\text{Rej},i)$ gives 1.\n\n**Special cases.** $i=1$ (pure error detection): $P_C$, $P_{UE}$, $P_D$. For $i\\to\\infty$: $P(\\text{Cor},\\infty) = \\frac{P_C}{P_C+P_{UE}}$, $P(\\text{UE},\\infty)=\\frac{P_{UE}}{P_C+P_{UE}}$, $P(\\text{Rej},\\infty)=0$.\n\n**Average number of transmissions:** $\\bar N = \\sum_{j=0}^{i-1} P(N>j) = \\sum_{j=0}^{i-1} P_D^{\\,j} = \\frac{1-P_D^{\\,i}}{1-P_D}$."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "What are the main trade-offs when increasing $i$?",
+          "solution": "- **Rejection falls exponentially:** $P(\\text{Rej},i) = P_D^{\\,i}$, so fewer frames are lost.\n- **Correct reception grows**, towards $P_C/(1-P_D)$.\n- **Undetected errors grow too:** $P(\\text{UE},i)$ increases towards $P_{UE}/(1-P_D)$, because every retransmission is a new chance for an undetected error. The ratio $P(\\text{UE},i)/P(\\text{Cor},i) = P_{UE}/P_C$ does not depend on $i$: retransmissions **cannot** improve the residual (undetected) error rate. Only the code can (more redundancy $n-k$, larger $d_{min}$, smaller $A_w$), and that costs rate.\n- **Costs of a larger $i$:** longer and more variable delay (each retry costs a round-trip time plus timeouts), lower throughput (the average number of transmissions $\\bar N$ grows, efficiency $\\approx \\frac{k/n}{\\bar N}$), larger transmitter buffers (frames are stored until acknowledged), more energy, and more use of the feedback channel.\n\n**Trade-off:** reliability (fewer rejected frames) against latency, throughput, memory and energy. Delay-sensitive traffic (voice, video, control) uses a small $i$; file transfer can use a large $i$."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 1",
+      "solution_author": "ai",
+      "admin_notes": "No course notes in the repo: the per-transmission notation ($P_C$, $P_{UE}$, $P_D$) and the reading of \"after a total of i transmissions\" as \"with at most i transmissions\" (cumulative) are the standard textbook ones. If the course means \"exactly at the i-th transmission\", the term is $P_D^{i-1}P_C$. Confidence: medium."
+    },
+    {
+      "id": "q2",
+      "status": "published",
+      "topics": [
+        "arq-crc"
+      ],
+      "points": 10,
+      "text": "A CRC is built using the generator polynomial $g(D) = (D+1)\\,g_1(D)$, where $g_1(D)$ is primitive. What is the maximum value of $k$ such that all error vectors with Hamming weight $\\le 3$ are guaranteed to be detected, if the degree of $g_1$ is $X$ (an integer given in the final exam)?\n\n**Example data (the real exam uses a different value):** $X = 4$, for example $g_1(D) = 1 + D + D^4$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Maximum number of information bits $k$ for $X = 4$.",
+          "numeric": [
+            {
+              "label": "k_max",
+              "value": 10,
+              "unit": "bits"
+            }
+          ],
+          "solution": "**Degree of the CRC.** $\\deg g = X + 1$, so the CRC adds $n-k = X+1$ redundancy bits. An error vector $e(D)$ goes undetected if and only if $g(D)$ divides $e(D)$.\n\n**Weight 1**, $e(D) = D^i$: $g$ has at least two terms (including the constant term 1), so it never divides $D^i$. Always detected.\n\n**Weight 3 (and every odd weight):** if $g \\mid e$ then $(D+1) \\mid e$, i.e. $e(1) = 0$, which means $e$ has an even number of ones. So every odd-weight error is detected, for any length $n$. This is the role of the factor $(D+1)$.\n\n**Weight 2**, $e(D) = D^i(1 + D^j)$ with $1 \\le j \\le n-1$: since $g_1$ has no factor $D$, $g \\mid e$ requires $g_1(D) \\mid 1 + D^j$. A primitive polynomial of degree $X$ has order (period) $2^X - 1$: the smallest $j$ with $g_1 \\mid 1 + D^j$ is $j = 2^X - 1$ (and $(D+1)$ divides $1+D^j$ for any $j$). So every weight-2 error is detected if and only if $n - 1 < 2^X - 1$, i.e.\n\n$$n \\le 2^X - 1 .$$\n\n**Result:**\n$$k_{max} = n_{max} - (X+1) = 2^X - 1 - X - 1 = 2^X - X - 2$$\n\n**Example $X = 4$:** $n_{max} = 15$, $k_{max} = 15 - 5 = \\mathbf{10}$, with $g(D) = (1+D)(1+D+D^4) = 1 + D^2 + D^4 + D^5$.\n\nChecked by brute force: with $n = 15$, all $15 + 105 + 455 = 575$ error vectors of weight 1, 2 or 3 leave a nonzero remainder; with $n = 16$ the weight-2 vector $1 + D^{15}$ is divisible by $g$ and goes undetected.\n\nOther values: $X=3 \\Rightarrow k=3$; $X=5 \\Rightarrow k=25$; $X=6 \\Rightarrow k=56$; $X=7 \\Rightarrow k=119$.\n\n(The resulting code is the even-weight subcode of the $(2^X-1,\\,2^X-1-X)$ Hamming code, with $d_{min} = 4$.)"
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 2",
+      "solution_author": "ai",
+      "admin_notes": "X = 4 is an invented example value (the list leaves X to the exam). The result $k_{max} = 2^X - X - 2$ was verified by brute force for X = 3, 4, 5. Numeric field: k_max = 10. Confidence: high."
+    },
+    {
+      "id": "q3",
+      "status": "published",
+      "topics": [
+        "linear-codes"
+      ],
+      "points": 10,
+      "text": "Explain the difference between: (1) minimum-distance decoding, (2) syndrome decoding and (3) bounded-distance decoding. For a linear code $C(n, k, t)$, rank methods (1)–(3) in terms of performance and in terms of decoding complexity. If any of the methods is not feasible for the given code parameters, this should be stated explicitly.\n\n**Example data (the real exam uses different values):** $C(63, 36, 5)$, i.e. $n = 63$, $k = 36$, $t = 5$ (a BCH code).",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Explain the difference between minimum-distance, syndrome and bounded-distance decoding.",
+          "solution": "The received word is $\\mathbf r = \\mathbf c + \\mathbf e$ (binary symmetric channel).\n\n**(1) Minimum-distance (MD) decoding.** Compare $\\mathbf r$ with **all $2^k$ codewords** and choose $\\hat{\\mathbf c} = \\arg\\min_{\\mathbf c\\in C} d_H(\\mathbf r, \\mathbf c)$. On a BSC with $p < 1/2$ and equiprobable codewords this is the maximum-likelihood decoder: it minimises the word error probability. It is a *complete* decoder: it always outputs a codeword. Cost: $2^k$ distance computations of $n$ bits per received word, and storage of $2^k$ codewords.\n\n**(2) Syndrome decoding.** Compute $\\mathbf s = \\mathbf r H^T = \\mathbf e H^T$ ($n-k$ bits): the syndrome depends only on the error. A table with **$2^{n-k}$ entries** maps every syndrome (coset) to its *coset leader*, the minimum-weight error vector with that syndrome; then $\\hat{\\mathbf c} = \\mathbf r + \\hat{\\mathbf e}$. It gives the same decisions as MD decoding (it is still a complete ML decoder, ties broken arbitrarily), but costs one product $\\mathbf r H^T$ plus a look-up in a table of $2^{n-k}$ entries (memory about $n\\,2^{n-k}$ bits). Building the table requires finding all coset leaders.\n\n**(3) Bounded-distance decoding (BDD).** Correct **only** error vectors of weight $\\le t$. The table holds only their syndromes, $\\sum_{i=0}^{t}\\binom{n}{i}$ entries, all distinct (see item 5). If $\\mathbf s$ is in the table, correct; if it is not, declare a *decoding failure* (error detected but not corrected, e.g. ask for a retransmission). It is an incomplete decoder: it gives up on the cosets whose leader has weight $> t$, which MD and syndrome decoding would still try (and sometimes correctly) decode. For algebraic codes (BCH, Reed–Solomon) BDD is done algebraically (Berlekamp–Massey, Euclid) with polynomial complexity and no table at all.\n\n**Ranking.**\n- **Performance** (probability of correct decoding): $(1) = (2) \\ge (3)$. BDD corrects fewer patterns, but it turns some miscorrections into detected failures, so its *undetected* error probability is lower.\n- **Complexity:** BDD always needs a smaller table than syndrome decoding, since $\\sum_{i\\le t}\\binom{n}{i} \\le 2^{n-k}$ (Hamming bound). Against MD it is not automatic: for low-rate codes $2^k$ can be smaller (repetition code $C(7,1,3)$: 2 codewords against 64 BDD entries), unless BDD is done algebraically (BCH/RS codes, polynomial cost). Between (1) and (2) it depends on the rate: $2^k$ against $2^{n-k}$. For $k < n-k$ (rate $< 1/2$) MD can be cheaper; for high-rate codes syndrome decoding is much cheaper."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Rank the three methods for the given code and state which ones are not feasible.",
+          "solution": "For $C(63, 36, 5)$ (computed with Python):\n\n| Method | Size of the search / table | Feasible? |\n|---|---|---|\n| (1) Minimum distance | $2^{k} = 2^{36} \\approx 6.9\\cdot 10^{10}$ codewords per received word | **No**: about $7\\cdot10^{10}$ comparisons of 63 bits per decoded word |\n| (2) Syndrome | $2^{n-k} = 2^{27} \\approx 1.34\\cdot10^{8}$ coset leaders | **Not practical**: about 1 GB of table, and finding all coset leaders (many of weight $> 5$) is a huge search |\n| (3) Bounded distance | $\\sum_{i=0}^{5}\\binom{63}{i} = 1+63+1953+39711+595665+7028847 = 7\\,666\\,240$ syndromes | **Yes** (about $7.7\\cdot10^6$ entries), and even simpler with algebraic BCH decoding |\n\n- **Performance:** $(1) = (2) > (3)$.\n- **Complexity:** $(3) < (2) < (1)$.\n- **Conclusion:** for this code only bounded-distance decoding can actually be used.\n\n**Comparison with a short code**, e.g. $C(15, 7, 2)$: $2^7 = 128$ codewords, $2^8 = 256$ syndromes, $1 + 15 + 105 = 121$ BDD entries. All three are feasible, with complexity BDD (121) < MD (128) < syndrome (256): here MD beats syndrome decoding because $k < n-k$."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 3",
+      "solution_author": "ai",
+      "admin_notes": "C(63,36,5) is an invented example (the list leaves n, k, t to the exam). Calling syndrome decoding with 2^27 entries \"not practical\" is a judgement call: check how strict the course is about feasibility (the professor may use a fixed threshold). Confidence: medium-high."
+    },
+    {
+      "id": "q4",
+      "status": "published",
+      "topics": [
+        "linear-codes"
+      ],
+      "points": 10,
+      "text": "This is the generator matrix $G$ of a linear code $C(6,3)$ (the matrix will be provided in the final exam).\n\n**Example data (the real exam uses a different matrix):**\n$$G = \\begin{bmatrix}1&0&0&1&1&0\\\\0&1&0&0&1&1\\\\0&0&1&1&0&1\\end{bmatrix}$$\n\n- Determine the error-correction capability $t$.\n- Compute the syndromes of all error vectors with Hamming weight $\\le t$.\n- For the information vector $(111)$, compute the corresponding codeword.\n- Add a single-bit error (an error vector of weight 1) to the codeword.\n- Apply bounded-distance decoding to detect and correct the error, showing the main steps.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Determine the error-correction capability $t$.",
+          "numeric": [
+            {
+              "label": "t",
+              "value": 1
+            }
+          ],
+          "solution": "$G = [I_3 \\mid P]$ is systematic with $P = \\begin{bmatrix}1&1&0\\\\0&1&1\\\\1&0&1\\end{bmatrix}$.\n\nAll $2^3 = 8$ codewords $\\mathbf c = \\mathbf u G$:\n\n| $\\mathbf u$ | $\\mathbf c$ | weight |\n|---|---|---|\n| 000 | 000000 | 0 |\n| 001 | 001101 | 3 |\n| 010 | 010011 | 3 |\n| 011 | 011110 | 4 |\n| 100 | 100110 | 3 |\n| 101 | 101011 | 4 |\n| 110 | 110101 | 4 |\n| 111 | 111000 | 3 |\n\nFor a linear code $d_{min}$ is the minimum nonzero weight: $d_{min} = 3$ (weight distribution $A_0 = 1$, $A_3 = 4$, $A_4 = 3$). Then\n\n$$t = \\left\\lfloor \\frac{d_{min}-1}{2} \\right\\rfloor = \\left\\lfloor \\frac{2}{2}\\right\\rfloor = \\mathbf{1}.$$\n\n(Same result from $H$: no zero column and no two equal columns give $d \\ge 3$; columns 1, 4, 5 add up to zero, so $d = 3$.)"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Compute the syndromes of all error vectors with Hamming weight $\\le t$.",
+          "solution": "Parity-check matrix for $G = [I_3 \\mid P]$: $H = [P^T \\mid I_3]$,\n\n$$H = \\begin{bmatrix}1&0&1&1&0&0\\\\1&1&0&0&1&0\\\\0&1&1&0&0&1\\end{bmatrix}$$\n\nCheck: $G H^T = P + P = 0$.\n\nThe syndrome is $\\mathbf s = \\mathbf e H^T$. For a single error in position $j$ it is the $j$-th column of $H$:\n\n| $\\mathbf e$ | $\\mathbf s = \\mathbf e H^T$ |\n|---|---|\n| 000000 | 000 |\n| 100000 | 110 |\n| 010000 | 011 |\n| 001000 | 101 |\n| 000100 | 100 |\n| 000010 | 010 |\n| 000001 | 001 |\n\nAll 7 syndromes are distinct, as guaranteed for weight $\\le t$ (item 5). The eighth syndrome, $111$, belongs to no error of weight $\\le 1$: it is the syndrome of three weight-2 vectors (100001, 010100, 001010)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "For the information vector $(111)$, compute the corresponding codeword.",
+          "solution": "$\\mathbf c = (111)\\,G$ = sum of the three rows of $G$:\n\n$$100110 + 010011 + 001101 = \\mathbf{111000}$$\n\nCheck: $\\mathbf c H^T$ = column 1 + column 2 + column 3 of $H$ = $110 + 011 + 101 = 000$. ✓"
+        },
+        {
+          "label": "D",
+          "type": "open",
+          "text": "Add a single-bit error to the codeword.",
+          "solution": "Any position is fine. Example: error in bit 2, $\\mathbf e = 010000$:\n\n$$\\mathbf r = \\mathbf c + \\mathbf e = 111000 + 010000 = 101000$$\n\n(Other choices are equally correct; the table in part E covers all six positions.)"
+        },
+        {
+          "label": "E",
+          "type": "open",
+          "text": "Apply bounded-distance decoding to detect and correct the error, showing the main steps.",
+          "solution": "1. **Syndrome:** $\\mathbf s = \\mathbf r H^T$. $\\mathbf r = 101000$ has ones in positions 1 and 3, so $\\mathbf s$ = column 1 + column 3 = $110 + 101 = 011$.\n2. **Detection:** $\\mathbf s \\ne 000$, so an error is detected.\n3. **Look-up:** in the table of part B (syndromes of the errors of weight $\\le t = 1$), $011 \\leftrightarrow \\hat{\\mathbf e} = 010000$. If the syndrome were not in the table (here only $111$), BDD would declare a decoding failure (error detected, not corrected).\n4. **Correction:** $\\hat{\\mathbf c} = \\mathbf r + \\hat{\\mathbf e} = 101000 + 010000 = 111000$.\n5. **Information:** the code is systematic, so $\\hat{\\mathbf u}$ = first three bits = $111$. ✓\n\nFor every single-error position:\n\n| error position | $\\mathbf r$ | $\\mathbf s$ | $\\hat{\\mathbf e}$ | $\\hat{\\mathbf c}$ |\n|---|---|---|---|---|\n| 1 | 011000 | 110 | 100000 | 111000 |\n| 2 | 101000 | 011 | 010000 | 111000 |\n| 3 | 110000 | 101 | 001000 | 111000 |\n| 4 | 111100 | 100 | 000100 | 111000 |\n| 5 | 111010 | 010 | 000010 | 111000 |\n| 6 | 111001 | 001 | 000001 | 111000 |"
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 4",
+      "solution_author": "ai",
+      "admin_notes": "G is an invented example (a standard systematic C(6,3) with d_min = 3); all tables computed with Python. Part D is a free choice, hence open; part A is numeric (t = 1). Confidence: high."
+    },
+    {
+      "id": "q5",
+      "status": "published",
+      "topics": [
+        "linear-codes"
+      ],
+      "points": 10,
+      "text": "Prove that all error vectors with Hamming weight $\\le t$ have different syndromes.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "solution": "**Facts used.**\n- $\\mathbf x H^T = \\mathbf 0 \\iff \\mathbf x \\in C$ ($H$ is a parity-check matrix of $C$).\n- For a linear code $d_{min}$ is the minimum weight of a nonzero codeword, and $t = \\lfloor (d_{min}-1)/2 \\rfloor$, so $2t \\le d_{min} - 1 < d_{min}$.\n- $w(\\mathbf a + \\mathbf b) \\le w(\\mathbf a) + w(\\mathbf b)$: the ones of $\\mathbf a + \\mathbf b$ are in positions where $\\mathbf a$ or $\\mathbf b$ has a one.\n\n**Proof (by contradiction).** Let $\\mathbf e_1 \\ne \\mathbf e_2$ with $w(\\mathbf e_1) \\le t$ and $w(\\mathbf e_2) \\le t$, and suppose they have the same syndrome:\n\n$$\\mathbf e_1 H^T = \\mathbf e_2 H^T \\;\\Rightarrow\\; (\\mathbf e_1 + \\mathbf e_2) H^T = \\mathbf 0 \\;\\Rightarrow\\; \\mathbf e_1 + \\mathbf e_2 \\in C .$$\n\nSince $\\mathbf e_1 \\ne \\mathbf e_2$, the codeword $\\mathbf e_1 + \\mathbf e_2$ is nonzero, so\n\n$$w(\\mathbf e_1 + \\mathbf e_2) \\ge d_{min} \\ge 2t + 1 .$$\n\nBut\n$$w(\\mathbf e_1 + \\mathbf e_2) \\le w(\\mathbf e_1) + w(\\mathbf e_2) \\le 2t ,$$\n\na contradiction. So distinct error vectors of weight $\\le t$ always have distinct syndromes. $\\blacksquare$\n\n**Consequences.**\n- Syndrome / bounded-distance decoding can identify every error of weight $\\le t$ from its syndrome alone.\n- There must be at least as many syndromes as such errors: $2^{n-k} \\ge \\sum_{i=0}^{t}\\binom{n}{i}$ (Hamming bound)."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 5",
+      "solution_author": "ai",
+      "admin_notes": "Standard proof. Confidence: high."
+    },
+    {
+      "id": "q6",
+      "status": "published",
+      "topics": [
+        "sequences"
+      ],
+      "points": 10,
+      "text": "Present (no proof) the main properties of m-sequences in terms of the number of zeros and ones, run distribution and autocorrelation function. Compare these properties with those of ideal binary random sequences.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Main properties of m-sequences (number of zeros and ones, runs, autocorrelation).",
+          "solution": "An **m-sequence** is the output of an $m$-stage linear feedback shift register (LFSR) whose feedback polynomial is **primitive** of degree $m$. Its period is the maximum possible, $N = 2^m - 1$: the register goes through all nonzero states.\n\n1. **Balance (zeros and ones).** In one period there are $N_1 = 2^{m-1}$ ones and $N_0 = 2^{m-1} - 1$ zeros, so $N_1 = N_0 + 1$.\n2. **Runs** (maximal blocks of equal symbols). In one period there are $2^{m-1}$ runs:\n   - half of them have length 1, a quarter length 2, an eighth length 3, …: $2^{m-1-\\ell}$ runs of length $\\ell$ for $1 \\le \\ell \\le m-2$, half of zeros and half of ones;\n   - plus **one run of $m-1$ zeros** and **one run of $m$ ones** (the longest runs).\n3. **Autocorrelation** (periodic, with the mapping $0 \\to +1$, $1 \\to -1$): two-valued,\n$$R(k) = \\sum_{n=0}^{N-1} x_n x_{n+k} = \\begin{cases} N & k \\equiv 0 \\pmod N \\\\ -1 & \\text{otherwise}\\end{cases}$$\n   Normalised: 1 at zero shift and $-1/N$ elsewhere, almost an impulse.\n\nOther useful properties: the **window property** (every nonzero $m$-tuple appears exactly once per period), the **shift-and-add property** ($\\mathbf a \\oplus T^k \\mathbf a$ is another shift of $\\mathbf a$), and $2^{m-1}$ transitions per period.\n\nExample, $m = 3$: $1001110$, with $N_1 = 4$, $N_0 = 3$, runs $1 \\mid 00 \\mid 111 \\mid 0$, and $R(k) = 7, -1, -1, \\dots$"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Compare these properties with those of ideal binary random sequences.",
+          "solution": "Ideal random sequence: i.i.d. bits with $P(0) = P(1) = 1/2$.\n\n| Property | Ideal random sequence | m-sequence |\n|---|---|---|\n| Zeros / ones | equal on average ($N/2$ each), with random fluctuations of order $\\sqrt N$ | exactly $2^{m-1}$ ones and $2^{m-1}-1$ zeros: imbalance of only 1 |\n| Runs | a run has length $\\ell$ with probability $2^{-\\ell}$: half of length 1, a quarter of length 2, … | the same distribution exactly (up to $\\ell = m-2$); the longest run is bounded ($m$) |\n| Autocorrelation | zero on average for $k \\ne 0$ (white), with random values of order $\\pm\\sqrt N$ | deterministic $-1$ (normalised $-1/N \\to 0$) |\n\n**Comments.**\n- An m-sequence satisfies Golomb's randomness postulates, so it \"looks random\": it is a **pseudo-noise (PN)** sequence. Its off-peak autocorrelation is even better than that of a typical random realisation.\n- Unlike a random sequence it is **deterministic and periodic**: the receiver can regenerate it (needed for despreading and synchronisation), and it is cheap to build ($m$ flip-flops and XORs).\n- Because it is linear it is **predictable**: $2m$ consecutive bits are enough to rebuild the LFSR (Berlekamp–Massey). So it is not suitable for cryptography."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 6",
+      "solution_author": "ai",
+      "admin_notes": "Standard results (Golomb). Confidence: high."
+    },
+    {
+      "id": "q7",
+      "status": "published",
+      "topics": [
+        "sequences"
+      ],
+      "points": 10,
+      "text": "Prove that for an m-sequence:\n- $N_1 = N_0 + 1$;\n- the longest run of zeros has length $m-1$ and the longest run of ones has length $m$.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Prove that $N_1 = N_0 + 1$.",
+          "solution": "**Window property (the key fact).** The LFSR has $m$ stages and a primitive feedback polynomial, so its state goes through **all $2^m - 1$ nonzero states** exactly once per period $N = 2^m - 1$. It never enters the all-zero state, which would be a fixed point. The state at time $j$ is the window of $m$ consecutive output bits $(a_j, a_{j+1}, \\dots, a_{j+m-1})$. So, cyclically, every nonzero $m$-tuple appears **exactly once** as a window in one period.\n\n**Proof.** Every bit $a_j$ of a period is the first bit of exactly one window $\\mathbf w_j = (a_j, \\dots, a_{j+m-1})$, $j = 0, \\dots, N-1$, and these $N$ windows are exactly the $2^m-1$ nonzero $m$-tuples. Therefore:\n\n- $N_1$ = number of nonzero $m$-tuples whose first bit is 1 = $2^{m-1}$ (the other $m-1$ bits are free, and none of these tuples is all-zero);\n- $N_0$ = number of nonzero $m$-tuples whose first bit is 0 = $2^{m-1} - 1$ (the all-zero tuple is excluded).\n\nHence $N_1 = 2^{m-1} = N_0 + 1$. $\\blacksquare$\n\nCheck, $m = 3$, sequence $1001110$: $N_1 = 4$, $N_0 = 3$."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Prove that the longest run of zeros has length $m-1$ and the longest run of ones has length $m$.",
+          "solution": "Same window property: every nonzero $m$-tuple appears exactly once per period, and $0\\cdots0$ never appears.\n\n**Runs of ones.**\n- The window $1^m = 11\\cdots1$ appears once, so there is a run of at least $m$ ones.\n- A run of $m+1$ or more ones would contain the window $1^m$ at two consecutive positions $j$ and $j+1$. The same state would appear twice in one period, which is impossible since $N = 2^m - 1 > 1$ (otherwise the period would be 1).\n- So the longest run of ones has length exactly $m$. Equivalently, the single window $1^m$ is preceded and followed by a 0: $0\\,1^m\\,0$.\n\n**Runs of zeros.**\n- The all-zero window never appears, so there is no run of $m$ or more zeros.\n- The window $1\\,0^{m-1}$ (a one followed by $m-1$ zeros) appears once. The next window is $(0^{m-1}, a)$, and since $0^m$ is forbidden, $a = 1$. The sequence contains $1\\,0^{m-1}\\,1$: a run of exactly $m-1$ zeros.\n- So the longest run of zeros has length $m-1$. $\\blacksquare$\n\nCheck, $m = 3$: $1001110$ has the run $00$ (length 2) and the run $111$ (length 3)."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 7",
+      "solution_author": "ai",
+      "admin_notes": "Standard proof via the window property. Confidence: high."
+    },
+    {
+      "id": "q8",
+      "status": "published",
+      "topics": [
+        "sequences"
+      ],
+      "points": 10,
+      "text": "What are Gold codes? How can they be constructed? Discuss their main properties (no proofs are required).",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What are Gold codes and how can they be constructed?",
+          "solution": "**What they are.** Families of binary sequences of period $N = 2^m - 1$ with **bounded (three-valued) cross-correlation**, and many more sequences than the m-sequences of the same length. They are used as spreading / signature codes in CDMA: GPS C/A codes ($m = 10$, $N = 1023$), UMTS scrambling codes, and others.\n\n**Why they are needed.** m-sequences have ideal autocorrelation, but there are few of them ($\\varphi(2^m-1)/m$ for each $m$), and the cross-correlation between two arbitrary m-sequences can be large. Multiple access needs many sequences with low cross-correlation.\n\n**Construction.**\n1. Take a **preferred pair** of m-sequences $\\mathbf u$, $\\mathbf v$ of period $N = 2^m-1$ ($m$ not a multiple of 4). Typically $\\mathbf v$ is $\\mathbf u$ decimated by $q$, $v_n = u_{qn}$, with $q = 2^k + 1$ or $q = 2^{2k} - 2^k + 1$, and $\\gcd(m, k) = 1$ for $m$ odd ($=2$ for $m \\equiv 2 \\bmod 4$).\n2. The Gold family is\n$$\\mathcal G(\\mathbf u, \\mathbf v) = \\{\\mathbf u,\\ \\mathbf v,\\ \\mathbf u \\oplus \\mathbf v,\\ \\mathbf u \\oplus T\\mathbf v,\\ \\dots,\\ \\mathbf u \\oplus T^{N-1}\\mathbf v\\}$$\n   where $T$ is the cyclic shift: $N + 2$ sequences of period $N$.\n3. **Hardware:** two $m$-stage LFSRs (the two primitive polynomials of the preferred pair) whose outputs are XORed. Changing the initial state of the second register, i.e. the relative shift, selects a different code. Equivalently, one LFSR of degree $2m$ with polynomial $g_1(D)\\,g_2(D)$."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Main properties of Gold codes.",
+          "solution": "- **Family size:** $N + 2 = 2^m + 1$ sequences of period $N = 2^m - 1$.\n- **Three-valued correlation:** the periodic cross-correlation between any two sequences of the family, and the off-peak autocorrelation of each one, take only the values\n$$\\{-1,\\ -t(m),\\ t(m) - 2\\}, \\qquad t(m) = \\begin{cases} 2^{(m+1)/2} + 1 & m \\text{ odd} \\\\ 2^{(m+2)/2} + 1 & m \\text{ even } (m \\equiv 2 \\bmod 4)\\end{cases}$$\n- So $\\max |R| \\approx \\sqrt{2N}$ for $m$ odd, close to the Welch lower bound. The normalised cross-correlation $\\approx t(m)/N$ decreases as $N$ grows.\n- **Autocorrelation is not ideal:** only $\\mathbf u$ and $\\mathbf v$ are m-sequences. The other members have off-peak autocorrelation in the same three-valued set, bounded by $t(m)$ but not equal to $-1$. This trades ideal autocorrelation for a large family with good cross-correlation.\n- **Balance:** for $m$ odd, $2^{m-1} + 1$ of the sequences are balanced (one more 1 than 0).\n- **Example, $m = 5$:** $N = 31$, 33 sequences, $t(5) = 9$, correlation values $\\{-1, -9, 7\\}$. Checked numerically with $\\mathbf u$ from $1 + D^2 + D^5$ and $\\mathbf v$ = $\\mathbf u$ decimated by 3.\n- **Use:** asynchronous CDMA, where each user gets one sequence of the family and multiple-access interference stays bounded."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 8",
+      "solution_author": "ai",
+      "admin_notes": "Standard results. The balance statement and the decimation conditions are textbook (Gold 1967; Sarwate–Pursley); the course may present only the construction from the two LFSRs. Confidence: medium-high."
+    },
+    {
+      "id": "q9",
+      "status": "published",
+      "topics": [
+        "modulation",
+        "ofdm"
+      ],
+      "points": 10,
+      "text": "Fix a bandwidth $B = 10$ MHz.\n- Write a table with the maximum bit rate you can transmit over it with 2-PSK, 4-PSK, 8-QAM, 16-QAM, 32-QAM, …, up to 1024-QAM.\n- Given the bit-loading formula, suppose for simplicity $R_S = B$, $\\gamma_S = 1$, $P_N = 1$.\n- Write a table with the minimum received power you need to transmit 2-PSK, 4-PSK, 8-QAM, 16-QAM, 32-QAM, …, up to 1024-QAM.\n- Comment on the results and discuss which communication system parameters are involved in the observed trade-off.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Table of the maximum bit rate over $B = 10$ MHz, from 2-PSK to 1024-QAM.",
+          "solution": "**Nyquist:** with ideal (zero roll-off) pulses, a passband channel of bandwidth $B$ carries at most $R_S = B$ complex symbols per second. With a raised-cosine roll-off $\\rho$ it is $R_S = B/(1+\\rho)$. With $M$ points, each symbol carries $b = \\log_2 M$ bits, so\n\n$$R_b^{max} = R_S \\log_2 M = B \\log_2 M .$$\n\n| Modulation | $b = \\log_2 M$ | $R_b$ (Mb/s) |\n|---|---|---|\n| 2-PSK | 1 | 10 |\n| 4-PSK | 2 | 20 |\n| 8-QAM | 3 | 30 |\n| 16-QAM | 4 | 40 |\n| 32-QAM | 5 | 50 |\n| 64-QAM | 6 | 60 |\n| 128-QAM | 7 | 70 |\n| 256-QAM | 8 | 80 |\n| 512-QAM | 9 | 90 |\n| 1024-QAM | 10 | 100 |\n\nThe bit rate grows **linearly** with the number of bits per symbol: +10 Mb/s for every doubling of $M$."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "With the bit-loading formula and $R_S = B$, $\\gamma_S = 1$, $P_N = 1$: table of the minimum received power from 2-PSK to 1024-QAM.",
+          "solution": "**Bit-loading formula (assumed, gap approximation):**\n\n$$R_b = R_S \\log_2\\!\\left(1 + \\frac{P_R}{\\gamma_S\\, P_N}\\right)$$\n\n$\\gamma_S$ is the SNR gap (it depends on the target error probability and on the coding), $P_N$ the noise power, $P_R$ the received power. Solving for the power needed to carry $b = R_b / R_S$ bits per symbol:\n\n$$P_{R,min} = \\gamma_S P_N \\left(2^{R_b/R_S} - 1\\right) \\;\\xrightarrow{R_S = B,\\ \\gamma_S = 1,\\ P_N = 1}\\; P_{R,min} = 2^{b} - 1 .$$\n\n| Modulation | $b$ | $P_{R,min}$ (linear) | $P_{R,min}$ (dB) | step vs previous |\n|---|---|---|---|---|\n| 2-PSK | 1 | 1 | 0.00 | – |\n| 4-PSK | 2 | 3 | 4.77 | ×3.00 (+4.77 dB) |\n| 8-QAM | 3 | 7 | 8.45 | ×2.33 (+3.68 dB) |\n| 16-QAM | 4 | 15 | 11.76 | ×2.14 (+3.31 dB) |\n| 32-QAM | 5 | 31 | 14.91 | ×2.07 (+3.15 dB) |\n| 64-QAM | 6 | 63 | 17.99 | ×2.03 (+3.08 dB) |\n| 128-QAM | 7 | 127 | 21.04 | ×2.02 (+3.04 dB) |\n| 256-QAM | 8 | 255 | 24.07 | ×2.01 (+3.03 dB) |\n| 512-QAM | 9 | 511 | 27.08 | ×2.00 (+3.02 dB) |\n| 1024-QAM | 10 | 1023 | 30.10 | ×2.00 (+3.01 dB) |\n\n(Computed with Python.)"
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Comment on the results and discuss which communication system parameters are involved in the observed trade-off.",
+          "solution": "**Comment.**\n- The rate grows **linearly** with $b$ (+10 Mb/s per extra bit), while the required power grows **exponentially**, $\\approx 2^b$: about +3 dB (×2) for each extra bit at large $b$.\n- Going from 2-PSK to 1024-QAM gives 10 times the rate but needs 1023 times (30 dB) more received power.\n- Dense constellations are **bandwidth-efficient but power-inefficient**.\n\n**Parameters involved in the trade-off:**\n- **bandwidth** $B$, which fixes the symbol rate $R_S \\le B$;\n- **constellation size** $M$, i.e. the spectral efficiency $\\eta = R_b/B = \\log_2 M$;\n- **bit rate** $R_b$;\n- **received power** $P_R$, which depends on the transmit power, path loss and antenna gains (link budget);\n- **noise power** $P_N = N_0 B$, which depends on the noise temperature, the noise figure and the bandwidth itself;\n- **SNR gap** $\\gamma_S$: target error probability, coding, type of modulation.\n\n**Example of the trade-off:** to double the rate starting from $b$ bits per symbol,\n- doubling the bandwidth doubles the noise ($P_N = N_0 B$), so the power doubles: $\\times 2$;\n- doubling $b$ instead multiplies the power by $(2^{2b}-1)/(2^b-1) = 2^b + 1$.\n\nSo with enough bandwidth it is cheaper in power to spread; with scarce bandwidth one must pay in power. This is the bandwidth–power trade-off of the Shannon capacity $C = B\\log_2(1 + \\text{SNR})$. In multicarrier systems the same law drives bit loading: more bits on the subcarriers with a better gain."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 9",
+      "solution_author": "ai",
+      "admin_notes": "The course's exact bit-loading formula (with R_S, gamma_S, P_N) is not in the repo. I assumed $R_b = R_S\\log_2(1 + P_R/(\\gamma_S P_N))$, i.e. $P_{min} = \\gamma_S P_N(2^b - 1)$. With gamma_S = 1 the table is the same whether gamma_S multiplies or divides, but check the course formula (e.g. whether it is 2^b - 1 or 2^b). The same formula reproduces the item 15 data exactly (P_TOT = 190 used up). The \"max bit rate\" assumes R_S = B (zero roll-off). Confidence: medium."
+    },
+    {
+      "id": "q10",
+      "status": "published",
+      "topics": [
+        "linear-codes"
+      ],
+      "points": 10,
+      "text": "State the Singleton bound. For a fixed code rate, discuss its implications on the codeword length. Explain why longer codes are generally more powerful, and describe the trade-offs between short and long codes.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "State the Singleton bound.",
+          "solution": "For any block code with $q^k$ codewords of length $n$ (linear or not, binary or $q$-ary):\n\n$$d_{min} \\le n - k + 1 .$$\n\n**Proof.** Delete the first $d_{min}-1$ coordinates of every codeword. Two codewords differ in at least $d_{min}$ positions, so after the deletion they are still different. We get $q^k$ distinct words of length $n - d_{min} + 1$, so $q^k \\le q^{\\,n-d_{min}+1}$, i.e. $d_{min} \\le n-k+1$. $\\blacksquare$\n\n**Consequences.**\n- $t \\le \\lfloor (n-k)/2 \\rfloor$: correcting $t$ errors needs at least $2t$ redundancy symbols.\n- Codes meeting it with equality are **MDS** (maximum distance separable), e.g. Reed–Solomon codes. Among binary codes only trivial ones are MDS (repetition, single parity check, the whole space)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "For a fixed code rate, discuss the implications on the codeword length.",
+          "solution": "With rate $R = k/n$ fixed, $k = Rn$ and\n\n$$d_{min} \\le n(1-R) + 1 \\quad\\Longrightarrow\\quad \\frac{d_{min}}{n} \\le 1 - R + \\frac1n, \\qquad t \\le \\frac{n(1-R)}{2}.$$\n\n- The **largest possible** minimum distance, and hence the number of correctable errors, grows **linearly with $n$**.\n- A short code cannot have a large $d_{min}$ at that rate, whatever its design. Example, $R = 1/2$: $n = 8$ gives $d \\le 5$ ($t \\le 2$); $n = 100$ gives $d \\le 51$.\n- So to correct many errors at a given rate (i.e. without spending more redundancy per bit) you need **long codewords**. For binary codes the achievable $d_{min}$ is smaller than the Singleton bound, but it still grows linearly with $n$ (Gilbert–Varshamov)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain why longer codes are generally more powerful, and describe the trade-offs between short and long codes.",
+          "solution": "**Why longer is more powerful.**\n- On a BSC with bit error probability $p$, the number of errors in a codeword has mean $np$ and standard deviation $\\sqrt{np(1-p)}$. The *fraction* of errors concentrates around $p$ as $n$ grows (law of large numbers).\n- A code that corrects a fraction $t/n$ slightly larger than $p$ therefore fails less and less often as $n$ grows.\n- Example with $p = 0.02$ and $t/n = 0.05$ fixed (computed with Python): $P(\\text{more than } t \\text{ errors})$ is $6.0\\cdot10^{-2}$ for $n = 20$, $1.5\\cdot10^{-2}$ for $n = 100$, $2.5\\cdot10^{-3}$ for $n = 200$, $3.0\\cdot10^{-9}$ for $n = 1000$.\n- Shannon's channel coding theorem says the same thing: for $R < C$ there are codes with $P_e \\le 2^{-nE(R)}$, falling exponentially with $n$. Capacity-approaching codes (LDPC, turbo, polar) are long.\n\n**Trade-offs.**\n\n| | Long codes | Short codes |\n|---|---|---|\n| Error correction / coding gain | high, close to capacity | low |\n| Latency | high: the whole codeword must be received before decoding (delay $\\approx n/R_b$) | low |\n| Decoding complexity and memory | higher | lower |\n| Granularity | coarse: short messages need padding; one failed codeword loses many bits | fine |\n| Typical use | bulk data, broadcast, storage | control channels, short packets, IoT, low-latency (URLLC) traffic |"
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 10",
+      "solution_author": "ai",
+      "admin_notes": "Standard material. The numerical example (p = 0.02, t/n = 0.05) is mine, computed with Python. Confidence: high."
+    },
+    {
+      "id": "q11",
+      "status": "published",
+      "topics": [
+        "wireless-channel"
+      ],
+      "points": 10,
+      "text": "Write the expression of the Friis equation and of the free-space path loss. Why are modern communication systems moving to higher frequencies? Discuss the consequences and the trade-offs.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the Friis equation and the free-space path loss.",
+          "solution": "**Friis equation** (free space, far field, matched polarisation):\n\n$$P_R = P_T\\, G_T\\, G_R \\left(\\frac{\\lambda}{4\\pi d}\\right)^2, \\qquad \\lambda = \\frac{c}{f}$$\n\nIn dB: $P_R\\,[\\text{dBm}] = P_T\\,[\\text{dBm}] + G_T\\,[\\text{dBi}] + G_R\\,[\\text{dBi}] - L_{fs}\\,[\\text{dB}]$.\n\n**Free-space path loss** (between isotropic antennas):\n\n$$L_{fs} = \\left(\\frac{4\\pi d}{\\lambda}\\right)^2 = \\left(\\frac{4\\pi d f}{c}\\right)^2$$\n\n$$L_{fs}\\,[\\text{dB}] = 20\\log_{10} d_{[\\text{m}]} + 20\\log_{10} f_{[\\text{Hz}]} - 147.55 = 32.45 + 20\\log_{10} d_{[\\text{km}]} + 20\\log_{10} f_{[\\text{MHz}]}$$\n\n- The loss grows by 20 dB per decade of distance (power $\\propto 1/d^2$) and by 20 dB per decade of frequency.\n- The frequency dependence comes from the effective area of the receiving antenna, $A_e = G_R\\lambda^2/(4\\pi)$. The power density $P_T G_T/(4\\pi d^2)$ does not depend on $f$.\n\nExample, $d = 1$ km: 100.0 dB at 2.4 GHz, 121.4 dB at 28 GHz (+21.3 dB)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Why are modern systems moving to higher frequencies? Discuss the consequences and the trade-offs.",
+          "solution": "**Why.**\n- The spectrum below 6 GHz is crowded and fragmented. At mmWave (24–100 GHz) and sub-THz there are **GHz of contiguous bandwidth**.\n- Capacity $C = B\\log_2(1 + \\text{SNR})$ grows linearly with $B$: multi-Gb/s rates and low latency.\n- Antennas are smaller ($\\propto \\lambda$), so large arrays fit in a small area: massive MIMO, high beamforming gain, spatial multiplexing.\n\n**Consequences.**\n- **Higher path loss** with fixed-gain antennas: $L_{fs} \\propto f^2$, +20 dB per decade.\n- With a **fixed antenna area** instead, $G = 4\\pi A/\\lambda^2$ grows as $f^2$ at both ends, and $P_R/P_T = A_T A_R/(\\lambda^2 d^2)$ actually improves. But the beams become very narrow: beamforming, beam alignment and tracking (beam management) are needed.\n- Larger **penetration, diffraction and blockage losses** (walls, foliage, the human body), rain and atmospheric absorption (oxygen peak at 60 GHz): LOS is needed and the range is short.\n- **Small cells and network densification:** many more base stations, backhaul, cost.\n- **Wider band means more noise** ($P_N = N_0 B$): lower SNR for the same power.\n- **Hardware:** less efficient power amplifiers, more phase noise, power-hungry wideband ADCs; larger Doppler shift ($f_D = v f/c$).\n\n**Trade-off:** capacity and bandwidth against coverage, range, reliability, cost and energy. That is why systems combine low bands (coverage) with high bands (capacity hotspots)."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 11",
+      "solution_author": "ai",
+      "admin_notes": "Standard material. FSPL numbers computed with Python. Confidence: high."
+    },
+    {
+      "id": "q12",
+      "status": "published",
+      "topics": [
+        "wireless-channel",
+        "ofdm"
+      ],
+      "points": 10,
+      "text": "Plot the two-ray channel frequency response behaviour (no proof). What is the role of the delay spread? Discuss the differences between flat fading and frequency-selective fading. Write the flat-fading condition. Discuss the advantages of multicarrier modulations.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Plot the two-ray channel frequency response (no proof).",
+          "solution": "**Model:** $h(t) = a_1\\delta(t-\\tau_1) + a_2\\delta(t-\\tau_2)$, delay difference $\\Delta\\tau = \\tau_2 - \\tau_1$.\n\n$$|H(f)|^2 = a_1^2 + a_2^2 + 2a_1a_2\\cos(2\\pi f\\Delta\\tau)$$\n\n**What to draw:** $|H(f)|^2$ (or $|H(f)|$) against $f$, a periodic ripple like a raised cosine.\n- **Period** $1/\\Delta\\tau$ in frequency.\n- **Maxima** $(a_1 + a_2)^2$ at $f = k/\\Delta\\tau$.\n- **Minima (notches)** $(a_1 - a_2)^2$ at $f = (k + \\tfrac12)/\\Delta\\tau$. They are deep when $a_1 \\approx a_2$, and zero if $a_1 = a_2$.\n\nExample, $a_1 = 1$, $a_2 = 0.8$, $\\Delta\\tau = 1\\ \\mu s$ (period 1 MHz):\n\n| $f$ (MHz) | 0 | 0.25 | 0.5 | 0.75 | 1 |\n|---|---|---|---|---|---|\n| $\\lvert H\\rvert^2$ | 3.24 (+5.1 dB) | 1.64 | 0.04 (−14 dB) | 1.64 | 3.24 |\n\nThe phase is not linear in $f$, so on top of the amplitude ripple the group delay also changes with frequency."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "What is the role of the delay spread?",
+          "solution": "The **delay spread** is the spread of the arrival times of the multipath components: here $\\Delta\\tau$, in general the RMS delay spread $\\sigma_\\tau$.\n\n- **In frequency** it fixes the **coherence bandwidth**, $B_c \\approx 1/\\Delta\\tau$ (often $B_c \\approx 1/(5\\sigma_\\tau)$): the frequency range over which the channel is approximately constant. It is the spacing of the notches in the plot. A larger delay spread means faster ripples in $f$ and a smaller $B_c$.\n- **In time** it tells how long a transmitted symbol \"echoes\". If it is comparable with the symbol time $T_s$, consecutive symbols overlap: inter-symbol interference (ISI)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Discuss flat fading against frequency-selective fading and write the flat-fading condition.",
+          "solution": "**Flat fading.**\n- The signal bandwidth is much smaller than the coherence bandwidth.\n- All frequency components see (almost) the same complex gain: the received signal is a scaled copy of the transmitted one, $r(t) \\approx h\\, s(t)$. The gain can still fade in time.\n- No ISI; a one-tap equalizer is enough. The risk is a deep fade over the whole band (diversity helps).\n\n**Frequency-selective fading.**\n- The signal bandwidth is comparable with or larger than $B_c$.\n- Different frequencies get different gains (notches inside the band). In time this is ISI, because the delay spread is comparable with $T_s$.\n- The signal is distorted and needs a complex equalizer (or multicarrier).\n\n**Flat-fading condition:**\n$$B_s \\ll B_c \\approx \\frac{1}{\\Delta\\tau} \\quad\\Longleftrightarrow\\quad T_s \\gg \\Delta\\tau\\ (\\text{delay spread})$$"
+        },
+        {
+          "label": "D",
+          "type": "open",
+          "text": "Discuss the advantages of multicarrier modulations.",
+          "solution": "- **Each subchannel sees flat fading.** The wideband signal (bandwidth $B$) is split into $N$ subcarriers of bandwidth $B/N \\ll B_c$.\n- **One-tap equalization per subcarrier** ($Y_k = H_k X_k$) instead of a long time-domain equalizer.\n- **Long symbols:** the multicarrier symbol lasts $N$ times longer, much longer than the delay spread. ISI is confined to a short guard interval (the cyclic prefix in OFDM).\n- **Adaptivity:** modulation and power can be chosen per subcarrier (bit loading, water-filling). Good frequencies are exploited and notches are avoided or switched off.\n- **Efficient implementation** with IFFT/FFT (OFDM), overlapping orthogonal subcarriers (high spectral efficiency), flexible multi-user allocation (OFDMA), robustness to narrowband interference.\n- **Drawbacks to mention:** high PAPR, sensitivity to frequency offset, Doppler and phase noise, cyclic-prefix overhead."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 12",
+      "solution_author": "ai",
+      "admin_notes": "I read 'two-ray channel' as the two-path multipath model (Delta tau), which matches the delay-spread / flat-fading context; the course might also use 'two-ray' for the ground-reflection model. The plot is described in words plus a table of values (no figure). Confidence: medium-high."
+    },
+    {
+      "id": "q13",
+      "status": "published",
+      "topics": [
+        "ofdm"
+      ],
+      "points": 10,
+      "text": "Present the 3 design choices of OFDM. Which are the properties of the OFDM transmitted signal? Discuss the consequences in terms of PAPR. Prove the mean value property. Present the properties of the OFDM spectrum. Which solution is adopted to reduce interference on adjacent bands?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Present the 3 design choices of OFDM.",
+          "solution": "One OFDM symbol (complex baseband, duration $T$):\n\n$$s(t) = \\sum_{k=0}^{N-1} X_k\\, e^{j2\\pi k t/T}, \\qquad 0 \\le t < T,$$\n\nwhere $X_k$ are the QAM/PSK symbols carried by the $N$ subcarriers. The three design choices (assumed, see the admin notes):\n\n1. **Rectangular pulse** of duration $T$ on every subcarrier: each subcarrier carries one symbol per OFDM symbol.\n2. **Subcarrier spacing $\\Delta f = 1/T$:** the minimum spacing that makes the subcarriers orthogonal over $[0, T)$. The spectra overlap (sinc shapes with zeros at the other subcarrier frequencies), which gives the highest spectral efficiency, close to Nyquist: $N$ symbols in time $T$ and bandwidth $\\approx N/T$.\n3. **Digital implementation with IDFT/DFT (IFFT/FFT):** the samples $s(nT/N)$ are the IDFT of $\\{X_k\\}$, so there is no bank of $N$ oscillators. A **cyclic prefix** is added to absorb the channel delay spread."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Which are the properties of the OFDM transmitted signal?",
+          "solution": "Assume i.i.d. zero-mean symbols with $E|X_k|^2 = \\sigma_X^2$.\n\n- **Zero mean:** $E[s(t)] = 0$ (proof in part D).\n- **Average power** $E|s(t)|^2 = N\\sigma_X^2$, constant in $t$: the sum of the subcarrier powers (part D).\n- **Approximately Gaussian:** $s(t)$ is a sum of $N$ independent terms, so for large $N$ (central limit theorem) its real and imaginary parts are approximately Gaussian, whatever the constellation. The envelope $|s(t)|$ is approximately Rayleigh and the instantaneous power approximately exponential.\n- **Uncorrelated samples:** the time samples $s[n]$ are uncorrelated (the IDFT of white symbols is white).\n- **Consequence:** unlike a single-carrier PSK signal, the OFDM signal has a large dynamic range with occasional high peaks."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Discuss the consequences in terms of PAPR.",
+          "solution": "$$\\text{PAPR} = \\frac{\\max_t |s(t)|^2}{E\\left[|s(t)|^2\\right]}$$\n\n**Worst case:** $|s(t)| \\le \\sum_k |X_k|$. With constant-modulus symbols $|X_k|^2 = \\sigma_X^2$, $\\max|s|^2 \\le N^2\\sigma_X^2$, so\n\n$$\\text{PAPR} \\le N$$\n\nThis is reached when all subcarriers add in phase (e.g. all $X_k$ equal, at $t = 0$). For $N = 1024$ that is 30 dB.\n\n**Statistically** (Gaussian approximation): $P(|s|^2 > \\gamma\\, E|s|^2) \\approx e^{-\\gamma}$ per sample, and $P(\\text{PAPR} > \\gamma) \\approx 1 - (1 - e^{-\\gamma})^N$, so high peaks are not rare.\n\n**Consequences.**\n- The power amplifier must stay linear over a wide dynamic range: a large back-off, hence low efficiency (battery, heat, cost).\n- Otherwise the peaks are clipped by the amplifier's nonlinearity: in-band distortion (higher BER) and spectral regrowth, i.e. interference on adjacent channels.\n- The DAC/ADC needs more resolution.\n\n**Remedies:** clipping and filtering, selected mapping (SLM), partial transmit sequences (PTS), tone reservation, coding; DFT-spread OFDM (SC-FDMA) in the LTE/5G uplink."
+        },
+        {
+          "label": "D",
+          "type": "open",
+          "text": "Prove the mean value property.",
+          "solution": "**Mean value.** Assume the symbols have zero mean, $E[X_k] = 0$ (symmetric constellations). By linearity of expectation:\n\n$$E[s(t)] = \\sum_{k=0}^{N-1} E[X_k]\\, e^{j2\\pi kt/T} = 0 \\quad \\forall t .$$\n\n**Mean power.** Assume also independent symbols, $E[X_k X_l^*] = \\sigma_X^2\\,\\delta_{kl}$:\n\n$$E|s(t)|^2 = \\sum_{k}\\sum_{l} E[X_k X_l^*]\\, e^{j2\\pi (k-l)t/T} = \\sum_{k} E|X_k|^2 = N\\sigma_X^2 ,$$\n\nwhich is constant in $t$: the mean power of OFDM is the sum of the powers of the subcarriers.\n\n**Time average over one symbol** (for any realisation, by the orthogonality of the subcarriers, item 30):\n\n$$\\frac1T\\int_0^T |s(t)|^2\\,dt = \\sum_k\\sum_l X_k X_l^* \\underbrace{\\frac1T\\int_0^T e^{j2\\pi(k-l)t/T}dt}_{\\delta_{kl}} = \\sum_{k=0}^{N-1} |X_k|^2. \\qquad\\blacksquare$$"
+        },
+        {
+          "label": "E",
+          "type": "open",
+          "text": "Present the properties of the OFDM spectrum. Which solution is adopted to reduce interference on adjacent bands?",
+          "solution": "**Spectrum of one subcarrier.** A rectangular pulse of duration $T$ gives $T\\,\\mathrm{sinc}\\big((f - k/T)T\\big)$:\n- main lobe $2/T$ wide;\n- zeros at all multiples of $1/T$ from its centre, so at the centre of every other subcarrier.\n\nThe spectra overlap, but at each subcarrier frequency only that subcarrier is non-zero: orthogonality seen in frequency.\n\n**Power spectral density** (i.i.d. symbols):\n$$S(f) = \\sigma_X^2\\, T\\sum_{k=0}^{N-1} \\mathrm{sinc}^2\\!\\big((f - k/T)T\\big)$$\n\n- **In band:** almost flat (small ripple) over a bandwidth $\\approx N/T = N\\Delta f$. Total bandwidth $\\approx (N+1)/T$, so the spectral efficiency is close to the Nyquist limit for large $N$.\n- **Out of band:** the sidelobes of the sinc decay slowly (PSD $\\propto 1/f^2$, first sidelobe −13 dB). OFDM leaks considerable power into adjacent bands.\n\n**Solution for adjacent bands.**\n- **Null (virtual) subcarriers at the band edges**, i.e. guard bands: some subcarriers are left unused. For example Wi-Fi 802.11a uses 52 of the 64 subcarriers, and LTE uses about 90% of the channel.\n- Often combined with **time-domain windowing** (raised-cosine edges, using an extended cyclic prefix) and/or **filtering**, which make the sidelobes decay faster."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 13",
+      "solution_author": "ai",
+      "admin_notes": "Low confidence on the course's wording: (1) the \"3 design choices of OFDM\" are not in the repo; I assumed rectangular pulse, spacing 1/T, IDFT/DFT implementation (+ CP); check against the slides. (2) \"Mean value property\": I proved E[s(t)] = 0, the mean power N sigma^2, and the time average (Parseval); check which one the course means. (3) The adjacent-band answer is \"null guard subcarriers\" plus windowing; check which one the course expects."
+    },
+    {
+      "id": "q14",
+      "status": "published",
+      "topics": [
+        "ofdm"
+      ],
+      "points": 10,
+      "text": "What is the cyclic prefix in OFDM systems? Why is it used? What is its main drawback?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What is the cyclic prefix and why is it used?",
+          "solution": "**What it is.** A copy of the last $L$ samples (duration $T_{CP}$) of the OFDM symbol, i.e. of the IDFT output, placed at its beginning:\n\n$$[\\,s[N-L], \\dots, s[N-1],\\ s[0], s[1], \\dots, s[N-1]\\,]$$\n\nThe receiver discards the first $L$ samples before the DFT.\n\n**Why** (condition: $L \\ge$ channel memory, i.e. $T_{CP} \\ge$ maximum delay spread):\n\n1. **No ISI between OFDM symbols:** the echo of the previous symbol falls inside the prefix, which is discarded.\n2. **Circular convolution:** thanks to the prefix, over the $N$ retained samples the linear convolution with the channel $h[l]$ becomes **circular**,\n$$y[n] = \\sum_{l} h[l]\\, s[(n-l) \\bmod N] + w[n], \\qquad n = 0,\\dots,N-1 .$$\n   The DFT turns a circular convolution into a product:\n$$Y_k = H_k X_k + W_k, \\qquad H_k = \\text{DFT}\\{h\\}[k]$$\n   The subcarriers stay orthogonal (no inter-carrier interference), and a **one-tap equalizer** per subcarrier, $\\hat X_k = Y_k/H_k$, is enough.\n3. **Synchronisation:** the repeated samples can be used for time and frequency synchronisation (CP correlation).\n\nA guard interval of zeros (zero padding) would also remove ISI, but it would not give the circular structure (ICI would remain)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "What is its main drawback?",
+          "solution": "**Overhead.** The prefix carries no new information:\n\n- **rate (spectral-efficiency) loss** by the factor $\\frac{N}{N+L}$, i.e. $\\frac{T}{T + T_{CP}}$;\n- **energy / power loss:** a fraction $\\frac{L}{N+L}$ of the transmitted energy is wasted, an SNR loss of $10\\log_{10}\\frac{N+L}{N}$ dB. Example: LTE normal CP, about 7% overhead, about 0.3 dB.\n\n**Trade-off:** the CP must exceed the delay spread. To keep its overhead small the symbol must be long ($N$ large), but then the subcarrier spacing is small and OFDM becomes more sensitive to Doppler, frequency offset and phase noise, with higher latency and PAPR."
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 14",
+      "solution_author": "ai",
+      "admin_notes": "Standard material. Confidence: high."
+    },
+    {
+      "id": "q15",
+      "status": "published",
+      "topics": [
+        "ofdm"
+      ],
+      "points": 10,
+      "text": "Clearly present the Hughes–Hartogs bit-loading algorithm, explaining why it is used and in which communication systems it can be applied. Then solve the following exercise (the numerical values will be different in the final exam).\n\nGiven the normalised attenuation values $\\alpha_1 = 20$, $\\alpha_2 = 50$, $\\alpha_3 = 110$ and a total available power $P_{TOT} = 190$:\n- determine the modulation assigned to each tone;\n- compute the minimum total power required so that all tones are active.",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Present the Hughes–Hartogs algorithm: why it is used and in which systems it can be applied.",
+          "solution": "**Setting.** A multicarrier system (OFDM / DMT) with $N$ tones. Transmitting $b_i$ bits per symbol on tone $i$ at the target error probability needs the power (bit-loading formula inverted, assumed)\n\n$$P_i(b_i) = \\alpha_i\\left(2^{b_i} - 1\\right), \\qquad \\alpha_i = \\frac{\\gamma_S\\, P_{N,i}}{|H_i|^2}\\ \\text{(normalised attenuation: gap × noise / channel gain)}.$$\n\n$b_i \\in \\{0, 1, 2, \\dots\\}$, where 0 means the tone is off, 1 is 2-PSK, 2 is 4-PSK, 3 is 8-QAM, and so on.\n\n**Goal:** maximise the total number of bits $\\sum_i b_i$ subject to $\\sum_i P_i(b_i) \\le P_{TOT}$, with **integer** $b_i$.\n\n**Algorithm (greedy, one bit at a time):**\n1. Start with $b_i = 0$ for all tones and $P_{used} = 0$.\n2. For every tone compute the **incremental power** for one more bit:\n$$\\Delta P_i = P_i(b_i+1) - P_i(b_i) = \\alpha_i\\, 2^{b_i}.$$\n3. Pick the tone with the smallest $\\Delta P_i$. If $P_{used} + \\Delta P_i \\le P_{TOT}$, give it the bit ($b_i \\leftarrow b_i + 1$, $P_{used} \\leftarrow P_{used} + \\Delta P_i$) and go back to step 2. Otherwise stop. Also stop when a tone reaches the largest constellation, or when a target rate is reached (margin-adaptive version: minimum power for a given rate).\n\nBecause $\\Delta P_i$ grows with $b_i$ (convex cost), the greedy choice is **optimal** for integer bit loading. It is the discrete counterpart of water-filling.\n\n**Why it is used.** On a frequency-selective channel the tones have very different SNRs. Uniform loading wastes power on good tones and causes errors on bad ones. Adaptive loading puts more bits where the channel is good and switches off the worst tones: the highest rate for the available power, or the lowest power for a target rate.\n\n**Where it can be applied.**\n- The **transmitter must know the channel** (per-tone SNR fed back by the receiver), and the channel must change **slowly**.\n- Typical: wired multicarrier systems such as **ADSL/VDSL (DMT)**, power-line communications and cable modems. Also slowly varying wireless links with feedback (adaptive modulation per subcarrier or resource block).\n- **Not** usable in broadcast (e.g. DVB-T: no feedback) or with fast fading.\n- Its complexity (one search per allocated bit) is high for many tones; faster suboptimal algorithms exist (Chow, Campello)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Determine the modulation assigned to each tone ($P_{TOT} = 190$).",
+          "solution": "Incremental powers $\\Delta P_i = \\alpha_i 2^{b_i}$: tone 1 costs $20, 40, 80, 160, \\dots$; tone 2 costs $50, 100, 200, \\dots$; tone 3 costs $110, 220, \\dots$\n\n| Step | $\\Delta P_1$ | $\\Delta P_2$ | $\\Delta P_3$ | chosen | $P_{used}$ | $(b_1, b_2, b_3)$ |\n|---|---|---|---|---|---|---|\n| 1 | **20** | 50 | 110 | tone 1 | 20 | (1, 0, 0) |\n| 2 | **40** | 50 | 110 | tone 1 | 60 | (2, 0, 0) |\n| 3 | 80 | **50** | 110 | tone 2 | 110 | (2, 1, 0) |\n| 4 | **80** | 100 | 110 | tone 1 | 190 | (3, 1, 0) |\n| 5 | 160 | 100 | 110 | — | 190 + 100 > 190: **stop** | |\n\n**Result:**\n- tone 1: $b_1 = 3$, **8-QAM** ($P_1 = 20\\cdot 7 = 140$);\n- tone 2: $b_2 = 1$, **2-PSK** ($P_2 = 50 \\cdot 1 = 50$);\n- tone 3: $b_3 = 0$, **off** (no modulation).\n\nTotal power $140 + 50 = 190 = P_{TOT}$ (the budget is used exactly), 4 bits per multicarrier symbol. (Computed with Python.)"
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Compute the minimum total power required so that all tones are active.",
+          "solution": "Continue the same algorithm until tone 3 receives its first bit:\n\n| Step | $\\Delta P_1$ | $\\Delta P_2$ | $\\Delta P_3$ | chosen | $P_{used}$ | $(b_1, b_2, b_3)$ |\n|---|---|---|---|---|---|---|\n| 5 | 160 | **100** | 110 | tone 2 | 290 | (3, 2, 0) |\n| 6 | 160 | 200 | **110** | tone 3 | **400** | (3, 2, 1) |\n\nSo with Hughes–Hartogs all three tones are active only when $P_{TOT} \\ge \\mathbf{400}$. The allocation is then 8-QAM / 4-PSK / 2-PSK. Check: $20\\cdot7 + 50\\cdot3 + 110\\cdot1 = 140 + 150 + 110 = 400$.\n\n(If the question only means \"enough power for one bit on every tone\", ignoring the order in which the algorithm allocates, it would be $\\alpha_1 + \\alpha_2 + \\alpha_3 = 180$. But with a budget of 180 the algorithm would still not switch tone 3 on: it stops at (2, 1, 0) with 110 used, because the next cheapest bit costs 80.)"
+        }
+      ],
+      "source": "CS official question list 2025/2026 v0.1, item 15",
+      "solution_author": "ai",
+      "admin_notes": "Assumed the course formula P_i(b) = alpha_i (2^b - 1) (incremental cost alpha_i 2^b). Strong consistency check: with this formula P_TOT = 190 is used exactly by the allocation (3,1,0), which suggests it is the intended model. For \"minimum total power so that all tones are active\" I gave 400 (Hughes–Hartogs order) and mentioned 180 as the alternative reading: check which one the professor wants. Confidence: medium."
+    }
+  ]
+}

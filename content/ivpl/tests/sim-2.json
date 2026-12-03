@@ -1,0 +1,71 @@
+{
+  "id": "sim-2",
+  "kind": "practice",
+  "title": "IVPL Simulation 2 (unofficial)",
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "published",
+      "topics": [
+        "filtering"
+      ],
+      "points": 12,
+      "text": "**Changing the sampling rate: downsampling and upsampling.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the spectrum of a signal downsampled by $M$ and explain when aliasing occurs. How is it avoided?",
+          "solution": "- Downsampling: $y[n] = x[nM]$ (keep 1 sample every $M$). Spectrum:\n$$Y(e^{j2\\pi f'}) = \\frac{1}{M}\\sum_{k=0}^{M-1} X\\!\\left(e^{j2\\pi (f'-k)/M}\\right)$$\n- Reading: the original spectrum is **stretched** by $M$ and $M-1$ **shifted copies** are added (replicas at multiples of 1). It comes from multiplying $x[n]$ by $\\frac1M\\sum_k e^{j2\\pi kn/M}$, which is 1 when $n$ is a multiple of $M$ and 0 otherwise.\n- **Aliasing**: if $x$ has content above $|f| = 1/(2M)$, the stretched copies **overlap**, and high frequencies appear as fake low frequencies (e.g. moiré patterns on fine rings).\n- **Solution**: an **anti-aliasing low-pass filter** with cutoff $1/(2M)$ **before** decimating (e.g. a Gaussian with $\\sigma \\approx M/2$). Some detail is lost, but no fake patterns appear."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Describe upsampling by $L$: what happens to the spectrum when zeros are inserted, and what does the interpolation filter do?",
+          "solution": "- Insert $L-1$ zeros between samples: $u[n] = y[n/L]$ if $n$ is a multiple of $L$, else 0. Spectrum: $U(e^{j2\\pi f}) = Y(e^{j2\\pi fL})$, i.e. the spectrum is **compressed** by $L$ and **images** (ghost copies) appear in $[-1/2, 1/2]$.\n- The **interpolation filter** is a low-pass with cutoff $1/(2L)$ and **gain $L$**: it removes the images and fills the zeros. The ideal one is a sinc (infinite, slowly decaying); in practice short filters are used (linear, cubic).\n- Example: linear interpolation by 2 is the filter $h = [0.5,\\ 1,\\ 0.5]$: original samples are kept, each zero becomes the average of its neighbours ($[1,0,3,0] \\to [1, 2, 3, \\dots]$)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Compare nearest-neighbour, bilinear and bicubic interpolation when enlarging an image.",
+          "solution": "- **Nearest neighbour**: copies the closest pixel. Fastest, but the result is blocky (visible pixel squares, jagged edges).\n- **Bilinear**: weighted average of the **4** neighbours, two linear interpolations along $x$ then one along $y$: $P = (1-b)\\big[(1-a)Q_{11} + aQ_{21}\\big] + b\\big[(1-a)Q_{12} + aQ_{22}\\big]$. Smooth but somewhat blurry.\n- **Bicubic**: uses **16** neighbours (4×4) with cubic weights: smoother and sharper than bilinear, at a higher cost.\n- In geometric transformations they are used with **inverse mapping**: for each output pixel compute where it comes from, $(v,w) = T^{-1}(x,y)$, and interpolate the input there (forward mapping would leave holes)."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "published",
+      "topics": [
+        "cnn-architectures"
+      ],
+      "points": 12,
+      "text": "**Convolutional neural networks.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Describe a convolutional layer. Which properties of images does it exploit, and why does it need far fewer parameters than a fully-connected layer? Give an example.",
+          "solution": "- A conv layer slides a small learned filter over the input: $y = w * x + b$ (libraries actually compute a correlation; it does not matter since the weights are learned). With $C$ input channels and $F$ output channels, each output channel sums the convolutions of all input channels with its own $K\\times K$ filters, plus a bias.\n- It exploits two properties of images:\n  1. **Locality** (local receptive field): pixels are mostly correlated with their neighbours, so each output depends only on a $K\\times K$ window.\n  2. **Stationarity** (weight sharing): a pattern means the same thing anywhere, so the **same** filter is used at every position.\n- Parameters: $K\\cdot K\\cdot C\\cdot F + F$, **independent of the image size**. Example: $32\\times32\\times3$ input, $3\\times3$ conv with $F = 16$: $3\\cdot3\\cdot3\\cdot16 + 16 = 448$ parameters. A fully-connected layer mapping the same $3072$ inputs to $32\\cdot32\\cdot16 = 16384$ outputs needs $\\approx 50$ million weights."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Explain padding, stride and pooling, and give the formula for the output size.",
+          "solution": "- **Padding** $P$: pixels added around the border (zeros, reflect, symmetric). \"Valid\" = no padding, the output shrinks; \"same\" = enough padding to keep the size.\n- **Stride** $S$: how many pixels the filter moves at each step; $S = 2$ halves the resolution (downsampling with a learned filter).\n- **Output size**: $H' = \\left\\lfloor \\dfrac{H + 2P - K}{S} \\right\\rfloor + 1$. E.g. $H = 32$, $K = 3$: valid → 30; same ($P = 1$) → 32; same with $S = 2$ → 16.\n- **Pooling**: a fixed function on windows, e.g. $2\\times2$ **max pooling** (largest value) or average pooling, which halves the resolution and adds some invariance to small shifts."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How is a CNN image classifier built, and why is Global Average Pooling preferred to flattening before the last layer?",
+          "solution": "- Structure: blocks of conv → BatchNorm → ReLU, with the resolution reduced (stride/pooling) and the number of channels increased as we go deeper. The first layers detect edges and corners, the deeper ones textures, parts and objects. A final fully-connected layer with **softmax** gives class probabilities, trained with cross-entropy.\n- **Flatten** puts all $H\\cdot W\\cdot F$ feature values in a vector: the last FC layer then has $N\\cdot HWF$ weights and works only for one image size.\n- **Global Average Pooling**: the spatial mean of each feature map, $\\bar h = \\frac{1}{HW}\\sum_{x,y} h_{x,y,:}$ ($F\\times1$). Far fewer weights and any input size works. Example: $7\\times7\\times512$ features, 1000 classes: flatten $25\\,088\\,000$ weights, GAP $512\\,000$ (49× fewer)."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "sim-7",
+  "kind": "practice",
+  "title": "IVPL Simulation 7 (unofficial)",
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "published",
+      "topics": [
+        "image-basics"
+      ],
+      "points": 12,
+      "text": "**Digital images: acquisition, colour and geometric transformations.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "How is a digital image formed and acquired? Explain sampling, quantization and the role of the Bayer pattern.",
+          "solution": "- **Formation**: $f(x,y,\\lambda) = L(x,y,\\lambda)\\,\\rho(x,y,\\lambda)$: illumination times the reflectance of the object at each point and wavelength.\n- **Acquisition**: the lens projects the scene onto the sensor, each cell integrates the light, digitisation produces numbers.\n  - **Sampling**: space is divided into pixels, each storing the average light over its area (spatial resolution).\n  - **Quantization**: each value is rounded to an integer in $[0, 2^B - 1]$ ($B = 8$: 0–255). Few bits cause false contouring (visible steps).\n- **Bayer pattern**: the sensor measures only intensity; a mosaic of R, G, B filters lets each pixel see one colour (half of them green, the colour the eye is most sensitive to). **Demosaicking** interpolates the two missing colours at each pixel from its neighbours."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Explain the YCbCr colour space and why compression standards use it.",
+          "solution": "- $Y = 0.299R + 0.587G + 0.114B$ is the **luminance** (the grey-level image; green weighs most). $C_b = B - Y$ and $C_r = R - Y$ are the **chrominances** (can be negative). The transform is invertible.\n- The eye is much more sensitive to luminance than to colour detail, so the chrominance channels can be stored at **lower resolution** (chroma subsampling, e.g. 4:2:0 halves both directions) with no visible loss: JPEG and video coders do this, saving half of the samples."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Describe affine geometric transformations in homogeneous coordinates, why inverse mapping is used, and compute a bilinear interpolation with $Q_{11} = 10$, $Q_{21} = 20$, $Q_{12} = 30$, $Q_{22} = 40$, $a = 0.25$, $b = 0.5$.",
+          "solution": "- **Linear** transformations (scaling, rotation, shear) are a $2\\times2$ matrix; **affine** = linear + translation, written with homogeneous coordinates: $[x\\ y\\ 1] = [v\\ w\\ 1]\\,T$, with $T = \\begin{bmatrix}t_{11}&t_{12}&0\\\\t_{21}&t_{22}&0\\\\t_{31}&t_{32}&1\\end{bmatrix}$, where $(t_{31}, t_{32})$ is the shift. Rotation by $\\theta$: $x = v\\cos\\theta - w\\sin\\theta$, $y = v\\sin\\theta + w\\cos\\theta$.\n- New coordinates rarely fall on existing pixels. **Forward mapping** (push each source pixel) leaves holes; **inverse mapping**: for every output pixel compute $(v,w) = T^{-1}(x,y)$ and **interpolate** the input there.\n- **Bilinear**: two interpolations along $x$, then one along $y$:\n  - $R_1 = (1-a)Q_{11} + aQ_{21} = 0.75\\cdot10 + 0.25\\cdot20 = 12.5$\n  - $R_2 = (1-a)Q_{12} + aQ_{22} = 0.75\\cdot30 + 0.25\\cdot40 = 32.5$\n  - $P = (1-b)R_1 + bR_2 = 0.5\\cdot12.5 + 0.5\\cdot32.5 = 22.5$"
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "published",
+      "topics": [
+        "cnn-architectures"
+      ],
+      "points": 12,
+      "text": "**Modern architectures: ResNet, attention and Transformers.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Describe the residual block of ResNet and explain why it allows training very deep networks.",
+          "solution": "- A residual block computes $y = x + \\mathcal{F}(x)$, where $\\mathcal{F}$ is e.g. conv–BN–ReLU–conv–BN, followed by a ReLU. The **skip connection** gives the input \"for free\": the block only learns the correction, which is easier (learning the identity just means $\\mathcal{F} = 0$).\n- Gradient: $\\partial L/\\partial x = \\partial L/\\partial y + \\partial L/\\partial y\\cdot\\partial\\mathcal{F}/\\partial x$. The first term passes straight through, so even if the product of derivatives in $\\mathcal{F}$ vanishes, the gradient reaches the first layers (no vanishing gradient).\n- This enabled networks with hundreds of layers (ResNet-18/34/50/101) and a large drop in ImageNet error. Going deeper, the number of feature maps increases and the resolution decreases (stride-2 convs)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Explain channel attention (Squeeze-and-Excitation) and the 1×1 convolution.",
+          "solution": "- **Squeeze-and-Excitation**: not every channel matters equally for every image, so the network computes a weight per channel **from the input itself**: (1) squeeze: spatial average of each channel, $h \\in \\mathbb{R}^C$; (2) FC + ReLU to $C/r$ values (bottleneck, e.g. $r = 16$); (3) FC + sigmoid back to $C$ weights $m_c \\in [0,1]$; (4) excitation: multiply each channel by its weight, $s_{i,j,c} = x_{i,j,c}\\,m_c$. Spatial attention is the same idea with one weight per pixel.\n- **1×1 convolution**: mixes only the channels of each pixel, with the same matrix at every position: $h_{i,j,:} = W x_{i,j,:} + b$. It changes the number of channels cheaply ($F_\\text{in} \\to F_\\text{out}$), e.g. $x = [1;2;3]$, $W = \\begin{bmatrix}1&0&1\\\\0.5&-1&0\\end{bmatrix}$ → $[4;\\ -1.5]$."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain scaled dot-product self-attention, multi-head attention and the Transformer block. How is an image fed to a Vision Transformer?",
+          "solution": "- Input: a sequence of $N$ tokens, $x \\in \\mathbb{R}^{N\\times F}$. **Self-attention**: $q = xW_q$, $k = xW_k$, $v = xW_v$ (learned matrices) and\n$$h = \\mathrm{softmax}\\!\\left(\\frac{q k^T}{\\sqrt F}\\right) v$$\nwith the softmax applied to each row. Row $i$ of the $N\\times N$ attention matrix says how much token $i$ looks at every token: the output is a weighted average of the values, with larger weights where the key resembles the query. $\\sqrt F$ keeps the dot products from saturating the softmax. (Cross-attention: queries from one sequence, keys and values from another.)\n- **Multi-head**: $H$ independent sets of $W_q, W_k, W_v$, each capturing a different kind of relation; outputs concatenated ($N\\times FH$).\n- **Transformer block**: multi-head attention → add the input (skip) → LayerNorm → feed-forward network applied to each token → skip → LayerNorm, repeated many times (e.g. GPT-3: 96 blocks, 175 billion parameters).\n- **ViT**: split the image into patches that become tokens, e.g. $224\\times224$ with $16\\times16$ patches → $14\\times14 = 196$ tokens of $16\\cdot16\\cdot3 = 768$ values."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

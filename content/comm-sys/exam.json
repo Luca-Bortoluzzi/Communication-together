@@ -2,6 +2,73 @@
   "id": "comm-sys",
   "name": "Communication Systems",
   "short": "CS",
-  "info": "### Prerequisites\nIf you are not familiar with digital modulation, take the online MOOC (about 1 hour, 6 lectures). It gives no extra points.\n\n### Course structure\nTwo parts: 1. communication systems; 2. wireless channels.\n\n### Two ways to take the exam\n**Exam A, with assignments**\n- Written exam, graded up to 30, plus 2 assignments (one per part of the course), each graded up to 32.\n- Final grade = 40% written exam + 60% assignments; 30 cum laude if the final grade is at least 30.5.\n\n**Exam B, without assignments**\n- Written exam, graded up to 25, plus an optional oral exam: 7 questions up to 5 points each, 35 in total.\n- Without the oral exam, the final grade is the written grade; with it, final grade = (written + oral) / 2.\n- 30 cum laude with 25 in the written exam and 35 in the oral exam.\n- You must tell the professor by e-mail **at least one week before** the exam date that you are taking Exam B. Online registration is required for both A and B.\n\n### Written exam (A and B)\n- 2 hours, closed book. Bring your own blank printer paper: one sheet per exercise.\n- Upload the sheets as a single PDF named `yoursurname.pdf` in the \"elaborati\" section of the PoliTO app.\n- **6 questions drawn from a database of 50** given by the professor and updated at the end of each part of the course.\n- In Exam A half of the questions are about the assignments; Exam B questions are different and harder.\n\n### Groups for the assignments\n- 1 to 4 members; the workload does not change with the size of the group. Groups must be formed in the first weeks of the course, by the deadline the professor announces.\n- Form your own group, or e-mail the professor to be placed in one at random (those groups have 4 members).\n- The member whose surname comes first alphabetically is the representative and sends all e-mails for the group; also choose a deputy. A self-organised group is registered by the representative's e-mail listing every member's name and student ID, with all members in CC.\n\n### Assignments\n- For each assignment: one MATLAB program per exercise, and a presentation in PDF with all answers, figures and comments (no code in the slides, any number of slides). Code quality does not affect the grade.\n- The representative e-mails the presentation to the professor with **all members in CC**, otherwise the e-mail is not valid. The MATLAB files go in a zip archive in the \"elaborati/homework\" section of Portale della Didattica.\n- Every file is named after the representative, e.g. `SURNAME_A1.zip`, `SURNAME_A1.pdf`.\n- The exercises are given during the lectures; a countdown starts when the last exercise of an assignment is given. Each assignment is graded up to 30, **+2** if delivered within 2 weeks of the countdown (max 32), **+1** within 3 weeks (max 31).\n- Assignments must be delivered by the end of the first semester, once per academic year.\n- The assignment grade is the average of the two and is **valid forever**, even if you fail or refuse the written exam. To improve it you must redo the assignments the following academic year.",
-  "tests": []
+  "info": "### Prerequisites\nIf you are not familiar with digital modulation, take the online MOOC (about 1 hour, 6 lectures). It gives no extra points.\n\n### Course structure\nTwo parts: 1. communication systems; 2. wireless channels.\n\n### Two ways to take the exam\n**Exam A, with assignments**\n- Written exam, graded up to 30, plus 2 assignments (one per part of the course), each graded up to 32.\n- Final grade = 40% written exam + 60% assignments; 30 cum laude if the final grade is at least 30.5.\n\n**Exam B, without assignments**\n- Written exam, graded up to 25, plus an optional oral exam: 7 questions up to 5 points each, 35 in total.\n- Without the oral exam, the final grade is the written grade; with it, final grade = (written + oral) / 2.\n- 30 cum laude with 25 in the written exam and 35 in the oral exam.\n- You must tell the professor by e-mail **at least one week before** the exam date that you are taking Exam B. Online registration is required for both A and B.\n\n### Written exam\nAccording to the professor's official list of questions (2025/2026, version 0.1, in the Notes below):\n- **Exam A:** 1.5 hours, **3 questions**, graded up to 30. Questions come from items 1–15 of the list.\n- **Exam B:** 2 hours, **4 questions**, graded up to 25. Questions come from the whole list (items 1–32); items 16–32 are for Exam B only.\n- Closed book; calculators, phones and other devices are **not** allowed.\n- When a question needs data (a generator matrix, the code parameters, the attenuation values…), the numbers in the real exam differ from those in the list.\n- Bring your own blank printer paper, one sheet per exercise, and upload the sheets as a single PDF named `yoursurname.pdf` in the \"elaborati\" section of the PoliTO app.\n\n### Groups for the assignments\n- 1 to 4 members; the workload does not change with the size of the group. Groups must be formed in the first weeks of the course, by the deadline the professor announces.\n- Form your own group, or e-mail the professor to be placed in one at random (those groups have 4 members).\n- The member whose surname comes first alphabetically is the representative and sends all e-mails for the group; also choose a deputy. A self-organised group is registered by the representative's e-mail listing every member's name and student ID, with all members in CC.\n\n### Assignments\n- For each assignment: one MATLAB program per exercise, and a presentation in PDF with all answers, figures and comments (no code in the slides, any number of slides). Code quality does not affect the grade.\n- The representative e-mails the presentation to the professor with **all members in CC**, otherwise the e-mail is not valid. The MATLAB files go in a zip archive in the \"elaborati/homework\" section of Portale della Didattica.\n- Every file is named after the representative, e.g. `SURNAME_A1.zip`, `SURNAME_A1.pdf`.\n- The exercises are given during the lectures; a countdown starts when the last exercise of an assignment is given. Each assignment is graded up to 30, **+2** if delivered within 2 weeks of the countdown (max 32), **+1** within 3 weeks (max 31).\n- Assignments must be delivered by the end of the first semester, once per academic year.\n- The assignment grade is the average of the two and is **valid forever**, even if you fail or refuse the written exam. To improve it you must redo the assignments the following academic year.",
+  "duration_min": 90,
+  "total_points": 30,
+  "topics": [
+    {
+      "id": "arq-crc",
+      "label": "ARQ & CRC error detection"
+    },
+    {
+      "id": "linear-codes",
+      "label": "Linear block codes & decoding"
+    },
+    {
+      "id": "sequences",
+      "label": "m-sequences, Gold codes & spread spectrum"
+    },
+    {
+      "id": "modulation",
+      "label": "Digital modulation, bit rate & union bound"
+    },
+    {
+      "id": "wireless-channel",
+      "label": "Path loss & two-ray channel"
+    },
+    {
+      "id": "ofdm",
+      "label": "OFDM & bit loading"
+    }
+  ],
+  "generated_structure": [
+    {
+      "id": "coding",
+      "label": "Error detection & channel coding",
+      "count": 1,
+      "topics": [
+        "arq-crc",
+        "linear-codes"
+      ]
+    },
+    {
+      "id": "sequences-modulation",
+      "label": "Sequences, spread spectrum & modulation",
+      "count": 1,
+      "topics": [
+        "sequences",
+        "modulation"
+      ]
+    },
+    {
+      "id": "wireless-ofdm",
+      "label": "Wireless channel & OFDM",
+      "count": 1,
+      "topics": [
+        "wireless-channel",
+        "ofdm"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "title": "Official list of exam questions (2025/2026)",
+      "file": "notes/cs-question-list-2025-2026.pdf",
+      "description": "The professor's list of written-exam questions, version 0.1: items 1–15 for Exam A and B, items 16–32 for Exam B only. Also available below as interactive questions with model answers."
+    }
+  ],
+  "tests": [
+    "question-list-a",
+    "question-list-b"
+  ]
 }

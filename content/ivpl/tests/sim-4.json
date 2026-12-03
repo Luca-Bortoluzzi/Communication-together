@@ -1,0 +1,72 @@
+{
+  "id": "sim-4",
+  "kind": "practice",
+  "title": "IVPL Simulation 4 (unofficial)",
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "published",
+      "topics": [
+        "compression"
+      ],
+      "points": 12,
+      "text": "**Uniform scalar quantization.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Describe a uniform quantizer with $R$ bits over the range $(-A, A)$. What are granular and overload errors?",
+          "solution": "- With $R$ bits there are $L = 2^R$ indices, so the range is divided into $L$ equal intervals of size $\\Delta = 2A/2^R$.\n- **Encoder**: find the interval $I_k$ containing $x$ and send its index $k$ ($R$ bits). **Decoder**: output the reconstruction value $y_k$, the **midpoint** of the interval (for an input uniform inside the interval, i.e. at high rate, it minimises the mean error): index $k = \\lfloor (x + A)/\\Delta \\rfloor$, reconstruction $y_k = -A + (k + 0.5)\\Delta$.\n- The input–output characteristic is a **staircase**; the error $q = x - x^*$ is a sawtooth between $-\\Delta/2$ and $+\\Delta/2$.\n- **Granular error**: $x$ inside the range, $|q| \\le \\Delta/2$. **Overload error**: $x$ outside $(-A, A)$ is mapped to the last level and the error can be arbitrarily large.\n- Example: $A = 1$, $R = 2$: $\\Delta = 0.5$, levels $\\pm0.25, \\pm0.75$; $x = 0.62 \\to 0.75$ (error $-0.13$); $x = 1.30 \\to 0.75$ (overload, error $0.55$)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Derive the distortion $D = \\Delta^2/12$ and the \"6 dB per bit\" rule.",
+          "solution": "- **High-rate assumption**: with small steps the error is uniformly distributed on $[-\\Delta/2, \\Delta/2]$, with density $1/\\Delta$.\n- $$D = \\int_{-\\Delta/2}^{\\Delta/2} q^2\\,\\frac{1}{\\Delta}\\,dq = \\frac{1}{\\Delta}\\left[\\frac{q^3}{3}\\right]_{-\\Delta/2}^{\\Delta/2} = \\frac{1}{\\Delta}\\cdot\\frac{2}{3}\\cdot\\frac{\\Delta^3}{8} = \\frac{\\Delta^2}{12}$$\n- With $\\Delta = 2A/2^R$: $D = \\dfrac{4A^2}{12}\\,2^{-2R} = \\dfrac{A^2}{3}\\,2^{-2R}$ (in general $D(R) \\approx \\varepsilon\\,\\sigma^2\\,2^{-2R}$).\n- For a uniform input on $(-A, A)$, $\\sigma_x^2 = A^2/3$, so $\\mathrm{SNR} = \\sigma_x^2/D = 2^{2R}$ and $\\mathrm{SNR_{dB}} = 10\\log_{10} 2^{2R} = 20R\\log_{10}2 \\approx 6.02\\,R$ dB.\n- Each extra bit halves $\\Delta$, divides $D$ by 4 and adds **6 dB** (e.g. 16-bit audio ≈ 96 dB)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why is a quantizer usually followed by an entropy coder, and what is the advantage of a deadzone quantizer at low rate?",
+          "solution": "- After quantization the indices are not equally likely (small values are much more frequent), so an entropy coder (Huffman, …) spends about $H(k)$ bits instead of $\\log_2 L$. What counts is then the **entropy of the indices**, not the number of levels.\n- So the number of levels need not be limited: extra levels at the extremes are rarely used, cost almost no bits, and remove the overload error.\n- **Deadzone**: $k = \\mathrm{sign}(x)\\lfloor |x|/\\Delta \\rfloor$, reconstruction $x^* = \\mathrm{sign}(k)(|k| + 0.5)\\Delta$ ($0$ if $k = 0$). The zero interval becomes $(-\\Delta, \\Delta)$, twice as wide: more values become exactly 0 → lower entropy, long zero runs for run-length coding → fewer bits, at the price of a larger error. At low rate it gives the better rate–distortion trade-off; run-length and entropy coders (as in JPEG's zero-run coding) exploit the many zeros it creates."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai",
+      "admin_notes": "Deadzone rule is the course formula (part 1, §9.6). Real codecs often reconstruct with an offset below 0.5: accept any offset the student states and applies consistently."
+    },
+    {
+      "id": "q2",
+      "status": "published",
+      "topics": [
+        "generative"
+      ],
+      "points": 12,
+      "text": "**Generative Adversarial Networks.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What does a generative model learn? Describe the GAN framework and write its minimax objective.",
+          "solution": "- A **discriminative** model answers \"what is this?\"; a **generative** model learns the distribution $p(x)$ of the data, so it can produce new realistic samples. Instead of writing $p(x)$ explicitly (maximum likelihood), a GAN learns to **sample** from it.\n- Two networks: the **generator** $G$ maps a random latent vector $z \\sim P_z$ (e.g. Gaussian) to an image $G(z)$; the **discriminator** $D$ outputs the probability that its input is real. the problem becomes supervised for $D$ (real/fake labels are known).\n- Objective:\n$$\\min_G \\max_D\\; \\mathbb{E}_{x\\sim P_r}[\\log D(x)] + \\mathbb{E}_{z\\sim P_z}[\\log(1 - D(G(z)))]$$\n- **Alternating training**: fix $G$ and update $D$ to maximise (binary cross-entropy: 1 on real, 0 on fake); fix $D$ and update $G$ to make $D$ say \"real\" on fakes. There is no convergence guarantee for a minimax game; $D$ and $G$ must stay balanced (rule of thumb: $D$ around 50% accuracy)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "What does the original GAN optimise when $D$ is optimal? Explain why GANs are hard to train, the $-\\log D$ trick and mode collapse.",
+          "solution": "- With the optimal $D$, $G$ minimises $2\\,JSD(P_r\\|P_g) - 2\\log 2$: the **Jensen–Shannon divergence**, a compromise between $KL(P_r\\|P_g)$ (penalises missing modes) and $KL(P_g\\|P_r)$ (penalises unrealistic samples).\n- **Disjoint supports**: natural images live on a low-dimensional manifold, so $P_r$ and $P_g$ often do not overlap; a perfect $D$ separates them and the JSD is constant ($\\log 2$): **no useful gradient** for $G$.\n- **$-\\log D$ trick**: at the start $D(G(z)) \\approx 0$ and $\\log(1 - D)$ is flat, so $G$ minimises $\\mathbb{E}[-\\log D(G(z))]$ instead. With $D = 0.01$ the derivative is $-100$ instead of $-1.01$: much stronger early signal. But this objective equals $KL(P_g\\|P_r) - 2JSD$: unstable, and it penalises fake samples much more than missing modes.\n- **Mode collapse**: $G$ finds one kind of sample that fools $D$ and produces only that (e.g. one digit), covering one mode of the data instead of all."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain the Wasserstein GAN and why it trains better.",
+          "solution": "- **Wasserstein (earth mover's) distance**: the minimum cost of moving the probability mass of $P_g$ onto $P_r$ (amount × distance).\n- Example: $P_r$ all mass at 0, $P_g$ all mass at $\\theta$: $W = |\\theta|$, which decreases smoothly as $\\theta \\to 0$ and gives a gradient; the JSD is $\\log 2$ for every $\\theta \\ne 0$ (constant, zero gradient).\n- Dual form (Kantorovich–Rubinstein): $\\min_G \\max_{\\|D\\|_L \\le 1} \\mathbb{E}_{x\\sim P_r}[D(x)] - \\mathbb{E}_z[D(G(z))]$. $D$ becomes a **critic** that outputs a real number (no sigmoid) and must be 1-Lipschitz.\n- **WGAN-GP** enforces the Lipschitz constraint with a gradient penalty $\\lambda\\,\\mathbb{E}[(\\|\\nabla_{\\hat x} D(\\hat x)\\| - 1)^2]$ at random interpolations $\\hat x = \\varepsilon x + (1-\\varepsilon)\\tilde x$ between real and generated images.\n- Result: meaningful gradients even when the distributions do not overlap, more stable training and less mode collapse."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "sim-6",
+  "kind": "practice",
+  "title": "IVPL Simulation 6 (unofficial)",
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "published",
+      "topics": [
+        "filtering"
+      ],
+      "points": 12,
+      "text": "**2D filtering of images.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Define 2D convolution and explain how it is computed in practice. How are the borders handled, and what is a separable filter?",
+          "solution": "- $y[m,n] = \\sum_k \\sum_l h[k,l]\\,x[m-k, n-l]$: place the mask (the impulse response $h$ **flipped** by 180°) on each pixel, multiply point by point, sum, move one pixel. For symmetric kernels the flip does not matter; correlation (no flip) changes the sign of derivative kernels.\n- Example: $3\\times3$ mean on a window with sum 27 gives $27/9 = 3$.\n- **Borders**: the mask goes outside the image. Zero padding creates a dark frame; **symmetric extension** (mirror the image) avoids artifacts.\n- **Separable** filter: $h[k,l] = h_1[k]\\,h_2[l]$ (outer product). Filter the rows with $h_2$, then the columns with $h_1$: $2L$ multiplications per pixel instead of $L^2$ (15×15: 30 instead of 225). Mean and Gaussian filters are separable."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Compare the moving-average and Gaussian low-pass filters, and explain sharpening (edge enhancement).",
+          "solution": "- **Moving average** $L\\times L$: $h = 1/L^2$. Its frequency response has **side lobes** with sign changes: it lets some high frequencies through.\n- **Gaussian**: $h[k,l] = \\frac{1}{C}e^{-(k^2+l^2)/(2\\sigma^2)}$, sampled on $[-3\\sigma, 3\\sigma]$ (size ≈ $6\\sigma+1$), normalised so the weights sum to 1 (mean brightness unchanged). Separable, isotropic, its response decays smoothly with no lobes → nicer blur. Larger kernel or $\\sigma$ = narrower response = more blur.\n- **Sharpening**: edges = $x - \\mathrm{lowpass}(x)$ (a high-pass image, with negative values); sharp $= x + \\alpha\\cdot$edges. A classic high-pass kernel is the Laplacian $\\begin{bmatrix}0&-1&0\\\\-1&4&-1\\\\0&-1&0\\end{bmatrix}$ (sums to 0: flat regions give 0). Do not clip the edge image before adding it back."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why is the median filter better than the mean filter against salt-and-pepper noise? How can filtering be done in the frequency domain, and what is ringing?",
+          "solution": "- **Median**: replace each pixel by the median of its neighbourhood (non-linear). An outlier (0 or 255 among grey values) goes to the end of the sorted list and is ignored, while the mean spreads it to the neighbours and blurs the image. E.g. $\\{1,1,2,3,3,4,4,4,5\\}$ → median 3.\n- **Frequency domain**: since $y = h * x \\iff Y = H\\cdot X$, compute the 2D DFT, multiply by a mask $H(u,v)$, inverse DFT. E.g. an ideal low-pass keeps a disk of radius $r$ around zero frequency.\n- **Ringing**: an ideal (sharp) cut-off corresponds in space to a sinc, which oscillates, so ripples appear around edges. A smooth (Gaussian) mask avoids it."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "published",
+      "topics": [
+        "nn-training"
+      ],
+      "points": 12,
+      "text": "**Cost functions and optimization for classification.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "How is the output of a classification network turned into probabilities? Define softmax and cross-entropy and compute them for the logits $h = [2,\\ 1,\\ 0.1]$ when the true class is the first one.",
+          "solution": "- Multiclass: the last layer has $N$ neurons and a **softmax**: $a_i = e^{h_i}/\\sum_j e^{h_j}$ (positive, sum 1). Binary: one neuron with a sigmoid. Labels are **one-hot** vectors.\n- **Cross-entropy**: $C = -\\sum_i y_i \\log a_i$; with a one-hot $y$ only $C = -\\log(\\text{probability of the right class})$ remains.\n- Example: $e^2 = 7.389$, $e^1 = 2.718$, $e^{0.1} = 1.105$, sum 11.213 → $a = [0.659,\\ 0.242,\\ 0.099]$. True class 1: $C = -\\ln 0.659 = 0.417$. (If the true class were the third: $C = 2.317$.)\n- With softmax + cross-entropy, $\\partial C/\\partial h = a - y = [-0.341,\\ 0.242,\\ 0.099]$."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Why is the cross-entropy preferred to the MSE for classification?",
+          "solution": "- With a sigmoid output and MSE, $C = (a-y)^2$, $a = \\sigma(h)$: $\\partial C/\\partial h = \\sigma'(h)\\cdot 2(a - y)$. When the network is **confidently wrong** ($|h|$ large), $\\sigma'(h) \\approx 0$ and it learns very slowly, exactly when it should learn most.\n- With the cross-entropy, $\\partial C/\\partial a = -y/a + (1-y)/(1-a)$ and $\\partial a/\\partial h = a(1-a)$; their product is $\\partial C/\\partial h = a - y$: the derivative of the sigmoid cancels.\n- Example: $y = 1$, $h = -4$, $a = 0.018$: MSE gradient $0.0177 \\cdot 2 \\cdot (-0.982) = -0.035$; cross-entropy gradient $-0.982$, a step 28 times larger.\n- For **regression** the MSE is appropriate, with no activation on the last layer."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain stochastic gradient descent with minibatches, the choice of the learning rate and the Adam optimizer.",
+          "solution": "- The cost is an average over all $N$ examples; computing the exact gradient at every step is too expensive. **SGD** estimates it on a random **minibatch** of $B$ examples: $g = \\frac1B\\sum_{i=1}^B \\nabla_w C_{x_i}$, $w \\leftarrow w - \\eta g$. One **epoch** = $N/B$ iterations. Large batches: more precise gradient, better GPU use; small batches: noisier, which can help escape bad local minima.\n- **Learning rate** $\\eta$: too large overshoots and diverges (cost rises or becomes NaN), too small is slow. **Learning-rate decay**: start larger, then reduce it.\n- **Adam**: keeps moving averages of the gradient, $m \\leftarrow \\beta_1 m + (1-\\beta_1)g$ (momentum), and of its square, $v \\leftarrow \\beta_2 v + (1-\\beta_2)g^2$, and updates $w \\leftarrow w - \\eta\\,m/(\\sqrt v + \\varepsilon)$: every weight gets its own step size ($\\beta_1 = 0.9$, $\\beta_2 = 0.999$ typical; the full algorithm uses bias-corrected $\\hat m = m/(1-\\beta_1^t)$, $\\hat v = v/(1-\\beta_2^t)$)."
+        }
+      ],
+      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "solution_author": "ai",
+      "admin_notes": "The course summary (part 2, §4.5) omits Adam's bias correction: accept answers with or without it."
+    }
+  ]
+}
