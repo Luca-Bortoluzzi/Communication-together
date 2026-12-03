@@ -8,7 +8,7 @@
   "exercises": [
     {
       "id": "ex1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "evaluation-metrics",
@@ -55,7 +55,7 @@
     },
     {
       "id": "ex2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "evaluation-metrics",
@@ -102,7 +102,7 @@
     },
     {
       "id": "ex3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "evaluation-metrics",
@@ -150,7 +150,7 @@
     },
     {
       "id": "ex4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "evaluation-metrics"
       ],
@@ -261,7 +261,7 @@
     },
     {
       "id": "ex5",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "evaluation-metrics"
       ],
@@ -335,7 +335,7 @@
     },
     {
       "id": "ex6",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "evaluation-metrics"
       ],
@@ -405,7 +405,7 @@
     },
     {
       "id": "ex7",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "evaluation-metrics"
@@ -462,7 +462,7 @@
     },
     {
       "id": "ex8",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "evaluation-metrics"
       ],
@@ -532,7 +532,7 @@
     },
     {
       "id": "ex9",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "evaluation-metrics"
@@ -607,7 +607,7 @@
     },
     {
       "id": "ex10",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "evaluation-metrics"
       ],

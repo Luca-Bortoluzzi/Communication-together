@@ -8,7 +8,7 @@
   "exercises": [
     {
       "id": "ex1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "pca",
@@ -58,7 +58,7 @@
     },
     {
       "id": "ex2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "models",
@@ -107,7 +107,7 @@
     },
     {
       "id": "ex3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "models",
@@ -157,7 +157,7 @@
     },
     {
       "id": "ex4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "pca",
         "statistics"
@@ -246,7 +246,7 @@
     },
     {
       "id": "ex5",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "neural-networks",
         "gradient-descent",
@@ -325,7 +325,7 @@
     },
     {
       "id": "ex6",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "evaluation-metrics"
       ],
@@ -419,7 +419,7 @@
     },
     {
       "id": "ex7",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "models"
       ],
@@ -468,7 +468,7 @@
     },
     {
       "id": "ex8",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering"
       ],
@@ -518,7 +518,7 @@
     },
     {
       "id": "ex9",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "evaluation-metrics"
       ],
@@ -556,7 +556,7 @@
     },
     {
       "id": "ex10",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "numpy",
         "neural-networks"

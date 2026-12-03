@@ -8,7 +8,7 @@
   "exercises": [
     {
       "id": "ex1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "clustering",
@@ -57,7 +57,7 @@
     },
     {
       "id": "ex2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "pca",
@@ -106,7 +106,7 @@
     },
     {
       "id": "ex3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "clustering",
@@ -156,7 +156,7 @@
     },
     {
       "id": "ex4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering"
       ],
@@ -188,7 +188,7 @@
     },
     {
       "id": "ex5",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "neural-networks",
         "empirical-risk"
@@ -259,7 +259,7 @@
     },
     {
       "id": "ex6",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "probability"
@@ -311,7 +311,7 @@
     },
     {
       "id": "ex7",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "decision-trees"
       ],
@@ -362,7 +362,7 @@
     },
     {
       "id": "ex8",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "distance-similarity"
@@ -395,7 +395,7 @@
     },
     {
       "id": "ex9",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "pca",
         "distance-similarity"
@@ -436,7 +436,7 @@
     },
     {
       "id": "ex10",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "empirical-risk",
         "neural-networks"

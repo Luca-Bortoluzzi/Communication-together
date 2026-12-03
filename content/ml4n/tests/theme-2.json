@@ -8,7 +8,7 @@
   "exercises": [
     {
       "id": "ex1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "empirical-risk",
@@ -56,7 +56,7 @@
     },
     {
       "id": "ex2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "gradient-descent",
@@ -103,7 +103,7 @@
     },
     {
       "id": "ex3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "empirical-risk",
@@ -150,7 +150,7 @@
     },
     {
       "id": "ex4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "empirical-risk"
       ],
@@ -203,7 +203,7 @@
     },
     {
       "id": "ex5",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "gradient-descent"
       ],
@@ -263,7 +263,7 @@
     },
     {
       "id": "ex6",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "empirical-risk"
       ],
@@ -329,7 +329,7 @@
     },
     {
       "id": "ex7",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "empirical-risk",
         "models"
@@ -408,7 +408,7 @@
     },
     {
       "id": "ex8",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "evaluation-metrics"
       ],
@@ -476,7 +476,7 @@
     },
     {
       "id": "ex9",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "models",
         "empirical-risk"
@@ -539,7 +539,7 @@
     },
     {
       "id": "ex10",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "gradient-descent"
       ],

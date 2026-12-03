@@ -8,7 +8,7 @@
   "exercises": [
     {
       "id": "ex1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "clustering"
@@ -55,7 +55,7 @@
     },
     {
       "id": "ex2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "clustering"
@@ -101,7 +101,7 @@
     },
     {
       "id": "ex3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "true-false",
         "clustering"
@@ -147,7 +147,7 @@
     },
     {
       "id": "ex4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering"
       ],
@@ -203,7 +203,7 @@
     },
     {
       "id": "ex5",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "distance-similarity"
@@ -300,7 +300,7 @@
     },
     {
       "id": "ex6",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "distance-similarity"
@@ -375,7 +375,7 @@
     },
     {
       "id": "ex7",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "distance-similarity"
@@ -502,7 +502,7 @@
     },
     {
       "id": "ex8",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "probability"
@@ -569,7 +569,7 @@
     },
     {
       "id": "ex9",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering"
       ],
@@ -635,7 +635,7 @@
     },
     {
       "id": "ex10",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "clustering",
         "evaluation-metrics"
