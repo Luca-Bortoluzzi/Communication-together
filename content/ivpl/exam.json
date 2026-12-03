@@ -2,6 +2,7 @@
   "id": "ivpl",
   "name": "Image and Video Processing and Learning",
   "short": "IVPL",
+  "info": "### Exam\n- 1-hour written test, **up to 24 points**, typically **2 open questions**.\n- Group project, **up to 9 points**.\n\n### Group project\n- Alone or in groups of up to 3, in Python. Every group gets the same project.\n- It should take about one day of work, presentation included.\n- You upload your solution to a server that scores it: the project grade comes from the server score and the presentation.\n- The presentation is on **a single date in January, no other dates possible**: check it on the course page.\n\n### Labs\n8 sessions in the classroom with your own laptop and Python. No report is needed; the dates are in the \"Intro\" file on Portale della Didattica.\n\n### Final grade\nIVPL is one half of *Signal, Image and Video Processing and Learning* (it shares the timetable with SPMA): final grade = (SPMA + IVPL) / 2, and **both** grades must be at least 15.",
   "notes": [
     {
       "title": "Summary part 1: image & video processing",

@@ -10,13 +10,19 @@
       "id": "spma",
       "name": "Signal Processing: Methods and Algorithms",
       "short": "SPMA",
-      "description": "Course notes, a formula compendium and two unofficial 40-question mock pre-tests."
+      "description": "Course notes, a formula compendium, two unofficial pre-test practice tests and a generated exam in the real format."
     },
     {
       "id": "ivpl",
       "name": "Image and Video Processing and Learning",
       "short": "IVPL",
-      "description": "Two illustrated summaries: image & video processing and deep neural networks."
+      "description": "Exam format and two illustrated summaries: image & video processing and deep neural networks."
+    },
+    {
+      "id": "comm-sys",
+      "name": "Communication Systems",
+      "short": "CS",
+      "description": "How the exam works: written test, assignments, Exam A or Exam B."
     }
   ]
 }

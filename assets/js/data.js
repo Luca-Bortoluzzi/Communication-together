@@ -32,14 +32,15 @@ export function sectionize(tests) {
 }
 
 /**
- * Sections of the exam page, in order. Notes are always shown; an exam without tests
- * (notes only) has nothing to practise, so the test sections are hidden.
+ * Sections of the exam page, in order. "About the exam" when exam.info is set; notes are
+ * always shown; an exam without tests has nothing to practise, so the test sections are hidden.
  */
 export function examSections(exam) {
+  const about = typeof exam.info === 'string' && exam.info.trim() !== '' ? ['about'] : [];
   const hasTests = Array.isArray(exam.tests) && exam.tests.length > 0;
-  if (!hasTests) return ['notes'];
+  if (!hasTests) return [...about, 'notes'];
   const hasGenerated = Array.isArray(exam.generated_structure) && exam.generated_structure.length > 0;
-  return ['notes', 'past', 'practice', ...(hasGenerated ? ['generated'] : []), 'results'];
+  return [...about, 'notes', 'past', 'practice', ...(hasGenerated ? ['generated'] : []), 'results'];
 }
 
 export const KIND_LABEL = Object.freeze({

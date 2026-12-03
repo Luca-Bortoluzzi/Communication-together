@@ -85,7 +85,19 @@ test('exam.json: a notes-only exam needs no duration, points, topics or generate
 test('exam.json: an exam with neither tests nor notes is an error', () => {
   const r = makeReport();
   validateExam({ id: 'x', name: 'X', tests: [] }, { where: 'e', expectedId: 'x', fileExists: () => true, report: r });
-  hasError(r, /needs at least one test or one note/);
+  hasError(r, /needs at least one test, one note or an info text/);
+});
+
+test('exam.json: an info-only exam is valid, and info must be non-empty markdown', () => {
+  const ok = makeReport();
+  validateExam({ id: 'cs', name: 'CS', tests: [], info: '## Exam\n2 hours' }, { where: 'e', expectedId: 'cs', fileExists: () => true, report: ok });
+  assert.deepEqual(ok.errors, []);
+  for (const info of ['', '   ', 42, ['x']]) {
+    const r = makeReport();
+    validateExam({ id: 'cs', name: 'CS', tests: [], notes: [{ title: 'N', file: 'notes/a.pdf' }], info },
+      { where: 'e', expectedId: 'cs', fileExists: () => true, report: r });
+    hasError(r, /info must be a non-empty string/);
+  }
 });
 
 test('exam.json: an exam with tests still needs duration, points, topics and generated structure', () => {

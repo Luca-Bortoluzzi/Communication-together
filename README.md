@@ -8,7 +8,8 @@ timer, automatic grading of true/false, multiple-choice and numeric answers, and
 solutions for open questions. No account: your attempts and results stay in your browser.
 
 **Current exams:** ML4N (Machine Learning for Networking), SPMA (Signal Processing:
-Methods and Algorithms), IVPL (Image and Video Processing and Learning, notes only for now).
+Methods and Algorithms), IVPL (Image and Video Processing and Learning, notes only for now),
+CS (Communication Systems, exam information only for now).
 
 ## For students
 Open the site, pick an exam, start a test. Answers are saved as you type (you can

@@ -1,9 +1,9 @@
 {
   "id": "mock-2",
   "kind": "practice",
-  "title": "SPMA Mock Pre-test 2 (unofficial)",
-  "duration_min": 60,
-  "total_points": 40,
+  "title": "SPMA Pre-test practice 2 (unofficial)",
+  "duration_min": 160,
+  "total_points": 80,
   "source_pdf": "SPMA_80_Mock_Exams_Compendium.pdf",
   "exercises": [
     {
@@ -12,7 +12,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The Discrete-Time Fourier Transform of a real discrete signal $x[n]$ is evaluated at frequency $f = 1.35$. Due to the fundamental periodicity of the DTFT, $X(e^{j2\\pi(1.35)})$ is identical to evaluating the DTFT at:",
       "parts": [
         {
@@ -56,7 +56,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Consider the discrete-time sinusoid $x[n] = 5\\sin\\left(\\frac{3\\pi}{8}n + \\frac{\\pi}{4}\\right)$. What is the fundamental period $N$ of this sequence in samples?",
       "parts": [
         {
@@ -100,7 +100,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A causal discrete-time signal is defined as $x[n] = 3\\cdot(0.8)^n u[n] - 2\\cdot(-0.5)^n u[n]$. What is the Region of Convergence (ROC) of its Z-transform $X(z)$?",
       "parts": [
         {
@@ -144,7 +144,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A causal LTI system has transfer function $H(z) = \\dfrac{1}{1 - 0.25z^{-2}}$. Using partial fraction expansion, what is its impulse response $h[n]$ for $n \\geq 0$?",
       "parts": [
         {
@@ -188,7 +188,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "An LTI digital filter is governed by $y[n] = 0.5y[n-1] + x[n]$. If the system is initially at rest ($y[-1] = 0$) and the input is the unit step $x[n] = u[n]$, what is the value of the output at $n = 2$?",
       "parts": [
         {
@@ -232,7 +232,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A discrete-time causal filter has transfer function:\n\n$$H(z) = \\frac{z^2 - 2z + 1}{(z - 0.9)(z + 0.6)(z - 1.05)}$$\n\nIs this system BIBO stable?",
       "parts": [
         {
@@ -276,7 +276,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "An FIR filter has impulse response $h[n] = [b_0, b_1, b_2, b_3, b_4]$ of length $M + 1 = 5$. Under what condition on its coefficients is the filter guaranteed to have strictly linear phase (constant group delay)?",
       "parts": [
         {
@@ -321,7 +321,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A discrete-time sequence $x[n]$ has total energy $E_x = \\sum_{n=-\\infty}^{\\infty}|x[n]|^2 = 12$. If its DTFT is $X(e^{j2\\pi f})$, what is the value of the integral $\\int_{-1/2}^{1/2}|X(e^{j2\\pi f})|^2\\,df$?",
       "parts": [
         {
@@ -365,7 +365,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In the theory of random processes, what is the fundamental difference between a horizontal slice and a vertical slice?",
       "parts": [
         {
@@ -409,7 +409,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A discrete-time random process has mean $\\mu_X[n] = 3$ for all $n$, and autocorrelation $r_X[n_1, n_2] = 9 + 4\\cdot(0.5)^{|n_1 - n_2|}\\cos\\left(\\frac{\\pi}{2}(n_1 + n_2)\\right)$. Is this process Wide-Sense Stationary?",
       "parts": [
         {
@@ -453,7 +453,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A real-valued WSS random process has variance $\\sigma_X^2 = 7$ and non-zero mean $\\mu_X = -3$. What is the maximum possible value that its autocorrelation function $r_X[l]$ can attain at any lag $l$?",
       "parts": [
         {
@@ -497,7 +497,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "An engineer measures the power spectral density of frequency fluctuations in a rubidium atomic clock and finds that the PSD follows $P(f) \\propto \\frac{1}{|f|}$. According to Lecture 3, this noise is classified as:",
       "parts": [
         {
@@ -541,7 +541,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Can a non-stationary random process (such as a signal with time-varying mean $\\mu[n]$) ever be mean-ergodic?",
       "parts": [
         {
@@ -586,7 +586,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Let $X$ and $Y$ be two jointly Gaussian random variables with covariance $c_{XY} = E\\{(X - \\mu_X)(Y - \\mu_Y)\\} = 0$. Which statement is mathematically rigorous?",
       "parts": [
         {
@@ -630,7 +630,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A discrete-time WSS process $X[n]$ with mean $\\mu_X = 4$ is passed through a 3-tap FIR filter:\n\n$$y[n] = 0.2x[n] + 0.5x[n-1] + 0.3x[n-2]$$\n\nWhat is the mean of the output process $\\mu_Y$?",
       "parts": [
         {
@@ -674,7 +674,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Zero-mean discrete white noise $F[n]$ with variance $\\sigma^2 = 5$ is fed into an LTI filter with transfer function $H(z) = 1 - z^{-1}$. What is the output Power Spectral Density $P_Y(e^{j2\\pi f})$?",
       "parts": [
         {
@@ -718,7 +718,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Let $W(t) = \\int_0^t F(\\tau)\\,d\\tau$ with $W(0) = 0$ be the standard continuous Wiener process driven by continuous zero-mean white noise with parameter $\\sigma^2 = 3$. What is $E\\{W(10)\\}$?",
       "parts": [
         {
@@ -762,7 +762,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For the Wiener process $W(t) = \\int_0^t F(\\tau)\\,d\\tau$ with white-noise parameter $\\sigma^2 = 3$, what is the cross-correlation between the process at $t_1 = 4$ s and $t_2 = 9$ s, i.e., $E\\{W(4)W(9)\\}$?",
       "parts": [
         {
@@ -807,7 +807,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Why does the continuous Wiener process $W(t)$ fail to be Wide-Sense Stationary?",
       "parts": [
         {
@@ -851,7 +851,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In simulating a discrete-time Wiener process $W[n]$ with sampling period $T_s = 0.04$ s and noise parameter $\\sigma = 2$, what is the multiplier of the standard normal random number $F[n] \\sim \\mathcal{N}(0, 1)$ in the update equation $W[n] = W[n-1] + \\Delta W[n]$?",
       "parts": [
         {
@@ -895,7 +895,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The Langevin equation for a particle with mass $m = 1$ and friction $\\beta > 0$ is $\\dfrac{dv(t)}{dt} + \\beta v(t) = F(t)$ with $v(0) = 0$. This system is mathematically equivalent to an LTI system driven by white noise $F(t)$ whose impulse response is:",
       "parts": [
         {
@@ -939,7 +939,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For the Langevin system $\\dfrac{dv}{dt} + 2v = F(t)$ with $v(0) = 0$, where $F(t)$ is white noise with parameter $\\sigma^2 = 8$, what is the velocity variance $\\sigma_v^2(t)$ at time $t = 1$ second?",
       "parts": [
         {
@@ -983,7 +983,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For the Langevin system $\\dfrac{dv}{dt} + \\beta v = F(t)$ with $\\beta = 2$ and white-noise parameter $\\sigma^2 = 8$, what is the steady-state variance $\\sigma_{v,\\infty}^2 = \\lim_{t\\to\\infty}\\sigma_v^2(t)$?",
       "parts": [
         {
@@ -1028,7 +1028,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For the Langevin system $\\dfrac{dv}{dt} + \\beta v = F(t)$ with $\\beta = 2$ and white-noise parameter $\\sigma^2 = 8$, how should the initial velocity $v(0)$ be initialized at $t = 0$ so that the velocity process $v(t)$ is Wide-Sense Stationary for all $t \\geq 0$?",
       "parts": [
         {
@@ -1073,7 +1073,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "An estimator $\\hat\\theta$ of an unknown physical constant $\\theta = 10.0$ has an expected value of $E\\{\\hat\\theta\\} = 9.4$. What is the bias $b(\\hat\\theta)$, and what does it represent physically?",
       "parts": [
         {
@@ -1117,7 +1117,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "An estimator $\\hat\\theta$ has a standard deviation of $\\sigma_{\\hat\\theta} = 4$ and a bias of $b(\\hat\\theta) = -3$. What is the Mean Square Error (MSE) of this estimator?",
       "parts": [
         {
@@ -1161,7 +1161,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "An engineer averages $N = 64$ independent temperature readings corrupted by zero-mean white Gaussian noise with variance $\\sigma^2 = 16$. What is the variance $\\mathrm{Var}\\{\\hat\\mu\\}$ and standard deviation $\\sigma_{\\hat\\mu}$ of the sample mean estimator?",
       "parts": [
         {
@@ -1205,7 +1205,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A precision measurement system currently uses $N = 25$ sensors and achieves an uncertainty of $\\sigma_{\\hat\\mu} = 0.6$ mm. If the engineering specification requires reducing the uncertainty to $\\sigma_{\\hat\\mu} = 0.1$ mm (a factor of 6 reduction), what is the total number of sensors $N_{new}$ required?",
       "parts": [
         {
@@ -1249,7 +1249,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Ten independent samples ($N = 10$) are taken from a Gaussian process with unknown mean $\\mu$ and true variance $\\sigma^2 = 20$. If the variance is estimated using the formula $\\hat\\sigma_{10}^2 = \\frac{1}{10}\\sum_{n=0}^{9}(X[n] - \\hat\\mu)^2$, what is $E\\{\\hat\\sigma_{10}^2\\}$?",
       "parts": [
         {
@@ -1293,7 +1293,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Why does the unbiased autocorrelation estimator $\\hat r_{unb}[l] = \\frac{1}{N - |l|}\\sum_{n=0}^{N-1-|l|} X[n]X[n+|l|]$ exhibit violent fluctuations when the lag $|l|$ is close to $N - 1$?",
       "parts": [
         {
@@ -1337,7 +1337,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The expected value of the biased autocorrelation estimator is $E\\{\\hat r_{bi}[l]\\} = w_B[l]\\cdot r[l]$. What is the functional form of the window $w_B[l]$ for $|l| \\leq N - 1$?",
       "parts": [
         {
@@ -1381,7 +1381,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Which property of the biased autocorrelation estimator $\\hat r_{bi}[l]$ guarantees that its sample autocorrelation matrix $\\hat{\\mathbf R}$ is strictly positive semidefinite?",
       "parts": [
         {
@@ -1426,7 +1426,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Let $X(e^{j2\\pi f}) = \\sum_{n=0}^{N-1}X[n]e^{-j2\\pi f n}$ be the DTFT of $N$ data samples. The basic periodogram $I(f) = \\frac{1}{N}|X(e^{j2\\pi f})|^2$ is mathematically identical to:",
       "parts": [
         {
@@ -1470,7 +1470,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The expected value of the basic periodogram is $E\\{I(f)\\} = P(f) \\ast W_B(f)$, where $W_B(f)$ is the Fejér kernel. What is the mathematical expression for $W_B(f)$?",
       "parts": [
         {
@@ -1514,7 +1514,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Because the Fejér kernel $W_B(f)$ converges to the Dirac delta function $\\delta(f)$ as the sample size $N \\to \\infty$, the basic periodogram is:",
       "parts": [
         {
@@ -1558,7 +1558,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For a Gaussian random process, the asymptotic variance of the basic periodogram is $\\lim_{N\\to\\infty}\\mathrm{Var}\\{I(f)\\} \\approx P^2(f)$. What is the fundamental consequence of this result?",
       "parts": [
         {
@@ -1602,7 +1602,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Why does the Modified Periodogram (which multiplies data by a Hamming or Hann taper window before computing the FFT) reduce Global Bias?",
       "parts": [
         {
@@ -1646,7 +1646,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In Bartlett's method, $N = 10{,}000$ samples are split into $M_B = 20$ non-overlapping segments of length $N_B = 500$. By approximately what factor is the variance of the spectral estimate reduced compared to the basic periodogram?",
       "parts": [
         {
@@ -1690,7 +1690,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Why does Welch's method achieve superior frequency resolution compared to Bartlett's method for a fixed total data length $N$ and the same number of averaged segments $M$?",
       "parts": [
         {
@@ -1734,7 +1734,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In the Blackman-Tukey spectral estimator $\\hat P_{BT}(f) = \\sum_{l=-M}^{M} w_{lag}[l]\\,\\hat r_{bi}[l]\\,e^{-j2\\pi f l}$, the maximum lag is chosen such that $M \\ll N$. What is the trade-off involved in choosing $M$?",
       "parts": [
         {

@@ -177,7 +177,9 @@ export function validateExam(exam, ctx) {
   // optional for it, but still checked when present.
   const hasTests = Array.isArray(exam.tests) && exam.tests.length > 0;
   const hasNotes = Array.isArray(exam.notes) && exam.notes.length > 0;
-  if (!hasTests && !hasNotes) r.error(where, 'an exam needs at least one test or one note');
+  const hasInfo = nonEmpty(exam.info);
+  if (exam.info !== undefined && !hasInfo) r.error(where, 'info must be a non-empty string (markdown)');
+  if (!hasTests && !hasNotes && !hasInfo) r.error(where, 'an exam needs at least one test, one note or an info text');
   if ((hasTests || exam.duration_min !== undefined) && (!isNum(exam.duration_min) || exam.duration_min <= 0))
     r.error(where, 'duration_min must be a positive number');
   if ((hasTests || exam.total_points !== undefined) && (!isNum(exam.total_points) || exam.total_points <= 0))

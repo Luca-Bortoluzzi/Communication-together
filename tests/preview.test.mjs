@@ -42,3 +42,11 @@ test('exam page sections: a notes-only exam shows only its notes', async () => {
     ['notes', 'past', 'practice', 'generated', 'results']);
   assert.deepEqual(examSections({ tests: ['a'] }), ['notes', 'past', 'practice', 'results']);
 });
+
+test('exam page sections: "About the exam" comes first when the exam has an info text', async () => {
+  const { examSections } = await import('../assets/js/data.js');
+  assert.deepEqual(examSections({ tests: [], info: '## Exam' }), ['about', 'notes']);
+  assert.deepEqual(examSections({ tests: ['a'], info: 'x', generated_structure: [{ id: 'g' }] }),
+    ['about', 'notes', 'past', 'practice', 'generated', 'results']);
+  assert.deepEqual(examSections({ tests: [], info: '  ' }), ['notes']);
+});

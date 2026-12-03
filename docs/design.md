@@ -88,10 +88,14 @@ warns that a reload will lose it.
   "tests": ["2025-01-28", "sim-a"]
 }
 ```
-**Notes-only exams.** An exam with `"tests": []` needs only `id`, `name` and at least one
-note; `duration_min`, `total_points`, `topics` and `generated_structure` become optional
+**Exam info.** Optional `info` (Markdown, rendered through `markdown.js`) is shown first on
+the exam page as "About the exam": format, grading, rules collected by students.
+
+**Notes-only and info-only exams.** An exam with `"tests": []` needs only `id`, `name` and at
+least one note or an `info` text; `duration_min`, `total_points`, `topics` and `generated_structure` become optional
 (still validated when present). Its page shows only the Notes section
-(`examSections()` in `data.js`); the test sections appear once a test is listed.
+plus "About the exam" if it has `info` (`examSections()` in `data.js`); the test sections
+appear once a test is listed.
 
 `grading.true_false.mode` is `equal_split` (points / statements per right answer, minus
 `wrong_penalty` × share per wrong answer, never below 0) or `all_or_nothing`.

@@ -1,9 +1,9 @@
 {
   "id": "mock-1",
   "kind": "practice",
-  "title": "SPMA Mock Pre-test 1 (unofficial)",
-  "duration_min": 60,
-  "total_points": 40,
+  "title": "SPMA Pre-test practice 1 (unofficial)",
+  "duration_min": 160,
+  "total_points": 80,
   "source_pdf": "SPMA_80_Mock_Exams_Compendium.pdf",
   "exercises": [
     {
@@ -12,7 +12,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The Discrete-Time Fourier Transform (DTFT) of a signal $x[n]$ is defined as $X(e^{j2\\pi f}) = \\sum_{n=-\\infty}^{\\infty} x[n]\\,e^{-j2\\pi f n}$. What is the fundamental period of $X(e^{j2\\pi f})$ with respect to the dimensionless frequency $f$?",
       "parts": [
         {
@@ -56,7 +56,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A discrete-time sequence is given by $x[n] = \\cos(2\\pi f_0 n)$. Under what condition is $x[n]$ strictly periodic in $n$?",
       "parts": [
         {
@@ -100,7 +100,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Two discrete-time signals $x_1[n]$ and $x_2[n]$ have DTFTs $X_1(e^{j2\\pi f})$ and $X_2(e^{j2\\pi f})$. What is the DTFT of their linear convolution $y[n] = x_1[n] \\ast x_2[n]$?",
       "parts": [
         {
@@ -144,7 +144,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A discrete-time LTI system has transfer function $H(z) = \\dfrac{1}{1 - 0.5z^{-1}}$. If the system is known to be causal, what is its Region of Convergence (ROC)?",
       "parts": [
         {
@@ -188,7 +188,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Consider the discrete-time system described by $y[n] - 0.6y[n-1] = 2x[n] + x[n-1]$. What is the system transfer function $H(z) = Y(z)/X(z)$?",
       "parts": [
         {
@@ -232,7 +232,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A causal discrete-time IIR filter has poles at $z = 0.4$, $z = -0.7$, and $z = 1.1$. Is this system Bounded-Input Bounded-Output (BIBO) stable?",
       "parts": [
         {
@@ -277,7 +277,7 @@
       "topics": [
         "signals-systems"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Which of the following statements comparing FIR and IIR filters is TRUE?",
       "parts": [
         {
@@ -322,7 +322,7 @@
         "signals-systems",
         "matlab-labs"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In MATLAB, what does the command `subplot(3, 2, 4)` do?",
       "parts": [
         {
@@ -366,7 +366,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In the study of discrete-time random processes $X[n]$:",
       "parts": [
         {
@@ -411,7 +411,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A discrete-time random process $X[n]$ is Wide-Sense Stationary (WSS) if and only if:",
       "parts": [
         {
@@ -455,7 +455,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For any real-valued discrete-time WSS process $X[n]$ with autocorrelation function $r_X[l]$, which inequality holds for all lags $l$?",
       "parts": [
         {
@@ -499,7 +499,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A WSS random process $X[n]$ has mean $\\mu_X = 4$ and zero-lag autocorrelation $r_X[0] = 25$. What is the variance $\\sigma_X^2$ of this process?",
       "parts": [
         {
@@ -543,7 +543,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "According to the Wiener-Khinchin theorem, how is the total average power $E\\{X^2[n]\\} = r_X[0]$ of a discrete-time WSS process obtained from its Power Spectral Density $P_X(e^{j2\\pi f})$?",
       "parts": [
         {
@@ -587,7 +587,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "A WSS process $X[n]$ with power spectral density $P_X(e^{j2\\pi f})$ is applied to a stable LTI system with frequency response $H(e^{j2\\pi f})$. The output power spectral density $P_Y(e^{j2\\pi f})$ is:",
       "parts": [
         {
@@ -631,7 +631,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For the system in the previous question (a WSS process $X[n]$ applied to a stable LTI system with frequency response $H(e^{j2\\pi f})$), if the input process has mean $\\mu_X$, what is the mean of the output process $\\mu_Y$?",
       "parts": [
         {
@@ -676,7 +676,7 @@
       "topics": [
         "random-processes"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Let $F[n]$ be discrete-time white Gaussian noise with zero mean and variance $\\sigma^2$. What is its autocorrelation function $r_F[l]$ and its Power Spectral Density $P_F(e^{j2\\pi f})$?",
       "parts": [
         {
@@ -720,7 +720,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The continuous-time Wiener process $W(t)$ is defined as $W(t) = \\int_0^t F(\\tau)\\,d\\tau$ with $W(0) = 0$, where $E\\{F(t)\\} = 0$ and $R_F(t_1, t_2) = \\sigma^2\\delta(t_1 - t_2)$. What is the mean $E\\{W(t)\\}$ for all $t \\geq 0$?",
       "parts": [
         {
@@ -764,7 +764,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For two time instants $t_1, t_2 \\geq 0$, what is the autocorrelation function $r_W(t_1, t_2) = E\\{W(t_1)W(t_2)\\}$ of the Wiener process?",
       "parts": [
         {
@@ -808,7 +808,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Is the Wiener process $W(t)$ Wide-Sense Stationary?",
       "parts": [
         {
@@ -852,7 +852,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In Laboratory 3, to simulate $N$ samples of a discrete-time Wiener process $W[n]$ with sampling period $T_s$ and unit variance white Gaussian noise $F[n] \\sim \\mathcal{N}(0, 1)$, what is the recursive update formula?",
       "parts": [
         {
@@ -897,7 +897,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The Langevin equation describing the velocity $v(t)$ of a Brownian particle of mass $m = 1$ with friction coefficient $\\beta > 0$ driven by thermal noise $F(t)$ is $\\dfrac{dv(t)}{dt} + \\beta v(t) = F(t)$. Assuming $v(0) = 0$, what is the analytical solution for $v(t)$?",
       "parts": [
         {
@@ -941,7 +941,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For the Langevin velocity process $v(t)$ solving $\\dfrac{dv(t)}{dt} + \\beta v(t) = F(t)$ with $v(0) = 0$ (white noise $F(t)$ with variance parameter $\\sigma^2$), what is the variance $\\sigma_v^2(t)$ as a function of time $t$?",
       "parts": [
         {
@@ -986,7 +986,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "According to Lecture 5, what is the effective time constant $\\tau$ and the approximate duration of the transient for the variance of the Ornstein-Uhlenbeck process?",
       "parts": [
         {
@@ -1030,7 +1030,7 @@
       "topics": [
         "wiener-langevin"
       ],
-      "points": 1,
+      "points": 2,
       "text": "How can the Ornstein-Uhlenbeck velocity process $v(t)$ be made Wide-Sense Stationary from the instant $t = 0$?",
       "parts": [
         {
@@ -1074,7 +1074,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For an estimator $\\hat\\theta$ of parameter $\\theta$, what is the relationship between Mean Square Error (MSE), Variance ($\\mathrm{Var}\\{\\hat\\theta\\}$), and Bias ($b(\\hat\\theta) = E\\{\\hat\\theta\\} - \\theta$)?",
       "parts": [
         {
@@ -1118,7 +1118,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "An estimator $\\hat\\theta_N$ based on $N$ observations is defined as **consistent** if:",
       "parts": [
         {
@@ -1162,7 +1162,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Let $X[0], \\dots, X[N-1]$ be $N$ independent, identically distributed measurements with mean $\\mu$ and variance $\\sigma^2$. What is the variance of the sample mean estimator $\\hat\\mu = \\frac{1}{N}\\sum_{n=0}^{N-1} X[n]$?",
       "parts": [
         {
@@ -1206,7 +1206,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "According to De Moivre's law (Lecture 7), to reduce the standard deviation of the sample mean estimator by a factor of 4, the number of independent measurements $N$ must be multiplied by:",
       "parts": [
         {
@@ -1250,7 +1250,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "When the true mean $\\mu$ is unknown and replaced by the sample mean $\\hat\\mu$, the estimator $\\hat\\sigma_N^2 = \\frac{1}{N}\\sum_{n=0}^{N-1}(X[n] - \\hat\\mu)^2$ (with i.i.d. samples of variance $\\sigma^2$) has expected value:",
       "parts": [
         {
@@ -1295,7 +1295,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The unbiased autocorrelation estimator is $\\hat r_{unb}[l] = \\frac{1}{N - |l|}\\sum_{n=0}^{N-1-|l|} X[n]X[n+|l|]$. What is its primary operational drawback when $|l| \\to N$?",
       "parts": [
         {
@@ -1339,7 +1339,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The biased autocorrelation estimator is $\\hat r_{bi}[l] = \\frac{1}{N}\\sum_{n=0}^{N-1-|l|} X[n]X[n+|l|]$. What is its expectation and its crucial mathematical property?",
       "parts": [
         {
@@ -1383,7 +1383,7 @@
       "topics": [
         "estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In estimating the time-varying mean $\\hat\\mu[n]$ of a non-stationary signal using a sliding window of length $N_w$ (Labs 4 & 5):",
       "parts": [
         {
@@ -1427,7 +1427,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The basic periodogram $I(f) = \\frac{1}{N}\\left|\\sum_{n=0}^{N-1} X[n]e^{-j2\\pi f n}\\right|^2$ can be expressed exactly as the DTFT of:",
       "parts": [
         {
@@ -1471,7 +1471,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "The expected value of the basic periodogram is given by $E\\{I(f)\\} = P(f) \\ast W_B(f)$, where $W_B(f) = \\frac{1}{N}\\left(\\frac{\\sin(\\pi f N)}{\\sin(\\pi f)}\\right)^2$ is the Fejér kernel. As $N \\to \\infty$, $W_B(f) \\to \\delta(f)$. What does this imply about the bias of the basic periodogram?",
       "parts": [
         {
@@ -1515,7 +1515,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In Lecture 10, how does Prof. Galleani differentiate between **Local Bias** and **Global Bias** in the basic periodogram?",
       "parts": [
         {
@@ -1559,7 +1559,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "For a Gaussian WSS process with true PSD $P(f)$, what is the asymptotic variance of the basic periodogram $\\lim_{N\\to\\infty}\\mathrm{Var}\\{I(f)\\}$?",
       "parts": [
         {
@@ -1603,7 +1603,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In the Modified Periodogram, the signal is multiplied by a taper window $w[n]$ (e.g., Hamming or Hann) before computing the FFT. What is the primary benefit of this technique?",
       "parts": [
         {
@@ -1647,7 +1647,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In Bartlett's method, the signal of length $N$ is divided into $M_B$ non-overlapping segments of length $N_B = N/M_B$. Which statement correctly describes Bartlett's estimator compared to the basic periodogram?",
       "parts": [
         {
@@ -1692,7 +1692,7 @@
       "topics": [
         "spectral-estimation"
       ],
-      "points": 1,
+      "points": 2,
       "text": "Why is Welch's method (overlapping windowed segments) generally superior to Bartlett's method?",
       "parts": [
         {
@@ -1737,7 +1737,7 @@
         "spectral-estimation",
         "matlab-labs"
       ],
-      "points": 1,
+      "points": 2,
       "text": "In Laboratory 5, how is the basic periodogram computed from an $N$-point vector `x` with sampling frequency $F_s = 1$?",
       "parts": [
         {

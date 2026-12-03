@@ -2,22 +2,77 @@
   "id": "spma",
   "name": "Signal Processing: Methods and Algorithms",
   "short": "SPMA",
+  "info": "### Format\n- 1-hour written test, online on Moodle.\n- **15 multiple-choice questions**, 5 options each, **no penalty** for wrong answers.\n- The labs are part of the exam: given a piece of MATLAB code, choose the next line that performs a given action.\n- Passed with a grade of at least **15**. The grade is kept for the whole academic year; if you refuse it, it is lost.\n- Students' advice: prepare as if it were an oral exam.\n\n### Preliminary test\n- Second week of November, 45 minutes, exam-like questions on part of the program.\n- Worth **up to 4 extra points** on the final grade, kept for the whole academic year.\n- The extra points do **not** count towards the threshold of 15: a written test graded 11 is failed even with 4 preliminary points.\n\n### Final grade\nSPMA is one half of *Signal, Image and Video Processing and Learning*: final grade = (SPMA + IVPL) / 2, and **both** grades must be at least 15.\n\n### Program\n1. Discrete-time signals and systems (review)\n2. Non-stationary random processes\n3. Estimation theory\n4. Spectral estimation\n5. Time-frequency analysis\n6. Kalman filter and signal prediction\n7. Detection theory and detector design\n\nThe course has 36 hours of lectures and 24 hours of MATLAB labs (8 sessions); each lab assignment is published with its solution before the session.\n\n### On this site\n- The two **pre-test practice** tests (40 questions each, unofficial) cover parts 1–4 of the program, roughly the scope of the preliminary test. **Time-frequency analysis, the Kalman filter and detection theory are not covered yet**, and only a few questions are about MATLAB code.\n- The **generated exam** follows the real format: 15 questions in 60 minutes, 3 per module. Each question counts 2 points here, so it is graded out of 30. There are no official SPMA exams here yet, so tick *Also use exercises from unofficial practice tests* when you set it up.\n\n### References\n- Oppenheim, Schafer (1989). *Discrete-Time Signal Processing*. Prentice Hall.\n- Manolakis, Ingle, Kogon (2000). *Statistical and Adaptive Signal Processing*. McGraw-Hill.\n- Cohen (1995). *Time-Frequency Analysis*. Prentice Hall (the simplest one).\n- Gelb (1974). *Applied Optimal Estimation*. MIT Press.\n- Kay (1993). *Fundamentals of Statistical Signal Processing, Vol. I: Estimation Theory*. Prentice Hall.\n- Kay (1998). *Fundamentals of Statistical Signal Processing, Vol. II: Detection Theory*. Prentice Hall.",
   "duration_min": 60,
-  "total_points": 40,
+  "total_points": 30,
   "topics": [
-    { "id": "signals-systems", "label": "Discrete-time signals, systems & transforms" },
-    { "id": "random-processes", "label": "Random processes & wide-sense stationarity" },
-    { "id": "wiener-langevin", "label": "Brownian motion, Wiener & Langevin equations" },
-    { "id": "estimation", "label": "Estimation theory & autocorrelation estimators" },
-    { "id": "spectral-estimation", "label": "Spectral estimation (periodograms)" },
-    { "id": "matlab-labs", "label": "MATLAB laboratories" }
+    {
+      "id": "signals-systems",
+      "label": "Discrete-time signals, systems & transforms"
+    },
+    {
+      "id": "random-processes",
+      "label": "Random processes & wide-sense stationarity"
+    },
+    {
+      "id": "wiener-langevin",
+      "label": "Brownian motion, Wiener & Langevin equations"
+    },
+    {
+      "id": "estimation",
+      "label": "Estimation theory & autocorrelation estimators"
+    },
+    {
+      "id": "spectral-estimation",
+      "label": "Spectral estimation (periodograms)"
+    },
+    {
+      "id": "matlab-labs",
+      "label": "MATLAB laboratories"
+    }
   ],
   "generated_structure": [
-    { "id": "signals-systems", "label": "Signals, systems & transforms", "count": 8, "topics": ["signals-systems"] },
-    { "id": "random-processes", "label": "Random processes & WSS", "count": 8, "topics": ["random-processes"] },
-    { "id": "wiener-langevin", "label": "Brownian motion, Wiener & Langevin", "count": 8, "topics": ["wiener-langevin"] },
-    { "id": "estimation", "label": "Estimation theory & autocorrelation", "count": 8, "topics": ["estimation"] },
-    { "id": "spectral-estimation", "label": "Spectral estimation & MATLAB labs", "count": 8, "topics": ["spectral-estimation", "matlab-labs"] }
+    {
+      "id": "signals-systems",
+      "label": "Signals, systems & transforms",
+      "count": 3,
+      "topics": [
+        "signals-systems"
+      ]
+    },
+    {
+      "id": "random-processes",
+      "label": "Random processes & WSS",
+      "count": 3,
+      "topics": [
+        "random-processes"
+      ]
+    },
+    {
+      "id": "wiener-langevin",
+      "label": "Brownian motion, Wiener & Langevin",
+      "count": 3,
+      "topics": [
+        "wiener-langevin"
+      ]
+    },
+    {
+      "id": "estimation",
+      "label": "Estimation theory & autocorrelation",
+      "count": 3,
+      "topics": [
+        "estimation"
+      ]
+    },
+    {
+      "id": "spectral-estimation",
+      "label": "Spectral estimation & MATLAB labs",
+      "count": 3,
+      "topics": [
+        "spectral-estimation",
+        "matlab-labs"
+      ]
+    }
   ],
   "notes": [
     {
@@ -36,5 +91,8 @@
       "description": "Two unofficial 40-question mock pre-tests with the answer key and worked solutions. The same questions are available below as interactive practice tests."
     }
   ],
-  "tests": ["mock-1", "mock-2"]
+  "tests": [
+    "mock-1",
+    "mock-2"
+  ]
 }

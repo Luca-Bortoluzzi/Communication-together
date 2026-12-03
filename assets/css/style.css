@@ -177,6 +177,10 @@ section[tabindex]:focus { outline: none; }
 .test-card p { margin: .4rem 0 .75rem; }
 .notes { padding-left: 1.1rem; }
 .notes p { margin: .1rem 0 .6rem; }
+.exam-info { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .4rem 1.1rem .6rem; }
+.exam-info h3 { font-size: 1rem; margin: .9rem 0 .3rem; }
+.exam-info ul { padding-left: 1.2rem; margin: .3rem 0; }
+.exam-info li { margin: .15rem 0; }
 .structure { padding-left: 1.2rem; }
 .facts { padding-left: 1.2rem; }
 .facts li { margin: .25rem 0; }

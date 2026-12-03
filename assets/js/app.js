@@ -239,7 +239,7 @@ async function viewHome() {
               notes ? `${notes} note${notes === 1 ? '' : 's'}` : null,
               withTests ? `${past} past exam${past === 1 ? '' : 's'}` : null,
               withTests ? `${practice} practice test${practice === 1 ? '' : 's'}` : null,
-            ].filter(Boolean).join(' · ') || 'Coming soon',
+            ].filter(Boolean).join(' · ') || 'Exam information',
             preview && drafts ? [' ', draftBadge()] : null)));
     }),
   );
@@ -308,7 +308,7 @@ async function viewExam(examId) {
   const structure = (exam.generated_structure || []).map((g) => h('li', {}, `${g.count ?? 1} × ${g.label}`));
   const activeGen = findActive(store, examId, 'generated', preview);
 
-  const NAV_LABEL = { notes: 'Notes', past: 'Past exams', practice: 'Practice tests', generated: 'Generated exam', results: 'My results' };
+  const NAV_LABEL = { about: 'About the exam', notes: 'Notes', past: 'Past exams', practice: 'Practice tests', generated: 'Generated exam', results: 'My results' };
   const jump = (id) => (ev) => {
     ev.preventDefault();
     const el = document.getElementById(`sec-${id}`);
@@ -321,11 +321,18 @@ async function viewExam(examId) {
     h('h1', {}, exam.name),
     show('past')
       ? h('p', { class: 'muted' }, [exam.duration_min ? `${exam.duration_min} minutes` : null, exam.total_points ? `${exam.total_points} points` : null].filter(Boolean).join(' · '))
-      : h('p', { class: 'muted' }, 'Study material for this exam. Practice tests will be added here when they are ready.'),
+      : h('p', { class: 'muted' }, notes.length
+          ? 'Study material for this exam. Practice tests will be added here when they are ready.'
+          : 'Exam information. Notes and practice tests will be added here when they are ready.'),
     sections.length > 1
       ? h('nav', { class: 'section-nav', 'aria-label': 'Sections' },
           sections.map((id) => h('a', { href: `#/exam/${examId}`, onclick: jump(id) }, NAV_LABEL[id])))
       : null,
+
+    show('about') ? h('section', { id: 'sec-about', tabindex: '-1', 'aria-labelledby': 'h-about' },
+      h('h2', { id: 'h-about' }, 'About the exam'),
+      md('div', exam.info, { class: 'exam-info' }),
+      h('p', { class: 'muted small' }, 'Collected by students who took the course. Rules can change from year to year: always check the official course page.')) : null,
 
     h('section', { id: 'sec-notes', tabindex: '-1', 'aria-labelledby': 'h-notes' },
       h('h2', { id: 'h-notes' }, 'Notes'),

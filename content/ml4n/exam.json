@@ -2,6 +2,7 @@
   "id": "ml4n",
   "name": "Machine Learning for Networking",
   "short": "ML4N",
+  "info": "Advice from a student who passed the exam in a previous year (the format may change).\n\n### Theory questions\n- The exam starts with multiple-choice / true-false questions on the theory, **with penalties for wrong answers**.\n- The questions are very detailed: no topic and no detail is \"useless\".\n- **On this site wrong true/false answers are not penalised**, so your real score may be lower than the one shown here.\n\n### Exercises\n- Then come handwritten exercises, usually **unlike** those in the slides or in the past exams published by the professor: those alone are not enough to prepare.\n- The exercises are not hard in themselves; the difficulty is applying the theory to a problem you have never seen. Practise with as many different exercises as you can, such as the practice tests and thematic sets on this site.\n\n### Cheat sheet\nYou may bring **one A4 sheet, one side, strictly handwritten**, with anything you want on it: theory, exercises, everything. Learn to write very small.",
   "duration_min": 90,
   "total_points": 32,
   "grading": {
