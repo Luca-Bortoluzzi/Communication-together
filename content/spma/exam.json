@@ -1,0 +1,40 @@
+{
+  "id": "spma",
+  "name": "Signal Processing: Methods and Algorithms",
+  "short": "SPMA",
+  "duration_min": 60,
+  "total_points": 40,
+  "topics": [
+    { "id": "signals-systems", "label": "Discrete-time signals, systems & transforms" },
+    { "id": "random-processes", "label": "Random processes & wide-sense stationarity" },
+    { "id": "wiener-langevin", "label": "Brownian motion, Wiener & Langevin equations" },
+    { "id": "estimation", "label": "Estimation theory & autocorrelation estimators" },
+    { "id": "spectral-estimation", "label": "Spectral estimation (periodograms)" },
+    { "id": "matlab-labs", "label": "MATLAB laboratories" }
+  ],
+  "generated_structure": [
+    { "id": "signals-systems", "label": "Signals, systems & transforms", "count": 8, "topics": ["signals-systems"] },
+    { "id": "random-processes", "label": "Random processes & WSS", "count": 8, "topics": ["random-processes"] },
+    { "id": "wiener-langevin", "label": "Brownian motion, Wiener & Langevin", "count": 8, "topics": ["wiener-langevin"] },
+    { "id": "estimation", "label": "Estimation theory & autocorrelation", "count": 8, "topics": ["estimation"] },
+    { "id": "spectral-estimation", "label": "Spectral estimation & MATLAB labs", "count": 8, "topics": ["spectral-estimation", "matlab-labs"] }
+  ],
+  "notes": [
+    {
+      "title": "Course notes",
+      "file": "notes/spma-course-notes.pdf",
+      "description": "Student notes reorganising the whole course: discrete-time signals and systems, random processes, Wiener and Langevin processes, estimation theory and periodograms."
+    },
+    {
+      "title": "Master theory & derivations",
+      "file": "notes/spma-master-theory-notes.pdf",
+      "description": "Six-page compendium of the key formulas, step-by-step derivations and exam traps (Lectures 1–10)."
+    },
+    {
+      "title": "80-question mock exam compendium",
+      "file": "notes/spma-mock-exams-compendium.pdf",
+      "description": "Two unofficial 40-question mock pre-tests with the answer key and worked solutions. The same questions are available below as interactive practice tests."
+    }
+  ],
+  "tests": ["mock-1", "mock-2"]
+}

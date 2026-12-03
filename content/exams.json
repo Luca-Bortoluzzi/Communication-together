@@ -5,6 +5,18 @@
       "name": "Machine Learning for Networking",
       "short": "ML4N",
       "description": "Past exams, practice tests and a generated exam with the official structure."
+    },
+    {
+      "id": "spma",
+      "name": "Signal Processing: Methods and Algorithms",
+      "short": "SPMA",
+      "description": "Course notes, a formula compendium and two unofficial 40-question mock pre-tests."
+    },
+    {
+      "id": "ivpl",
+      "name": "Image and Video Processing and Learning",
+      "short": "IVPL",
+      "description": "Two illustrated summaries: image & video processing and deep neural networks."
     }
   ]
 }

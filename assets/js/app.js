@@ -11,7 +11,7 @@ import {
 import { partPoints, gradeAttempt, formatScore, DEFAULT_TF_GRADING } from './grading.js';
 import { parseNumber, describeParse, formatNumber } from './numeric.js';
 import {
-  loadExams, loadExam, loadTest, loadAllTests, visibleTest, isVisible, sectionize, KIND_LABEL, exKey, hasDraft,
+  loadExams, loadExam, loadTest, loadAllTests, visibleTest, isVisible, sectionize, examSections, KIND_LABEL, exKey, hasDraft,
 } from './data.js';
 import { generateExam } from './generate.js';
 import { setMarkdown } from './markdown.js';
@@ -214,8 +214,13 @@ async function viewHome() {
     exams.map(async (e) => {
       let past = 0;
       let practice = 0;
+      let notes = 0;
+      let withTests = false;
       let drafts = false;
       try {
+        const exam = await loadExam(e.id);
+        notes = (exam.notes || []).length;
+        withTests = examSections(exam).includes('past');
         const tests = await loadVisibleTests(e.id);
         const s = sectionize(tests);
         past = s.past.length;
@@ -230,13 +235,17 @@ async function viewHome() {
           h('span', { class: 'tile-name' }, e.name),
           e.description ? h('span', { class: 'tile-desc' }, e.description) : null,
           h('span', { class: 'tile-meta' },
-            `${past} past exam${past === 1 ? '' : 's'} · ${practice} practice test${practice === 1 ? '' : 's'}`,
+            [
+              notes ? `${notes} note${notes === 1 ? '' : 's'}` : null,
+              withTests ? `${past} past exam${past === 1 ? '' : 's'}` : null,
+              withTests ? `${practice} practice test${practice === 1 ? '' : 's'}` : null,
+            ].filter(Boolean).join(' · ') || 'Coming soon',
             preview && drafts ? [' ', draftBadge()] : null)));
     }),
   );
   render(
     h('h1', {}, 'Exams'),
-    h('p', { class: 'lead' }, 'Pick an exam to practise with past sessions, unofficial practice tests or a generated exam. No account needed: your attempts and results are saved in this browser.'),
+    h('p', { class: 'lead' }, 'Pick an exam to download the notes and practise with past sessions, unofficial practice tests or a generated exam. No account needed: your attempts and results are saved in this browser.'),
     h('ul', { class: 'tiles' }, tiles),
   );
 }
@@ -262,11 +271,17 @@ async function viewExam(examId) {
   const { past, practice } = sectionize(tests);
   const results = listResults(store, examId).filter((r) => preview || !r.preview);
 
-  const notes = (exam.notes || []).map((n) =>
-    h('li', {},
-      h('a', { href: `content/${examId}/${n.file}`, download: '' }, n.title),
-      h('span', { class: 'muted' }, ' (PDF)'),
-      n.description ? h('p', { class: 'muted small' }, n.description) : null));
+  const sections = examSections(exam);
+  const show = (id) => sections.includes(id);
+  const notes = (exam.notes || []).map((n) => {
+    const href = `content/${examId}/${n.file}`;
+    return h('li', {},
+      h('a', { href, target: '_blank', rel: 'noopener' }, n.title, h('span', { class: 'visually-hidden' }, ' (PDF, opens in a new tab)')),
+      h('span', { class: 'muted', 'aria-hidden': 'true' }, ' (PDF)'),
+      ' · ',
+      h('a', { href, download: '', class: 'small' }, 'Download', h('span', { class: 'visually-hidden' }, ` ${n.title}`)),
+      n.description ? h('p', { class: 'muted small' }, n.description) : null);
+  });
 
   const resultsTable = results.length
     ? h('div', { class: 'table-wrap' }, h('table', { class: 'results' },
@@ -293,38 +308,51 @@ async function viewExam(examId) {
   const structure = (exam.generated_structure || []).map((g) => h('li', {}, `${g.count ?? 1} × ${g.label}`));
   const activeGen = findActive(store, examId, 'generated', preview);
 
+  const NAV_LABEL = { notes: 'Notes', past: 'Past exams', practice: 'Practice tests', generated: 'Generated exam', results: 'My results' };
+  const jump = (id) => (ev) => {
+    ev.preventDefault();
+    const el = document.getElementById(`sec-${id}`);
+    el?.scrollIntoView({ behavior: 'smooth' });
+    el?.focus({ preventScroll: true });
+  };
+
   render(
     h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Exams'), ' / ', exam.short || exam.name),
     h('h1', {}, exam.name),
-    h('p', { class: 'muted' }, `${exam.duration_min} minutes · ${exam.total_points} points`),
-    h('nav', { class: 'section-nav', 'aria-label': 'Sections' },
-      [['notes', 'Notes'], ['past', 'Past exams'], ['practice', 'Practice tests'], ['generated', 'Generated exam'], ['results', 'My results']]
-        .map(([id, label]) => h('a', { href: `#/exam/${examId}`, onclick: (ev) => { ev.preventDefault(); document.getElementById(`sec-${id}`)?.scrollIntoView({ behavior: 'smooth' }); document.getElementById(`sec-${id}`)?.focus({ preventScroll: true }); } }, label))),
+    show('past')
+      ? h('p', { class: 'muted' }, [exam.duration_min ? `${exam.duration_min} minutes` : null, exam.total_points ? `${exam.total_points} points` : null].filter(Boolean).join(' · '))
+      : h('p', { class: 'muted' }, 'Study material for this exam. Practice tests will be added here when they are ready.'),
+    sections.length > 1
+      ? h('nav', { class: 'section-nav', 'aria-label': 'Sections' },
+          sections.map((id) => h('a', { href: `#/exam/${examId}`, onclick: jump(id) }, NAV_LABEL[id])))
+      : null,
 
     h('section', { id: 'sec-notes', tabindex: '-1', 'aria-labelledby': 'h-notes' },
       h('h2', { id: 'h-notes' }, 'Notes'),
-      notes.length ? h('ul', { class: 'notes' }, notes) : h('p', { class: 'muted' }, 'No notes yet.')),
+      notes.length
+        ? [h('p', { class: 'muted small' }, 'Written by students: they may contain mistakes. Each PDF opens in a new tab.'), h('ul', { class: 'notes' }, notes)]
+        : h('p', { class: 'muted' }, 'No notes yet.')),
 
-    h('section', { id: 'sec-past', tabindex: '-1', 'aria-labelledby': 'h-past' },
+    show('past') ? h('section', { id: 'sec-past', tabindex: '-1', 'aria-labelledby': 'h-past' },
       h('h2', { id: 'h-past' }, 'Past exams'),
       h('p', { class: 'muted small' }, 'Official exam sessions, newest first, and the professor\'s sample exam. Solutions are written by students and reviewed before publishing.'),
-      past.length ? h('ul', { class: 'cards' }, past.map((t) => testCard(examId, t))) : h('p', { class: 'muted' }, 'No past exams published yet.')),
+      past.length ? h('ul', { class: 'cards' }, past.map((t) => testCard(examId, t))) : h('p', { class: 'muted' }, 'No past exams published yet.')) : null,
 
-    h('section', { id: 'sec-practice', tabindex: '-1', 'aria-labelledby': 'h-practice' },
+    show('practice') ? h('section', { id: 'sec-practice', tabindex: '-1', 'aria-labelledby': 'h-practice' },
       h('h2', { id: 'h-practice' }, 'Practice tests ', badge('practice')),
       h('p', { class: 'muted small' }, 'Unofficial simulations and thematic sets written to practise. They are not past exams and may differ from the real exam.'),
-      practice.length ? h('ul', { class: 'cards' }, practice.map((t) => testCard(examId, t))) : h('p', { class: 'muted' }, 'No practice tests published yet.')),
+      practice.length ? h('ul', { class: 'cards' }, practice.map((t) => testCard(examId, t))) : h('p', { class: 'muted' }, 'No practice tests published yet.')) : null,
 
-    h('section', { id: 'sec-generated', tabindex: '-1', 'aria-labelledby': 'h-generated' },
+    show('generated') ? h('section', { id: 'sec-generated', tabindex: '-1', 'aria-labelledby': 'h-generated' },
       h('h2', { id: 'h-generated' }, 'Generated exam'),
       h('p', {}, 'A new exam with the same structure as the real one, built from published exercises:'),
       h('ul', { class: 'structure' }, structure),
-      h('a', { class: 'btn btn-primary', href: `#/exam/${examId}/generated` }, activeGen ? 'Resume generated exam' : 'Set up a generated exam')),
+      h('a', { class: 'btn btn-primary', href: `#/exam/${examId}/generated` }, activeGen ? 'Resume generated exam' : 'Set up a generated exam')) : null,
 
-    h('section', { id: 'sec-results', tabindex: '-1', 'aria-labelledby': 'h-results' },
+    show('results') ? h('section', { id: 'sec-results', tabindex: '-1', 'aria-labelledby': 'h-results' },
       h('h2', { id: 'h-results' }, 'My results'),
       h('p', { class: 'muted small' }, 'Saved only in this browser.'),
-      resultsTable),
+      resultsTable) : null,
   );
 }
 

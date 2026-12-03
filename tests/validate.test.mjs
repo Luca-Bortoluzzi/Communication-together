@@ -74,3 +74,34 @@ test('isSafeRelPath', () => {
 
 test('numeric accept must be an array of finite numbers', () =>
   hasError(run((e) => (e.parts = [{ type: 'numeric', numeric: [{ value: 1, accept: ['2'] }], solution: 's' }])), /accept/));
+
+test('exam.json: a notes-only exam needs no duration, points, topics or generated structure', () => {
+  const r = makeReport();
+  validateExam({ id: 'ivpl', name: 'IVPL', tests: [], notes: [{ title: 'Summary', file: 'notes/a.pdf' }] },
+    { where: 'e', expectedId: 'ivpl', fileExists: () => true, report: r });
+  assert.deepEqual(r.errors, []);
+});
+
+test('exam.json: an exam with neither tests nor notes is an error', () => {
+  const r = makeReport();
+  validateExam({ id: 'x', name: 'X', tests: [] }, { where: 'e', expectedId: 'x', fileExists: () => true, report: r });
+  hasError(r, /needs at least one test or one note/);
+});
+
+test('exam.json: an exam with tests still needs duration, points, topics and generated structure', () => {
+  const r = makeReport();
+  validateExam({ id: 'x', name: 'X', tests: ['t1'] }, { where: 'e', expectedId: 'x', fileExists: () => true, report: r });
+  hasError(r, /duration_min/);
+  hasError(r, /total_points/);
+  hasError(r, /topics must be/);
+  hasError(r, /generated_structure/);
+});
+
+test('exam.json: optional fields of a notes-only exam are still checked when present', () => {
+  const r = makeReport();
+  validateExam({ id: 'x', name: 'X', tests: [], duration_min: -5, notes: [{ title: 'N', file: 'notes/a.pdf' }],
+    topics: [{ id: 'a', label: 'A' }], generated_structure: [{ id: 'g', label: 'G', topics: ['zzz'] }] },
+    { where: 'e', expectedId: 'x', fileExists: () => true, report: r });
+  hasError(r, /duration_min/);
+  hasError(r, /unknown topic "zzz"/);
+});

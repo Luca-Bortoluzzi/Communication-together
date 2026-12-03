@@ -173,10 +173,19 @@ export function validateExam(exam, ctx) {
   if (!isObj(exam)) return r.error(where, 'exam.json must contain an object');
   if (exam.id !== ctx.expectedId) r.error(where, `id "${exam.id}" must match the folder name "${ctx.expectedId}"`);
   if (!nonEmpty(exam.name)) r.error(where, 'name is required');
-  if (!isNum(exam.duration_min) || exam.duration_min <= 0) r.error(where, 'duration_min must be a positive number');
-  if (!isNum(exam.total_points) || exam.total_points <= 0) r.error(where, 'total_points must be a positive number');
+  // A notes-only exam (no tests yet) needs only id, name and notes; the test-related fields are
+  // optional for it, but still checked when present.
+  const hasTests = Array.isArray(exam.tests) && exam.tests.length > 0;
+  const hasNotes = Array.isArray(exam.notes) && exam.notes.length > 0;
+  if (!hasTests && !hasNotes) r.error(where, 'an exam needs at least one test or one note');
+  if ((hasTests || exam.duration_min !== undefined) && (!isNum(exam.duration_min) || exam.duration_min <= 0))
+    r.error(where, 'duration_min must be a positive number');
+  if ((hasTests || exam.total_points !== undefined) && (!isNum(exam.total_points) || exam.total_points <= 0))
+    r.error(where, 'total_points must be a positive number');
   const topics = new Set();
-  if (!Array.isArray(exam.topics) || exam.topics.length === 0) r.error(where, 'topics must be a non-empty array of {id, label}');
+  if (!hasTests && exam.topics === undefined) {
+    /* notes-only exam without topics */
+  } else if (!Array.isArray(exam.topics) || exam.topics.length === 0) r.error(where, 'topics must be a non-empty array of {id, label}');
   else
     exam.topics.forEach((t, i) => {
       if (!isObj(t) || !nonEmpty(t.id) || !SAFE_ID.test(t.id)) return r.error(where, `topic ${i + 1}: invalid id`);
@@ -199,7 +208,9 @@ export function validateExam(exam, ctx) {
     if (tf.wrong_penalty !== undefined && (!isNum(tf.wrong_penalty) || tf.wrong_penalty < 0))
       r.error(where, 'grading.true_false.wrong_penalty must be a non-negative number');
   }
-  if (!Array.isArray(exam.generated_structure) || exam.generated_structure.length === 0)
+  if (!hasTests && exam.generated_structure === undefined) {
+    /* notes-only exam without a generated exam */
+  } else if (!Array.isArray(exam.generated_structure) || exam.generated_structure.length === 0)
     r.error(where, 'generated_structure must be a non-empty array of groups');
   else {
     const gids = new Set();

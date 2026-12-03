@@ -1,0 +1,18 @@
+{
+  "id": "ivpl",
+  "name": "Image and Video Processing and Learning",
+  "short": "IVPL",
+  "notes": [
+    {
+      "title": "Summary part 1: image & video processing",
+      "file": "notes/ivpl-summary-part1-image-video.pdf",
+      "description": "Beginner-friendly summary with worked examples and Python: digital images, interpolation, Fourier, filtering, down/upsampling, DCT, entropy and Huffman coding, quantization, JPEG and video compression."
+    },
+    {
+      "title": "Summary part 2: deep neural networks",
+      "file": "notes/ivpl-summary-part2-neural-networks.pdf",
+      "description": "Neurons, gradient descent, backpropagation, cost functions, overfitting, CNNs, ResNet and Transformers, network quantization, segmentation and detection, inverse problems and generative models."
+    }
+  ],
+  "tests": []
+}

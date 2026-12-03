@@ -33,3 +33,12 @@ test('practice tests never appear among past exams and are labelled unofficial',
   assert.deepEqual(practice.map((t) => t.id), ['p']);
   assert.match(KIND_LABEL.practice, /unofficial/i);
 });
+
+test('exam page sections: a notes-only exam shows only its notes', async () => {
+  const { examSections } = await import('../assets/js/data.js');
+  assert.deepEqual(examSections({ tests: [], notes: [{}] }), ['notes']);
+  assert.deepEqual(examSections({ notes: [{}] }), ['notes']);
+  assert.deepEqual(examSections({ tests: ['a'], generated_structure: [{ id: 'g' }] }),
+    ['notes', 'past', 'practice', 'generated', 'results']);
+  assert.deepEqual(examSections({ tests: ['a'] }), ['notes', 'past', 'practice', 'results']);
+});

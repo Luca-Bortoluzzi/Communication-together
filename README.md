@@ -7,7 +7,8 @@ unofficial practice tests and a generated exam with the real structure, with a 9
 timer, automatic grading of true/false, multiple-choice and numeric answers, and model
 solutions for open questions. No account: your attempts and results stay in your browser.
 
-**Current exams:** ML4N (Machine Learning for Networking).
+**Current exams:** ML4N (Machine Learning for Networking), SPMA (Signal Processing:
+Methods and Algorithms), IVPL (Image and Video Processing and Learning, notes only for now).
 
 ## For students
 Open the site, pick an exam, start a test. Answers are saved as you type (you can
@@ -19,7 +20,7 @@ as such. Solutions are written by students and may contain mistakes: report them
 - Run locally: `python3 -m http.server 8000` → http://localhost:8000 (add `?preview=1`
   to see drafts).
 - Tests: `npm test`. Content check: `node tools/validate.mjs`.
-- How content is added and reviewed: see `CLAUDE.md`. Design and data model:
+- How content is added and reviewed: Design and data model:
   `docs/design.md`.
 - Deploy: GitHub Pages from the `main` branch root (Settings → Pages). No build.
 

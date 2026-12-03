@@ -31,6 +31,17 @@ export function sectionize(tests) {
   return { past: [...official, ...sample], practice };
 }
 
+/**
+ * Sections of the exam page, in order. Notes are always shown; an exam without tests
+ * (notes only) has nothing to practise, so the test sections are hidden.
+ */
+export function examSections(exam) {
+  const hasTests = Array.isArray(exam.tests) && exam.tests.length > 0;
+  if (!hasTests) return ['notes'];
+  const hasGenerated = Array.isArray(exam.generated_structure) && exam.generated_structure.length > 0;
+  return ['notes', 'past', 'practice', ...(hasGenerated ? ['generated'] : []), 'results'];
+}
+
 export const KIND_LABEL = Object.freeze({
   official: 'Official exam',
   sample: 'Sample',

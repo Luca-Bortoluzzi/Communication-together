@@ -1,0 +1,1780 @@
+{
+  "id": "mock-1",
+  "kind": "practice",
+  "title": "SPMA Mock Pre-test 1 (unofficial)",
+  "duration_min": 60,
+  "total_points": 40,
+  "source_pdf": "SPMA_80_Mock_Exams_Compendium.pdf",
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "signals-systems"
+      ],
+      "points": 1,
+      "text": "The Discrete-Time Fourier Transform (DTFT) of a signal $x[n]$ is defined as $X(e^{j2\\pi f}) = \\sum_{n=-\\infty}^{\\infty} x[n]\\,e^{-j2\\pi f n}$. What is the fundamental period of $X(e^{j2\\pi f})$ with respect to the dimensionless frequency $f$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\pi$"
+            },
+            {
+              "id": "b",
+              "text": "$2\\pi$"
+            },
+            {
+              "id": "c",
+              "text": "$1$"
+            },
+            {
+              "id": "d",
+              "text": "$1/2$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "Replace $f$ with $f+1$ in the kernel:\n\n$$e^{-j2\\pi(f+1)n} = e^{-j2\\pi f n}\\,e^{-j2\\pi n} = e^{-j2\\pi f n}\\quad\\text{because } n \\text{ is an integer.}$$\n\nSo $X(e^{j2\\pi(f+1)}) = X(e^{j2\\pi f})$: the DTFT is periodic with period **1** in the dimensionless frequency $f$ (cycles/sample). **C** is correct.\n\n- **B** ($2\\pi$) is the period in the *angular* frequency $\\omega = 2\\pi f$, not in $f$.\n- **D** ($1/2$) is the Nyquist frequency (the edge of the principal interval $[-1/2, 1/2]$), not a period: in general $X(e^{j2\\pi(f+1/2)}) \\neq X(e^{j2\\pi f})$."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 1",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "signals-systems"
+      ],
+      "points": 1,
+      "text": "A discrete-time sequence is given by $x[n] = \\cos(2\\pi f_0 n)$. Under what condition is $x[n]$ strictly periodic in $n$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "For any real value of $f_0 \\in (0, 1/2)$"
+            },
+            {
+              "id": "b",
+              "text": "If and only if $f_0$ is a rational number"
+            },
+            {
+              "id": "c",
+              "text": "If and only if $f_0$ is an integer multiple of $\\pi$"
+            },
+            {
+              "id": "d",
+              "text": "Only if $f_0$ is an irrational number"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "$x[n+N] = x[n]$ for all $n$ requires $2\\pi f_0 N = 2\\pi k$ for some integers $N \\ge 1$ and $k$, i.e. $f_0 = k/N \\in \\mathbb{Q}$. Conversely, if $f_0 = k/N$ then $N$ is a period. So $x[n]$ is periodic **if and only if $f_0$ is rational**: **B**.\n\n- **A**: an irrational $f_0$ in $(0, 1/2)$ (e.g. $f_0 = 1/(2\\pi)$) gives a non-periodic sequence, unlike the continuous-time cosine.\n- **C**: an integer multiple of $\\pi$ (other than 0) is irrational, so the sequence is *not* periodic.\n- **D** is the opposite of the correct condition."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 2",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q3",
+      "status": "draft",
+      "topics": [
+        "signals-systems"
+      ],
+      "points": 1,
+      "text": "Two discrete-time signals $x_1[n]$ and $x_2[n]$ have DTFTs $X_1(e^{j2\\pi f})$ and $X_2(e^{j2\\pi f})$. What is the DTFT of their linear convolution $y[n] = x_1[n] \\ast x_2[n]$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$Y(f) = X_1(f) \\ast X_2(f)$ (periodic convolution in frequency)"
+            },
+            {
+              "id": "b",
+              "text": "$Y(f) = X_1(f) \\cdot X_2(f)$ (pointwise multiplication in frequency)"
+            },
+            {
+              "id": "c",
+              "text": "$Y(f) = \\frac{1}{2\\pi} X_1(f) X_2(f)$"
+            },
+            {
+              "id": "d",
+              "text": "$Y(f) = X_1(f) + X_2(f)$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Convolution theorem: $y[n] = \\sum_k x_1[k]\\,x_2[n-k]$ gives\n\n$$Y(e^{j2\\pi f}) = \\sum_n \\sum_k x_1[k]x_2[n-k]e^{-j2\\pi f n} = \\sum_k x_1[k]e^{-j2\\pi f k}\\sum_m x_2[m]e^{-j2\\pi f m} = X_1(e^{j2\\pi f})\\,X_2(e^{j2\\pi f}).$$\n\n**B** is correct.\n\n- **A** is the *dual* property: multiplication in time gives periodic convolution in frequency.\n- **C**: with the frequency variable $f$ there is no $1/(2\\pi)$ factor (such factors appear only in the dual property written in $\\omega$).\n- **D**: addition in frequency corresponds to addition in time (linearity), not convolution."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 3",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q4",
+      "status": "draft",
+      "topics": [
+        "signals-systems"
+      ],
+      "points": 1,
+      "text": "A discrete-time LTI system has transfer function $H(z) = \\dfrac{1}{1 - 0.5z^{-1}}$. If the system is known to be causal, what is its Region of Convergence (ROC)?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$|z| < 0.5$"
+            },
+            {
+              "id": "b",
+              "text": "$|z| > 0.5$"
+            },
+            {
+              "id": "c",
+              "text": "$0.5 < |z| < 1$"
+            },
+            {
+              "id": "d",
+              "text": "The entire complex plane except $z = 0$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "The only pole is at $z = 0.5$. A causal (right-sided) impulse response has an ROC that is the **exterior** of the circle through the outermost pole: $|z| > 0.5$, and then $h[n] = (0.5)^n u[n]$. **B** is correct.\n\n- **A** ($|z| < 0.5$) is the ROC of the anti-causal sequence $-(0.5)^n u[-n-1]$, which has the same $H(z)$.\n- **C** is an annulus, which would correspond to a two-sided sequence; there is no pole at $|z| = 1$ to bound it.\n- **D** is the ROC of a finite-length causal sequence (FIR), not of this IIR system."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 4",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q5",
+      "status": "draft",
+      "topics": [
+        "signals-systems"
+      ],
+      "points": 1,
+      "text": "Consider the discrete-time system described by $y[n] - 0.6y[n-1] = 2x[n] + x[n-1]$. What is the system transfer function $H(z) = Y(z)/X(z)$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$H(z) = \\dfrac{2 + z^{-1}}{1 - 0.6z^{-1}}$"
+            },
+            {
+              "id": "b",
+              "text": "$H(z) = \\dfrac{1 - 0.6z^{-1}}{2 + z^{-1}}$"
+            },
+            {
+              "id": "c",
+              "text": "$H(z) = \\dfrac{2 - z^{-1}}{1 + 0.6z^{-1}}$"
+            },
+            {
+              "id": "d",
+              "text": "$H(z) = \\dfrac{2z + 1}{z + 0.6}$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "Z-transform both sides (zero initial conditions, $\\mathcal{Z}\\{y[n-1]\\} = z^{-1}Y(z)$):\n\n$$Y(z)\\,(1 - 0.6z^{-1}) = X(z)\\,(2 + z^{-1}) \\;\\Rightarrow\\; H(z) = \\frac{2 + z^{-1}}{1 - 0.6z^{-1}}.$$\n\n**A** is correct. (Check: the impulse response from the recursion is $2, 2.2, 1.32, 0.792, \\dots$, the same as the series expansion of A.)\n\n- **B** is the reciprocal $X/Y$.\n- **C** flips both signs.\n- **D**: multiplying A by $z/z$ gives $\\frac{2z + 1}{z - 0.6}$; D has the wrong sign in the denominator (pole at $-0.6$ instead of $+0.6$)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 5",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q6",
+      "status": "draft",
+      "topics": [
+        "signals-systems"
+      ],
+      "points": 1,
+      "text": "A causal discrete-time IIR filter has poles at $z = 0.4$, $z = -0.7$, and $z = 1.1$. Is this system Bounded-Input Bounded-Output (BIBO) stable?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because the majority of poles are strictly inside the unit circle."
+            },
+            {
+              "id": "b",
+              "text": "Yes, because all zeros lie inside the unit circle."
+            },
+            {
+              "id": "c",
+              "text": "No, because at least one pole has magnitude $|z| \\geq 1$."
+            },
+            {
+              "id": "d",
+              "text": "Yes, provided the input amplitude is less than 1."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "A **causal** LTI system is BIBO stable if and only if **all** poles lie strictly inside the unit circle ($|p_i| < 1$), equivalently $\\sum_n |h[n]| < \\infty$. Here the pole at $z = 1.1$ has $|1.1| > 1$: its term in $h[n]$ behaves like $(1.1)^n u[n]$, which grows without bound, so the system is **not** stable. **C** is correct.\n\n- **A**: stability needs *all* poles inside, not a majority.\n- **B**: zeros play no role in BIBO stability.\n- **D**: BIBO stability must hold for *every* bounded input; a growing impulse response makes the output diverge even for small bounded inputs (e.g. a unit impulse)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 6",
+      "solution_author": "ai",
+      "admin_notes": "The question states a pole at z = 1.1, but the PDF's worked solution talks about a pole at z = 1.05 (copied from Mock 2 Q6). The solution here uses 1.1; the answer (C) is unaffected."
+    },
+    {
+      "id": "q7",
+      "status": "draft",
+      "topics": [
+        "signals-systems"
+      ],
+      "points": 1,
+      "text": "Which of the following statements comparing FIR and IIR filters is TRUE?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "FIR filters can be designed to have exact linear phase, whereas causal IIR filters cannot have exact linear phase."
+            },
+            {
+              "id": "b",
+              "text": "FIR filters can become unstable if their coefficients are too large."
+            },
+            {
+              "id": "c",
+              "text": "IIR filters always require more operations per sample than FIR filters for the same transition bandwidth."
+            },
+            {
+              "id": "d",
+              "text": "FIR filters contain feedback paths from past output samples."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "**A** is correct. An FIR filter with symmetric coefficients $b_k = b_{M-k}$ has $H(e^{j2\\pi f}) = e^{-j2\\pi f M/2} A(f)$ with $A(f)$ real, i.e. exact linear phase with constant delay $M/2$. A causal, stable IIR filter cannot have exact linear phase (its infinitely long impulse response cannot be symmetric about a finite delay).\n\n- **B** is false: an FIR filter has no poles outside $z = 0$; $\\sum_n |h[n]|$ is a finite sum of finite coefficients, so it is **always** BIBO stable, however large the coefficients.\n- **C** is false: it is the other way round, an IIR filter usually meets a sharp transition band with far fewer coefficients (operations) than an FIR filter.\n- **D** is false: feedback from past outputs is what defines a recursive (IIR) filter; FIR filters use only present and past inputs."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 7",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q8",
+      "status": "draft",
+      "topics": [
+        "signals-systems",
+        "matlab-labs"
+      ],
+      "points": 1,
+      "text": "In MATLAB, what does the command `subplot(3, 2, 4)` do?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Creates a 3D surface plot with 2 layers and 4 view angles."
+            },
+            {
+              "id": "b",
+              "text": "Divides the figure into a grid of 3 rows and 2 columns, and selects the 4th pane (row 2, column 2) for active plotting."
+            },
+            {
+              "id": "c",
+              "text": "Plots 3 signals against 2 axes for 4 data files."
+            },
+            {
+              "id": "d",
+              "text": "Scales the plot axes by a factor of 3 in x and 2 in y."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "`subplot(m, n, p)` splits the current figure into an $m \\times n$ grid of axes and makes pane $p$ the current axes. Panes are numbered **row by row** starting from the top-left:\n\n| | column 1 | column 2 |\n|---|---|---|\n| row 1 | 1 | 2 |\n| row 2 | 3 | **4** |\n| row 3 | 5 | 6 |\n\nSo `subplot(3, 2, 4)` selects row 2, column 2. **B** is correct. The other options describe things `subplot` does not do (3D surfaces are `surf`/`mesh`, axis scaling is `axis`/`xlim`/`ylim`)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 8",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q9",
+      "status": "draft",
+      "topics": [
+        "random-processes"
+      ],
+      "points": 1,
+      "text": "In the study of discrete-time random processes $X[n]$:",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "A horizontal slice across realizations at a fixed time instant $n$ is a single realization."
+            },
+            {
+              "id": "b",
+              "text": "A vertical slice at a fixed time instant $n$ is a random variable."
+            },
+            {
+              "id": "c",
+              "text": "The ensemble consists of a single realization observed over infinite time."
+            },
+            {
+              "id": "d",
+              "text": "Time-averaging over one realization always equals ensemble averaging for any random process."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Picture the ensemble as many realizations $x^{(i)}[n]$ drawn one above the other, time on the horizontal axis.\n\n- A **horizontal** slice follows one realization $x^{(i)}[n]$ over time: it is a deterministic sequence (a sample function).\n- A **vertical** slice fixes the time $n = n_0$ and looks across all realizations: the values $x^{(i)}[n_0]$ are outcomes of the single **random variable** $X[n_0]$. So **B** is correct.\n\n- **A** mixes the two: \"at a fixed time instant\" describes a vertical slice, which is a random variable, not a realization.\n- **C**: the ensemble is the *collection of all* realizations, not one realization.\n- **D**: time averages equal ensemble averages only for **ergodic** processes, not for every process."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 9",
+      "solution_author": "ai",
+      "admin_notes": "Option A is worded confusingly: 'a horizontal slice ... at a fixed time instant n' mixes the horizontal and vertical slices. A student who reads it as 'a horizontal slice is a single realization' (the course definition) may consider A true. B is the only unambiguous statement and is the PDF's answer; consider rewording A (e.g. 'A vertical slice at a fixed time instant n is a single realization')."
+    },
+    {
+      "id": "q10",
+      "status": "draft",
+      "topics": [
+        "random-processes"
+      ],
+      "points": 1,
+      "text": "A discrete-time random process $X[n]$ is Wide-Sense Stationary (WSS) if and only if:",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Its probability density function is completely time-invariant for all orders."
+            },
+            {
+              "id": "b",
+              "text": "Its mean is zero and its variance is 1."
+            },
+            {
+              "id": "c",
+              "text": "Its mean $\\mu_X[n] = \\mu_X$ is constant for all $n$, and its autocorrelation $r_X[n_1, n_2]$ depends only on the lag $l = n_1 - n_2$."
+            },
+            {
+              "id": "d",
+              "text": "Its realizations are strictly periodic."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "WSS only constrains the first two moments: (1) the mean is constant, $\\mu_X[n] = \\mu_X$; (2) the autocorrelation $r_X[n_1, n_2] = E\\{X[n_1]X[n_2]\\}$ depends only on the lag, $r_X[n_1, n_2] = r_X[n_1 - n_2]$. **C** is correct.\n\n- **A** is *strict-sense* stationarity: it implies WSS (for finite-power processes) but is much stronger, so it is not an \"if and only if\" condition for WSS.\n- **B**: a WSS process may have any constant mean and any finite variance.\n- **D**: periodic realizations are neither required nor sufficient."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 10",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q11",
+      "status": "draft",
+      "topics": [
+        "random-processes"
+      ],
+      "points": 1,
+      "text": "For any real-valued discrete-time WSS process $X[n]$ with autocorrelation function $r_X[l]$, which inequality holds for all lags $l$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$|r_X[l]| \\leq r_X[0]$"
+            },
+            {
+              "id": "b",
+              "text": "$r_X[l] \\geq r_X[0]$"
+            },
+            {
+              "id": "c",
+              "text": "$r_X[l] \\leq 0$ for all $l \\neq 0$"
+            },
+            {
+              "id": "d",
+              "text": "$|r_X[l]| \\leq \\sigma_X^2$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "Expand a non-negative quantity:\n\n$$0 \\le E\\{(X[n] \\pm X[n-l])^2\\} = 2r_X[0] \\pm 2r_X[l] \\;\\Rightarrow\\; |r_X[l]| \\le r_X[0].$$\n\nThe zero-lag value $r_X[0] = E\\{X^2[n]\\}$ (the average power) is the maximum of $|r_X[l]|$. **A** is correct.\n\n- **B** reverses the inequality.\n- **C** is false, e.g. a constant process $X[n] = c$ has $r_X[l] = c^2 > 0$ at every lag.\n- **D** holds only for zero-mean processes: in general $r_X[0] = \\sigma_X^2 + \\mu_X^2 > \\sigma_X^2$ when $\\mu_X \\neq 0$, so $|r_X[0]| \\le \\sigma_X^2$ fails."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 11",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q12",
+      "status": "draft",
+      "topics": [
+        "random-processes"
+      ],
+      "points": 1,
+      "text": "A WSS random process $X[n]$ has mean $\\mu_X = 4$ and zero-lag autocorrelation $r_X[0] = 25$. What is the variance $\\sigma_X^2$ of this process?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "25"
+            },
+            {
+              "id": "b",
+              "text": "16"
+            },
+            {
+              "id": "c",
+              "text": "9"
+            },
+            {
+              "id": "d",
+              "text": "21"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "The power splits into variance plus squared mean: $r_X[0] = E\\{X^2[n]\\} = \\sigma_X^2 + \\mu_X^2$. Hence\n\n$$\\sigma_X^2 = r_X[0] - \\mu_X^2 = 25 - 4^2 = 25 - 16 = 9.$$\n\n**C** is correct. A confuses power with variance, B is $\\mu_X^2$ itself, D subtracts $\\mu_X$ instead of $\\mu_X^2$."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 12",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q13",
+      "status": "draft",
+      "topics": [
+        "random-processes"
+      ],
+      "points": 1,
+      "text": "According to the Wiener-Khinchin theorem, how is the total average power $E\\{X^2[n]\\} = r_X[0]$ of a discrete-time WSS process obtained from its Power Spectral Density $P_X(e^{j2\\pi f})$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$r_X[0] = P_X(e^{j0})$"
+            },
+            {
+              "id": "b",
+              "text": "$r_X[0] = \\int_{-1/2}^{1/2} P_X(e^{j2\\pi f})\\,df$"
+            },
+            {
+              "id": "c",
+              "text": "$r_X[0] = \\sum_f P_X(e^{j2\\pi f})$"
+            },
+            {
+              "id": "d",
+              "text": "$r_X[0] = \\left.\\dfrac{d}{df} P_X(e^{j2\\pi f})\\right|_{f=0}$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Wiener-Khinchin: $P_X(e^{j2\\pi f}) = \\sum_l r_X[l]e^{-j2\\pi f l}$ (DTFT of the autocorrelation). The inverse DTFT is $r_X[l] = \\int_{-1/2}^{1/2} P_X(e^{j2\\pi f})e^{j2\\pi f l}\\,df$; at $l = 0$:\n\n$$r_X[0] = \\int_{-1/2}^{1/2} P_X(e^{j2\\pi f})\\,df.$$\n\nThe total power is the area of the PSD over one period. **B** is correct.\n\n- **A**: $P_X(e^{j0}) = \\sum_l r_X[l]$ is the PSD at DC, not the power.\n- **C**: $f$ is continuous; a sum over frequencies is not defined here (it would be the DFT-domain analogue with a $1/N$ factor).\n- **D**: the derivative at $f=0$ has no relation to the power (for a real process it is 0 by symmetry)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 13",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q14",
+      "status": "draft",
+      "topics": [
+        "random-processes"
+      ],
+      "points": 1,
+      "text": "A WSS process $X[n]$ with power spectral density $P_X(e^{j2\\pi f})$ is applied to a stable LTI system with frequency response $H(e^{j2\\pi f})$. The output power spectral density $P_Y(e^{j2\\pi f})$ is:",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$P_Y(f) = H(f)P_X(f)$"
+            },
+            {
+              "id": "b",
+              "text": "$P_Y(f) = |H(f)|^2 P_X(f)$"
+            },
+            {
+              "id": "c",
+              "text": "$P_Y(f) = |H(f)|P_X(f)$"
+            },
+            {
+              "id": "d",
+              "text": "$P_Y(f) = H^2(f)P_X^2(f)$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "The output autocorrelation is $r_Y[l] = h[l] \\ast h^*[-l] \\ast r_X[l]$. Taking the DTFT, $h^*[-l] \\to H^*(e^{j2\\pi f})$, so\n\n$$P_Y(e^{j2\\pi f}) = H(e^{j2\\pi f})H^*(e^{j2\\pi f})P_X(e^{j2\\pi f}) = |H(e^{j2\\pi f})|^2 P_X(e^{j2\\pi f}).$$\n\n**B** is correct. A would be complex in general (a PSD is real and non-negative); C has the wrong power of $|H|$; D squares the input PSD, which has the wrong units."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 14",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q15",
+      "status": "draft",
+      "topics": [
+        "random-processes"
+      ],
+      "points": 1,
+      "text": "For the system in the previous question (a WSS process $X[n]$ applied to a stable LTI system with frequency response $H(e^{j2\\pi f})$), if the input process has mean $\\mu_X$, what is the mean of the output process $\\mu_Y$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mu_Y = \\mu_X \\cdot |H(e^{j0})|^2$"
+            },
+            {
+              "id": "b",
+              "text": "$\\mu_Y = \\mu_X \\cdot H(e^{j0}) = \\mu_X \\sum_{n=-\\infty}^{\\infty} h[n]$"
+            },
+            {
+              "id": "c",
+              "text": "$\\mu_Y = \\mu_X / H(e^{j0})$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mu_Y = 0$ always, regardless of $\\mu_X$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "By linearity of expectation:\n\n$$\\mu_Y = E\\Big\\{\\sum_k h[k]X[n-k]\\Big\\} = \\sum_k h[k]\\,\\mu_X = \\mu_X\\sum_k h[k] = \\mu_X H(e^{j0}).$$\n\nThe mean is scaled by the **DC gain** $H(e^{j0})$, not squared. **B** is correct.\n\n- **A**: $|H|^2$ applies to powers/PSDs, not to the mean.\n- **C**: division has no basis.\n- **D**: the output mean is zero only if $\\mu_X = 0$ or $H(e^{j0}) = 0$."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 15",
+      "solution_author": "ai",
+      "admin_notes": "The PDF says 'For the system in Q14'; the stem here repeats the Q14 setup so the question also works when drawn alone in a generated exam."
+    },
+    {
+      "id": "q16",
+      "status": "draft",
+      "topics": [
+        "random-processes"
+      ],
+      "points": 1,
+      "text": "Let $F[n]$ be discrete-time white Gaussian noise with zero mean and variance $\\sigma^2$. What is its autocorrelation function $r_F[l]$ and its Power Spectral Density $P_F(e^{j2\\pi f})$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$r_F[l] = \\sigma^2$, $P_F(f) = \\sigma^2\\delta(f)$"
+            },
+            {
+              "id": "b",
+              "text": "$r_F[l] = \\sigma^2\\delta[l]$, $P_F(f) = \\sigma^2$ (flat spectrum)"
+            },
+            {
+              "id": "c",
+              "text": "$r_F[l] = \\sigma^2 e^{-|l|}$, $P_F(f) = \\dfrac{\\sigma^2}{1+f^2}$"
+            },
+            {
+              "id": "d",
+              "text": "$r_F[l] = \\sigma^2\\,\\mathrm{sinc}(l)$, $P_F(f) = 1$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "White noise samples are uncorrelated and zero-mean: $r_F[l] = E\\{F[n]F[n-l]\\} = \\sigma^2$ for $l = 0$ and $0$ otherwise, i.e. $r_F[l] = \\sigma^2\\delta[l]$. Its DTFT is\n\n$$P_F(e^{j2\\pi f}) = \\sum_l \\sigma^2\\delta[l]e^{-j2\\pi f l} = \\sigma^2 \\quad \\text{for all } f,$$\n\na flat spectrum. **B** is correct.\n\n- **A** describes a constant (fully correlated) process: $r = \\sigma^2$ at every lag gives a spectral line at DC.\n- **C** is a correlated (low-pass) process, not white.\n- **D**: the PSD level must be $\\sigma^2$, and $\\sigma^2\\mathrm{sinc}(l)$ is the autocorrelation of an ideally band-limited process, not white noise."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 16",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q17",
+      "status": "draft",
+      "topics": [
+        "wiener-langevin"
+      ],
+      "points": 1,
+      "text": "The continuous-time Wiener process $W(t)$ is defined as $W(t) = \\int_0^t F(\\tau)\\,d\\tau$ with $W(0) = 0$, where $E\\{F(t)\\} = 0$ and $R_F(t_1, t_2) = \\sigma^2\\delta(t_1 - t_2)$. What is the mean $E\\{W(t)\\}$ for all $t \\geq 0$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sigma t$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sigma^2 t$"
+            },
+            {
+              "id": "c",
+              "text": "$0$"
+            },
+            {
+              "id": "d",
+              "text": "$1/2$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "Expectation and integration are both linear, so they commute:\n\n$$E\\{W(t)\\} = \\int_0^t E\\{F(\\tau)\\}\\,d\\tau = \\int_0^t 0\\,d\\tau = 0 \\quad \\forall t \\ge 0.$$\n\n**C** is correct. $\\sigma^2 t$ (B) is the **variance** of $W(t)$, not its mean; $\\sigma t$ (A) is neither the mean nor the standard deviation (which is $\\sigma\\sqrt{t}$)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 17",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q18",
+      "status": "draft",
+      "topics": [
+        "wiener-langevin"
+      ],
+      "points": 1,
+      "text": "For two time instants $t_1, t_2 \\geq 0$, what is the autocorrelation function $r_W(t_1, t_2) = E\\{W(t_1)W(t_2)\\}$ of the Wiener process?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sigma^2|t_1 - t_2|$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sigma^2\\max(t_1, t_2)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sigma^2\\min(t_1, t_2)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sigma^2(t_1 + t_2)$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "$$r_W(t_1,t_2) = \\int_0^{t_1}\\!\\!\\int_0^{t_2} E\\{F(\\tau_1)F(\\tau_2)\\}\\,d\\tau_2\\,d\\tau_1 = \\sigma^2\\int_0^{t_1}\\!\\!\\int_0^{t_2}\\delta(\\tau_1 - \\tau_2)\\,d\\tau_2\\,d\\tau_1.$$\n\nFor fixed $\\tau_1$ the inner integral is 1 if $\\tau_1 \\in [0, t_2]$ and 0 otherwise, so the result is $\\sigma^2$ times the length of $[0, t_1] \\cap [0, t_2]$:\n\n$$r_W(t_1, t_2) = \\sigma^2\\min(t_1, t_2).$$\n\n**C** is correct. (Equivalently: for $t_1 \\le t_2$, $W(t_2) = W(t_1) + [W(t_2) - W(t_1)]$ and the increment is independent of $W(t_1)$, so $r_W = E\\{W^2(t_1)\\} = \\sigma^2 t_1$.) Option A depends only on the lag, which would make the process stationary; B and D are not valid for $t_1 = 0$ (they should give 0 since $W(0) = 0$)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 18",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q19",
+      "status": "draft",
+      "topics": [
+        "wiener-langevin"
+      ],
+      "points": 1,
+      "text": "Is the Wiener process $W(t)$ Wide-Sense Stationary?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, because its mean is zero and white noise is stationary."
+            },
+            {
+              "id": "b",
+              "text": "No, because its variance $\\mathrm{Var}\\{W(t)\\} = \\sigma^2 t$ grows linearly with time."
+            },
+            {
+              "id": "c",
+              "text": "Yes, because its increments are independent."
+            },
+            {
+              "id": "d",
+              "text": "No, because its mean increases exponentially with time."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "$\\mathrm{Var}\\{W(t)\\} = r_W(t, t) - 0 = \\sigma^2\\min(t, t) = \\sigma^2 t$, which depends on $t$ (and $r_W(t_1,t_2) = \\sigma^2\\min(t_1,t_2)$ is not a function of $t_1 - t_2$ only). So $W(t)$ is **not** WSS. **B** is correct.\n\n- **A**: a constant mean is necessary but not sufficient; integrating a stationary process does not give a stationary one.\n- **C**: independent (and stationary) *increments* do not make the process itself stationary.\n- **D** gives the right verdict for the wrong reason: the mean is identically zero."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 19",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q20",
+      "status": "draft",
+      "topics": [
+        "wiener-langevin"
+      ],
+      "points": 1,
+      "text": "In Laboratory 3, to simulate $N$ samples of a discrete-time Wiener process $W[n]$ with sampling period $T_s$ and unit variance white Gaussian noise $F[n] \\sim \\mathcal{N}(0, 1)$, what is the recursive update formula?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$W[n] = W[n-1] + T_s F[n]$"
+            },
+            {
+              "id": "b",
+              "text": "$W[n] = W[n-1] + \\sqrt{T_s}\\,F[n]$"
+            },
+            {
+              "id": "c",
+              "text": "$W[n] = (1 - T_s)W[n-1] + F[n]$"
+            },
+            {
+              "id": "d",
+              "text": "$W[n] = W[n-1] + \\dfrac{1}{\\sqrt{T_s}}F[n]$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "The increment over one sampling interval is $\\Delta W[n] = W(nT_s) - W((n-1)T_s) = \\int_{(n-1)T_s}^{nT_s} F(\\tau)\\,d\\tau$, a zero-mean Gaussian variable with variance $\\sigma^2 T_s$ (the length of the interval times $\\sigma^2$), independent of the previous increments. Writing it with a standard normal $F[n] \\sim \\mathcal{N}(0,1)$: $\\Delta W[n] = \\sigma\\sqrt{T_s}\\,F[n]$. With unit noise intensity ($\\sigma = 1$):\n\n$$W[n] = W[n-1] + \\sqrt{T_s}\\,F[n], \\qquad W[0] = 0.$$\n\n**B** is correct.\n\n- **A** gives increments of variance $T_s^2$, so $\\mathrm{Var}\\{W[n]\\} = nT_s^2 = t\\,T_s$, which wrongly vanishes as $T_s \\to 0$.\n- **C** is a first-order autoregressive (Langevin-type) recursion, which is stationary in steady state, not a Wiener process.\n- **D** gives variance $n/T_s = t/T_s^2$, which explodes as $T_s \\to 0$."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 20",
+      "solution_author": "ai",
+      "admin_notes": "'Unit variance' is read as σ = 1 for the continuous noise as well (otherwise the multiplier is σ√Ts, as in the course notes, W[n] = W[n−1] + σ√Ts F[n])."
+    },
+    {
+      "id": "q21",
+      "status": "draft",
+      "topics": [
+        "wiener-langevin"
+      ],
+      "points": 1,
+      "text": "The Langevin equation describing the velocity $v(t)$ of a Brownian particle of mass $m = 1$ with friction coefficient $\\beta > 0$ driven by thermal noise $F(t)$ is $\\dfrac{dv(t)}{dt} + \\beta v(t) = F(t)$. Assuming $v(0) = 0$, what is the analytical solution for $v(t)$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$v(t) = \\int_0^t e^{-\\beta(t-\\tau)}F(\\tau)\\,d\\tau$"
+            },
+            {
+              "id": "b",
+              "text": "$v(t) = e^{-\\beta t}\\int_0^t F(\\tau)\\,d\\tau$"
+            },
+            {
+              "id": "c",
+              "text": "$v(t) = \\beta\\int_0^t F(\\tau)\\,d\\tau$"
+            },
+            {
+              "id": "d",
+              "text": "$v(t) = e^{\\beta t}\\int_0^t e^{-\\beta\\tau}F(\\tau)\\,d\\tau$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "Multiply by the integrating factor $e^{\\beta t}$: $\\frac{d}{dt}\\left[e^{\\beta t}v(t)\\right] = e^{\\beta t}F(t)$. Integrate from 0 to $t$ with $v(0) = 0$:\n\n$$e^{\\beta t}v(t) = \\int_0^t e^{\\beta\\tau}F(\\tau)\\,d\\tau \\;\\Rightarrow\\; v(t) = \\int_0^t e^{-\\beta(t-\\tau)}F(\\tau)\\,d\\tau.$$\n\nThis is the convolution of $F$ with $h(t) = e^{-\\beta t}u(t)$. Check: $\\dot v(t) = F(t) - \\beta v(t)$. **A** is correct.\n\n- **B** moves $e^{-\\beta t}$ outside but forgets the factor $e^{\\beta\\tau}$ inside the integral.\n- **C** ignores the friction term (and is dimensionally wrong).\n- **D** has both exponents with the wrong sign: it equals $\\int_0^t e^{+\\beta(t-\\tau)}F(\\tau)\\,d\\tau$, which grows exponentially."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 21",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q22",
+      "status": "draft",
+      "topics": [
+        "wiener-langevin"
+      ],
+      "points": 1,
+      "text": "For the Langevin velocity process $v(t)$ solving $\\dfrac{dv(t)}{dt} + \\beta v(t) = F(t)$ with $v(0) = 0$ (white noise $F(t)$ with variance parameter $\\sigma^2$), what is the variance $\\sigma_v^2(t)$ as a function of time $t$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\sigma_v^2(t) = \\sigma^2 t$"
+            },
+            {
+              "id": "b",
+              "text": "$\\sigma_v^2(t) = \\dfrac{\\sigma^2}{2\\beta}\\left(1 - e^{-2\\beta t}\\right)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\sigma_v^2(t) = \\dfrac{\\sigma^2}{\\beta}\\left(1 - e^{-\\beta t}\\right)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\sigma_v^2(t) = \\dfrac{\\sigma^2}{2\\beta}e^{-2\\beta t}$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "$v(t)$ has zero mean, so $\\sigma_v^2(t) = E\\{v^2(t)\\}$. With $v(t) = \\int_0^t e^{-\\beta(t-\\tau)}F(\\tau)\\,d\\tau$ and $E\\{F(\\tau_1)F(\\tau_2)\\} = \\sigma^2\\delta(\\tau_1 - \\tau_2)$, the double integral collapses:\n\n$$\\sigma_v^2(t) = \\sigma^2\\int_0^t e^{-2\\beta(t-\\tau)}\\,d\\tau = \\sigma^2 e^{-2\\beta t}\\,\\frac{e^{2\\beta t} - 1}{2\\beta} = \\frac{\\sigma^2}{2\\beta}\\left(1 - e^{-2\\beta t}\\right).$$\n\n**B** is correct (checked numerically: for $\\beta = 0.7$, $\\sigma^2 = 1.3$, $t = 2$ both the integral and the formula give $0.8721$).\n\n- **A** is the Wiener process variance ($\\beta = 0$).\n- **C** uses the wrong exponent and prefactor (the variance involves $h^2(t) = e^{-2\\beta t}$).\n- **D** decays to 0 instead of growing to the steady-state value $\\sigma^2/(2\\beta)$."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 22",
+      "solution_author": "ai",
+      "admin_notes": "The PDF says 'in Q21'; the stem repeats the equation so the question is self-contained in a generated exam."
+    },
+    {
+      "id": "q23",
+      "status": "draft",
+      "topics": [
+        "wiener-langevin"
+      ],
+      "points": 1,
+      "text": "According to Lecture 5, what is the effective time constant $\\tau$ and the approximate duration of the transient for the variance of the Ornstein-Uhlenbeck process?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Time constant $\\tau = \\frac{1}{\\beta}$, transient duration $\\approx 5\\beta$"
+            },
+            {
+              "id": "b",
+              "text": "Time constant $\\tau = \\frac{1}{2\\beta}$, transient duration $\\approx 5\\tau = \\frac{5}{2\\beta}$"
+            },
+            {
+              "id": "c",
+              "text": "Time constant $\\tau = 2\\beta$, transient duration $\\approx \\frac{1}{5\\beta}$"
+            },
+            {
+              "id": "d",
+              "text": "Time constant $\\tau = \\beta^2$, transient duration $\\approx 10\\tau$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "The variance is $\\sigma_v^2(t) = \\frac{\\sigma^2}{2\\beta}\\left(1 - e^{-2\\beta t}\\right)$. Writing $e^{-2\\beta t} = e^{-t/\\tau}$ gives the time constant $\\tau = \\frac{1}{2\\beta}$. After $5\\tau$ the exponential term is $e^{-5} \\approx 0.0067 < 1\\%$, so the transient is practically over after $5\\tau = \\frac{5}{2\\beta}$ (the course notes: \"wait a few time constants $\\tau = 1/2\\beta$ ... like $5\\tau$\"). **B** is correct.\n\n- **A**: $1/\\beta$ is the time constant of the impulse response $e^{-\\beta t}$ (and of the mean), not of the variance; and $5\\beta$ has the wrong units (1/time).\n- **C** and **D**: $2\\beta$ and $\\beta^2$ are not times (they have units of 1/time and 1/time²)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 23",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q24",
+      "status": "draft",
+      "topics": [
+        "wiener-langevin"
+      ],
+      "points": 1,
+      "text": "How can the Ornstein-Uhlenbeck velocity process $v(t)$ be made Wide-Sense Stationary from the instant $t = 0$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "By setting the friction coefficient $\\beta = 0$."
+            },
+            {
+              "id": "b",
+              "text": "By initializing $v(0)$ as a zero-mean Gaussian random variable with variance $\\sigma_v^2(0) = \\frac{\\sigma^2}{2\\beta}$, independent of $F(t)$."
+            },
+            {
+              "id": "c",
+              "text": "By setting $v(0) = 1$."
+            },
+            {
+              "id": "d",
+              "text": "It can never be made WSS under any circumstances."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "With a random initial condition independent of the noise, $v(t) = e^{-\\beta t}v(0) + \\int_0^t e^{-\\beta(t-\\tau)}F(\\tau)\\,d\\tau$, so\n\n$$E\\{v(t)\\} = e^{-\\beta t}E\\{v(0)\\}, \\qquad \\sigma_v^2(t) = e^{-2\\beta t}\\sigma_v^2(0) + \\frac{\\sigma^2}{2\\beta}\\left(1 - e^{-2\\beta t}\\right).$$\n\nWith $E\\{v(0)\\} = 0$ and $\\sigma_v^2(0) = \\frac{\\sigma^2}{2\\beta}$ (the steady-state value), the mean is 0 and the variance is $\\frac{\\sigma^2}{2\\beta}$ for every $t \\ge 0$; the autocorrelation becomes $\\frac{\\sigma^2}{2\\beta}e^{-\\beta|t_1 - t_2|}$, a function of the lag only. The process is WSS from $t = 0$. **B** is correct.\n\n- **A**: $\\beta = 0$ turns the equation into the Wiener process, which is not stationary.\n- **C**: a deterministic $v(0) = 1$ gives a time-varying mean $e^{-\\beta t}$ and variance starting from 0.\n- **D** is contradicted by B."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 24",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q25",
+      "status": "draft",
+      "topics": [
+        "estimation"
+      ],
+      "points": 1,
+      "text": "For an estimator $\\hat\\theta$ of parameter $\\theta$, what is the relationship between Mean Square Error (MSE), Variance ($\\mathrm{Var}\\{\\hat\\theta\\}$), and Bias ($b(\\hat\\theta) = E\\{\\hat\\theta\\} - \\theta$)?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mathrm{MSE}(\\hat\\theta) = \\mathrm{Var}\\{\\hat\\theta\\} - b^2(\\hat\\theta)$"
+            },
+            {
+              "id": "b",
+              "text": "$\\mathrm{MSE}(\\hat\\theta) = \\mathrm{Var}\\{\\hat\\theta\\} + b^2(\\hat\\theta)$"
+            },
+            {
+              "id": "c",
+              "text": "$\\mathrm{MSE}(\\hat\\theta) = \\sqrt{\\mathrm{Var}\\{\\hat\\theta\\}} + b(\\hat\\theta)$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mathrm{MSE}(\\hat\\theta) = \\mathrm{Var}\\{\\hat\\theta\\} \\cdot b(\\hat\\theta)$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Add and subtract $E\\{\\hat\\theta\\}$:\n\n$$\\mathrm{MSE} = E\\{(\\hat\\theta - \\theta)^2\\} = E\\{(\\hat\\theta - E\\{\\hat\\theta\\})^2\\} + 2(E\\{\\hat\\theta\\} - \\theta)\\underbrace{E\\{\\hat\\theta - E\\{\\hat\\theta\\}\\}}_{=0} + (E\\{\\hat\\theta\\} - \\theta)^2 = \\mathrm{Var}\\{\\hat\\theta\\} + b^2(\\hat\\theta).$$\n\n**B** is correct. A could even be negative; C mixes a standard deviation with a signed bias (wrong units); D would make every unbiased estimator have zero MSE."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 25",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q26",
+      "status": "draft",
+      "topics": [
+        "estimation"
+      ],
+      "points": 1,
+      "text": "An estimator $\\hat\\theta_N$ based on $N$ observations is defined as **consistent** if:",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "It is unbiased for every finite value of $N$."
+            },
+            {
+              "id": "b",
+              "text": "Its probability density function is strictly Gaussian."
+            },
+            {
+              "id": "c",
+              "text": "It converges in probability to the true value $\\theta$ as $N \\to \\infty$ (satisfied if $\\lim_{N\\to\\infty}\\mathrm{Bias} = 0$ and $\\lim_{N\\to\\infty}\\mathrm{Var} = 0$)."
+            },
+            {
+              "id": "d",
+              "text": "Its computational complexity is $O(N\\log N)$."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "Consistency means $\\hat\\theta_N \\to \\theta$ in probability as $N \\to \\infty$. A sufficient condition is that the MSE goes to zero, i.e. both bias and variance vanish (then Chebyshev's inequality gives convergence in probability). **C** is correct.\n\n- **A**: unbiasedness at finite $N$ is neither necessary nor sufficient (an unbiased estimator whose variance does not shrink, like the basic periodogram at a fixed frequency, is not consistent).\n- **B** and **D** are unrelated properties (distribution shape, computational cost)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 26",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q27",
+      "status": "draft",
+      "topics": [
+        "estimation"
+      ],
+      "points": 1,
+      "text": "Let $X[0], \\dots, X[N-1]$ be $N$ independent, identically distributed measurements with mean $\\mu$ and variance $\\sigma^2$. What is the variance of the sample mean estimator $\\hat\\mu = \\frac{1}{N}\\sum_{n=0}^{N-1} X[n]$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\mathrm{Var}\\{\\hat\\mu\\} = \\sigma^2$"
+            },
+            {
+              "id": "b",
+              "text": "$\\mathrm{Var}\\{\\hat\\mu\\} = \\dfrac{\\sigma^2}{\\sqrt N}$"
+            },
+            {
+              "id": "c",
+              "text": "$\\mathrm{Var}\\{\\hat\\mu\\} = \\dfrac{\\sigma^2}{N}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\mathrm{Var}\\{\\hat\\mu\\} = \\dfrac{\\sigma^2}{N^2}$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "For independent variables the variances add, and constants come out squared:\n\n$$\\mathrm{Var}\\{\\hat\\mu\\} = \\frac{1}{N^2}\\sum_{n=0}^{N-1}\\mathrm{Var}\\{X[n]\\} = \\frac{1}{N^2}\\,N\\sigma^2 = \\frac{\\sigma^2}{N}.$$\n\n**C** is correct; the standard deviation is $\\sigma/\\sqrt N$ (B confuses the two). D forgets that there are $N$ terms in the sum; A ignores the averaging."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 27",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q28",
+      "status": "draft",
+      "topics": [
+        "estimation"
+      ],
+      "points": 1,
+      "text": "According to De Moivre's law (Lecture 7), to reduce the standard deviation of the sample mean estimator by a factor of 4, the number of independent measurements $N$ must be multiplied by:",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "2"
+            },
+            {
+              "id": "b",
+              "text": "4"
+            },
+            {
+              "id": "c",
+              "text": "8"
+            },
+            {
+              "id": "d",
+              "text": "16"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "d"
+          ],
+          "solution": "De Moivre's law: $\\sigma_{\\hat\\mu} = \\sigma/\\sqrt N$. Dividing $\\sigma_{\\hat\\mu}$ by 4 requires $\\sqrt{N_{new}} = 4\\sqrt N$, i.e. $N_{new} = 4^2 N = 16N$. **D** is correct. (B, 4, would only halve the standard deviation.)"
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 28",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q29",
+      "status": "draft",
+      "topics": [
+        "estimation"
+      ],
+      "points": 1,
+      "text": "When the true mean $\\mu$ is unknown and replaced by the sample mean $\\hat\\mu$, the estimator $\\hat\\sigma_N^2 = \\frac{1}{N}\\sum_{n=0}^{N-1}(X[n] - \\hat\\mu)^2$ (with i.i.d. samples of variance $\\sigma^2$) has expected value:",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$E\\{\\hat\\sigma_N^2\\} = \\sigma^2$ (unbiased)"
+            },
+            {
+              "id": "b",
+              "text": "$E\\{\\hat\\sigma_N^2\\} = \\frac{N-1}{N}\\sigma^2 = \\sigma^2 - \\frac{\\sigma^2}{N}$ (biased)"
+            },
+            {
+              "id": "c",
+              "text": "$E\\{\\hat\\sigma_N^2\\} = \\frac{N+1}{N}\\sigma^2$"
+            },
+            {
+              "id": "d",
+              "text": "$E\\{\\hat\\sigma_N^2\\} = 0$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Write $X[n] - \\hat\\mu = (X[n] - \\mu) - (\\hat\\mu - \\mu)$ and use $\\sum_n (X[n] - \\mu) = N(\\hat\\mu - \\mu)$:\n\n$$\\sum_n (X[n] - \\hat\\mu)^2 = \\sum_n (X[n] - \\mu)^2 - N(\\hat\\mu - \\mu)^2 \\;\\Rightarrow\\; E\\Big\\{\\sum_n (X[n] - \\hat\\mu)^2\\Big\\} = N\\sigma^2 - N\\frac{\\sigma^2}{N} = (N-1)\\sigma^2.$$\n\nDividing by $N$: $E\\{\\hat\\sigma_N^2\\} = \\frac{N-1}{N}\\sigma^2 = \\sigma^2 - \\frac{\\sigma^2}{N}$, biased by $-\\sigma^2/N$ (asymptotically unbiased). **B** is correct. Dividing by $N - 1$ instead gives the unbiased estimator, which is why A is wrong for this formula."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 29",
+      "solution_author": "ai",
+      "admin_notes": "'(with i.i.d. samples of variance σ²)' was added to the stem; the PDF leaves the i.i.d. assumption implicit."
+    },
+    {
+      "id": "q30",
+      "status": "draft",
+      "topics": [
+        "estimation"
+      ],
+      "points": 1,
+      "text": "The unbiased autocorrelation estimator is $\\hat r_{unb}[l] = \\frac{1}{N - |l|}\\sum_{n=0}^{N-1-|l|} X[n]X[n+|l|]$. What is its primary operational drawback when $|l| \\to N$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Its bias becomes infinitely large."
+            },
+            {
+              "id": "b",
+              "text": "It averages very few terms ($N - |l|$ is small), resulting in extremely large variance and fluctuations."
+            },
+            {
+              "id": "c",
+              "text": "It requires $O(N^3)$ computational operations."
+            },
+            {
+              "id": "d",
+              "text": "It always produces identical zeros at high lags."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "At lag $l$ only $N - |l|$ products $X[n]X[n+|l|]$ are available. As $|l| \\to N - 1$ the estimator averages 1, 2, ... products, so almost no averaging takes place and its variance becomes very large (erratic values at high lags). It also does not guarantee a positive semidefinite autocorrelation sequence. **B** is correct.\n\n- **A**: it stays unbiased at every lag ($E\\{\\hat r_{unb}[l]\\} = r[l]$); the problem is variance, not bias.\n- **C**: it costs $O(N^2)$ directly, or $O(N\\log N)$ with FFTs.\n- **D**: nothing forces the high-lag values to zero."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 30",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q31",
+      "status": "draft",
+      "topics": [
+        "estimation"
+      ],
+      "points": 1,
+      "text": "The biased autocorrelation estimator is $\\hat r_{bi}[l] = \\frac{1}{N}\\sum_{n=0}^{N-1-|l|} X[n]X[n+|l|]$. What is its expectation and its crucial mathematical property?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$E\\{\\hat r_{bi}[l]\\} = \\left(1 - \\frac{|l|}{N}\\right)r[l]$; it guarantees that the sample autocorrelation matrix is positive semidefinite, ensuring non-negative PSD estimates."
+            },
+            {
+              "id": "b",
+              "text": "$E\\{\\hat r_{bi}[l]\\} = r[l]$; it is strictly unbiased for all $N$."
+            },
+            {
+              "id": "c",
+              "text": "$E\\{\\hat r_{bi}[l]\\} = \\frac{|l|}{N}r[l]$; it can result in negative spectral values."
+            },
+            {
+              "id": "d",
+              "text": "$E\\{\\hat r_{bi}[l]\\} = \\left(1 + \\frac{|l|}{N}\\right)r[l]$; it has higher variance than $\\hat r_{unb}[l]$."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "a"
+          ],
+          "solution": "The sum has $N - |l|$ terms, each with expectation $r[l]$, divided by $N$:\n\n$$E\\{\\hat r_{bi}[l]\\} = \\frac{N - |l|}{N}r[l] = \\left(1 - \\frac{|l|}{N}\\right)r[l],$$\n\ni.e. the true autocorrelation times a triangular (Bartlett) lag window: biased, but asymptotically unbiased. Its DTFT is the basic periodogram $\\frac{1}{N}|X(e^{j2\\pi f})|^2 \\ge 0$, which guarantees that the Toeplitz matrix built from $\\hat r_{bi}[l]$ is positive semidefinite. (Numerical check on a random record with $N = 16$: the smallest eigenvalue of the biased matrix was $+0.17$, that of the unbiased one $-0.67$.) **A** is correct.\n\n- **B**: it is biased for finite $N$.\n- **C**: wrong factor, and it is the *unbiased* estimator that can give negative spectral values.\n- **D**: wrong factor; the biased estimator actually has *lower* variance than $\\hat r_{unb}[l]$ at high lags."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 31",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q32",
+      "status": "draft",
+      "topics": [
+        "estimation"
+      ],
+      "points": 1,
+      "text": "In estimating the time-varying mean $\\hat\\mu[n]$ of a non-stationary signal using a sliding window of length $N_w$ (Labs 4 & 5):",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "A larger $N_w$ tracks fast transients better but increases variance."
+            },
+            {
+              "id": "b",
+              "text": "A larger $N_w$ reduces variance (smoother estimate) but increases bias/lag (fails to track rapid changes)."
+            },
+            {
+              "id": "c",
+              "text": "The window length $N_w$ has no effect on either bias or variance."
+            },
+            {
+              "id": "d",
+              "text": "$N_w$ must always be chosen equal to the total signal length $N$."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "A sliding-window average uses $N_w$ samples: its variance scales roughly as $\\sigma^2/N_w$, so a longer window gives a smoother estimate. But it averages over a longer stretch of time, during which the true mean $\\mu[n]$ changes, so it smears and delays fast changes (bias/lag). A short window tracks changes well but is noisy. This bias-variance trade-off is **B**.\n\n- **A** reverses both effects.\n- **C** is false (see above).\n- **D**: $N_w = N$ gives a single global average, which cannot follow a time-varying mean at all."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 32",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q33",
+      "status": "draft",
+      "topics": [
+        "spectral-estimation"
+      ],
+      "points": 1,
+      "text": "The basic periodogram $I(f) = \\frac{1}{N}\\left|\\sum_{n=0}^{N-1} X[n]e^{-j2\\pi f n}\\right|^2$ can be expressed exactly as the DTFT of:",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "The unbiased sample autocorrelation $\\hat r_{unb}[l]$"
+            },
+            {
+              "id": "b",
+              "text": "The biased sample autocorrelation $\\hat r_{bi}[l]$"
+            },
+            {
+              "id": "c",
+              "text": "The true theoretical autocorrelation $r[l]$"
+            },
+            {
+              "id": "d",
+              "text": "The signal's derivative"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Expand the squared magnitude and group the terms by lag $l = n - m$:\n\n$$\\frac{1}{N}\\Big|\\sum_n X[n]e^{-j2\\pi f n}\\Big|^2 = \\frac{1}{N}\\sum_n\\sum_m X[n]X[m]e^{-j2\\pi f(n-m)} = \\sum_{l=-(N-1)}^{N-1}\\underbrace{\\Big[\\frac{1}{N}\\sum_{n} X[n]X[n+|l|]\\Big]}_{\\hat r_{bi}[l]}e^{-j2\\pi f l}.$$\n\nThe $1/N$ normalisation is that of the **biased** estimator. **B** is correct (verified numerically on a random record: the periodogram equals the DTFT of $\\hat r_{bi}$ and differs from the DTFT of $\\hat r_{unb}$).\n\n- **A**: the unbiased estimator divides by $N - |l|$, so its DTFT is a different (possibly negative) function.\n- **C**: the DTFT of the true $r[l]$ is the true PSD $P(f)$, which the periodogram only estimates."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 33",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q34",
+      "status": "draft",
+      "topics": [
+        "spectral-estimation"
+      ],
+      "points": 1,
+      "text": "The expected value of the basic periodogram is given by $E\\{I(f)\\} = P(f) \\ast W_B(f)$, where $W_B(f) = \\frac{1}{N}\\left(\\frac{\\sin(\\pi f N)}{\\sin(\\pi f)}\\right)^2$ is the Fejér kernel. As $N \\to \\infty$, $W_B(f) \\to \\delta(f)$. What does this imply about the bias of the basic periodogram?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "The basic periodogram is unbiased for any finite $N$."
+            },
+            {
+              "id": "b",
+              "text": "The basic periodogram is asymptotically unbiased as $N \\to \\infty$."
+            },
+            {
+              "id": "c",
+              "text": "The basic periodogram has a constant bias that never vanishes."
+            },
+            {
+              "id": "d",
+              "text": "The basic periodogram has infinite bias at $f = 0$."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "For finite $N$, $E\\{I(f)\\}$ is the true PSD blurred by the Fejér kernel (unit area, peak $N$, main lobe width $\\approx 1/N$), so in general $E\\{I(f)\\} \\neq P(f)$: the periodogram is **biased**. As $N \\to \\infty$ the kernel tends to $\\delta(f)$ and\n\n$$\\lim_{N\\to\\infty}E\\{I(f)\\} = P(f) \\ast \\delta(f) = P(f),$$\n\nso it is **asymptotically unbiased**: **B**.\n\n- **A** is false (finite-$N$ smearing and leakage).\n- **C**: the bias does vanish as $N \\to \\infty$.\n- **D**: nothing special happens at $f = 0$; $W_B(0) = N$ is finite for every $N$ and the convolution stays bounded for a bounded $P(f)$."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 34",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q35",
+      "status": "draft",
+      "topics": [
+        "spectral-estimation"
+      ],
+      "points": 1,
+      "text": "In Lecture 10, how does Prof. Galleani differentiate between **Local Bias** and **Global Bias** in the basic periodogram?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Local bias refers to computational rounding; Global bias refers to sampling rate limitations."
+            },
+            {
+              "id": "b",
+              "text": "Local bias is the smoothing/blurring of peaks within the main lobe width ($f_0 \\approx 1/N$); Global bias is spectral leakage where strong distant peaks contaminate weak frequencies via side lobes."
+            },
+            {
+              "id": "c",
+              "text": "Local bias affects frequencies above $f_s/2$; Global bias affects DC."
+            },
+            {
+              "id": "d",
+              "text": "Local bias is eliminated by FFT; Global bias is eliminated by DFT."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Both biases come from convolving the true PSD with the Fejér kernel (squared sinc-like function):\n\n- **Local bias** is due to the **main lobe** (width $\\approx 1/N$): it smooths peaks and merges spectral components closer than about $1/N$ (resolution limit).\n- **Global bias** is due to the **side lobes** (first side lobe at about $-13$ dB): power from strong components leaks to distant frequencies and can mask weak components (spectral leakage).\n\nThis is **B**. The other options describe unrelated effects (rounding, aliasing, FFT vs DFT, which compute the same values)."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 35",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q36",
+      "status": "draft",
+      "topics": [
+        "spectral-estimation"
+      ],
+      "points": 1,
+      "text": "For a Gaussian WSS process with true PSD $P(f)$, what is the asymptotic variance of the basic periodogram $\\lim_{N\\to\\infty}\\mathrm{Var}\\{I(f)\\}$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "$\\lim_{N\\to\\infty}\\mathrm{Var}\\{I(f)\\} = 0$ (consistent estimator)"
+            },
+            {
+              "id": "b",
+              "text": "$\\lim_{N\\to\\infty}\\mathrm{Var}\\{I(f)\\} \\approx P^2(f) \\neq 0$ (**NOT consistent**)"
+            },
+            {
+              "id": "c",
+              "text": "$\\lim_{N\\to\\infty}\\mathrm{Var}\\{I(f)\\} = \\dfrac{P^2(f)}{N}$"
+            },
+            {
+              "id": "d",
+              "text": "$\\lim_{N\\to\\infty}\\mathrm{Var}\\{I(f)\\} = \\infty$"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "For a Gaussian process, $I(f)$ at a given frequency behaves asymptotically like $P(f)$ times a $\\chi^2_2/2$ (exponential) variable, whose standard deviation equals its mean. Hence $\\mathrm{Var}\\{I(f)\\} \\to P^2(f)$ (for $0 < |f| < 1/2$; $2P^2(f)$ at $f = 0, \\pm 1/2$ for real data), which does **not** go to zero: more data only gives more, equally noisy frequency bins. The periodogram is therefore **not consistent**: **B**.\n\n- **A** and **C** would make it consistent, which it is not; a variance reduction like the $1/N$ in C only comes from averaging, as in Bartlett/Welch (by a factor $1/M_B$).\n- **D**: the variance stays finite."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 36",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q37",
+      "status": "draft",
+      "topics": [
+        "spectral-estimation"
+      ],
+      "points": 1,
+      "text": "In the Modified Periodogram, the signal is multiplied by a taper window $w[n]$ (e.g., Hamming or Hann) before computing the FFT. What is the primary benefit of this technique?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "It makes the estimator consistent by reducing variance to zero."
+            },
+            {
+              "id": "b",
+              "text": "It drastically reduces side lobe levels, thereby suppressing spectral leakage (global bias), at the expense of a slightly wider main lobe (slight loss in frequency resolution)."
+            },
+            {
+              "id": "c",
+              "text": "It increases frequency resolution beyond $1/N$."
+            },
+            {
+              "id": "d",
+              "text": "It reduces the computational cost from $N\\log_2 N$ to $N$."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "A smooth taper goes to zero at the record edges, removing the abrupt truncation of the rectangular window. Its spectrum has much lower side lobes (rectangular $\\approx -13$ dB; Hann $\\approx -31$/$-32$ dB; Hamming $\\approx -43$ dB), so leakage (global bias) is strongly reduced. The price is a wider main lobe (worse resolution / more local bias). **B** is correct.\n\n- **A**: windowing does not average anything; the modified periodogram is still inconsistent.\n- **C**: resolution gets slightly *worse*, not better.\n- **D**: the cost is the same FFT plus $N$ multiplications."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 37",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q38",
+      "status": "draft",
+      "topics": [
+        "spectral-estimation"
+      ],
+      "points": 1,
+      "text": "In Bartlett's method, the signal of length $N$ is divided into $M_B$ non-overlapping segments of length $N_B = N/M_B$. Which statement correctly describes Bartlett's estimator compared to the basic periodogram?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Lower bias, lower variance, higher frequency resolution."
+            },
+            {
+              "id": "b",
+              "text": "Higher bias, consistent (variance reduced by $1/M_B$), lower frequency resolution ($1/N_B$), low computational cost."
+            },
+            {
+              "id": "c",
+              "text": "Unbiased, inconsistent, equal frequency resolution."
+            },
+            {
+              "id": "d",
+              "text": "Higher bias, inconsistent, higher frequency resolution."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Each segment periodogram uses only $N_B = N/M_B$ samples, so its Fejér kernel has a main lobe $\\approx 1/N_B$ wide: **lower resolution and higher bias** than the full-length periodogram. Averaging $M_B$ approximately independent segment periodograms divides the variance by $M_B$: $\\mathrm{Var} \\approx P^2(f)/M_B$, which vanishes if $M_B$ (and $N_B$) grow with $N$, so the estimator is **consistent**. The cost is $M_B$ short FFTs, which is cheap. **B** is correct.\n\n- **A**: bias and resolution go the wrong way.\n- **C** and **D**: Bartlett is biased for finite $N$, consistent, and has *lower* resolution."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 38",
+      "solution_author": "ai",
+      "admin_notes": "'Consistent' assumes that both the number of segments M_B and their length N_B grow with N (for a fixed M_B the variance only drops to P²/M_B). This is the course's statement; fine for a multiple-choice question but worth knowing."
+    },
+    {
+      "id": "q39",
+      "status": "draft",
+      "topics": [
+        "spectral-estimation"
+      ],
+      "points": 1,
+      "text": "Why is Welch's method (overlapping windowed segments) generally superior to Bartlett's method?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Because Welch does not compute Fourier transforms."
+            },
+            {
+              "id": "b",
+              "text": "Because segment overlap allows longer segment lengths ($N_{wel} > N_B$) for the same number of averages, giving higher frequency resolution, while data windowing suppresses spectral leakage."
+            },
+            {
+              "id": "c",
+              "text": "Because Welch has strictly zero computational cost."
+            },
+            {
+              "id": "d",
+              "text": "Because Welch is completely unbiased for any finite $N$."
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "With 50% overlap, $M$ segments of length $N_{wel} \\approx 2N/(M+1)$ fit in $N$ samples, almost twice Bartlett's $N_B = N/M$ for the same number of averages. A longer segment gives a narrower main lobe ($1/N_{wel} < 1/N_B$), i.e. better resolution, while the overlapping segments stay only mildly correlated, so the variance reduction is nearly preserved. The taper window also lowers the side lobes (less leakage). **B** is correct.\n\n- **A** and **C**: Welch computes one FFT per segment, so its cost is actually higher than Bartlett's.\n- **D**: windowing and finite segment length still bias the estimate."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 39",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q40",
+      "status": "draft",
+      "topics": [
+        "spectral-estimation",
+        "matlab-labs"
+      ],
+      "points": 1,
+      "text": "In Laboratory 5, how is the basic periodogram computed from an $N$-point vector `x` with sampling frequency $F_s = 1$?",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "`Px = fft(x); f = 0:N-1;`"
+            },
+            {
+              "id": "b",
+              "text": "`X = fft(x); Px = 1/N * abs(X(1:N/2+1)).^2; f = 1/N * (0:N/2);`"
+            },
+            {
+              "id": "c",
+              "text": "`Px = xcorr(x); f = -N:N;`"
+            },
+            {
+              "id": "d",
+              "text": "`Px = var(x) * ones(1, N); f = 0:1/N:1;`"
+            },
+            {
+              "id": "e",
+              "text": "None of the above"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "The periodogram at the DFT frequencies is $I(k/N) = \\frac{1}{N}|X[k]|^2$ with $X[k]$ = `fft(x)`. MATLAB indexes from 1, so `X(1:N/2+1)` holds bins $k = 0, \\dots, N/2$, i.e. frequencies $f = k/N$ from 0 to $0.5$ (one-sided spectrum of a real signal, $N$ even):\n\n```matlab\nX  = fft(x);\nPx = 1/N * abs(X(1:N/2+1)).^2;   % I(k/N) = |X[k]|^2 / N\nf  = 1/N * (0:N/2);              % 0 ... 0.5 cycles/sample\n```\n\n**B** is correct (checked with an equivalent NumPy script: these values equal $\\frac{1}{N}|\\sum_n x[n]e^{-j2\\pi f n}|^2$ at $f = k/N$).\n\n- **A** returns the complex FFT (no $|\\cdot|^2/N$) and a frequency axis in bin indices.\n- **C**: `xcorr` returns the (unnormalised) autocorrelation, of length $2N-1$, not its transform; the axis has $2N+1$ points.\n- **D** is a flat spectrum at the variance, which is only the PSD of white noise."
+        }
+      ],
+      "source": "SPMA mock compendium, Mock Exam 1, Question 40",
+      "solution_author": "ai",
+      "admin_notes": "Answer follows the PDF's reference to the Lab 5 script SPMA_Lab5_Exercise2.m, which I could not check. Note that this one-sided version does not double the interior bins (MATLAB's periodogram() would)."
+    }
+  ]
+}
