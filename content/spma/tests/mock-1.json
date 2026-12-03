@@ -8,7 +8,7 @@
   "exercises": [
     {
       "id": "q1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "signals-systems"
       ],
@@ -52,7 +52,7 @@
     },
     {
       "id": "q2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "signals-systems"
       ],
@@ -96,7 +96,7 @@
     },
     {
       "id": "q3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "signals-systems"
       ],
@@ -140,7 +140,7 @@
     },
     {
       "id": "q4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "signals-systems"
       ],
@@ -184,7 +184,7 @@
     },
     {
       "id": "q5",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "signals-systems"
       ],
@@ -228,7 +228,7 @@
     },
     {
       "id": "q6",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "signals-systems"
       ],
@@ -273,7 +273,7 @@
     },
     {
       "id": "q7",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "signals-systems"
       ],
@@ -317,7 +317,7 @@
     },
     {
       "id": "q8",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "signals-systems",
         "matlab-labs"
@@ -362,7 +362,7 @@
     },
     {
       "id": "q9",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
@@ -407,7 +407,7 @@
     },
     {
       "id": "q10",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
@@ -451,7 +451,7 @@
     },
     {
       "id": "q11",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
@@ -495,7 +495,7 @@
     },
     {
       "id": "q12",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
@@ -539,7 +539,7 @@
     },
     {
       "id": "q13",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
@@ -583,7 +583,7 @@
     },
     {
       "id": "q14",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
@@ -627,7 +627,7 @@
     },
     {
       "id": "q15",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
@@ -672,7 +672,7 @@
     },
     {
       "id": "q16",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "random-processes"
       ],
@@ -716,7 +716,7 @@
     },
     {
       "id": "q17",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "wiener-langevin"
       ],
@@ -760,7 +760,7 @@
     },
     {
       "id": "q18",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "wiener-langevin"
       ],
@@ -804,7 +804,7 @@
     },
     {
       "id": "q19",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "wiener-langevin"
       ],
@@ -848,7 +848,7 @@
     },
     {
       "id": "q20",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "wiener-langevin"
       ],
@@ -893,7 +893,7 @@
     },
     {
       "id": "q21",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "wiener-langevin"
       ],
@@ -937,7 +937,7 @@
     },
     {
       "id": "q22",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "wiener-langevin"
       ],
@@ -982,7 +982,7 @@
     },
     {
       "id": "q23",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "wiener-langevin"
       ],
@@ -1026,7 +1026,7 @@
     },
     {
       "id": "q24",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "wiener-langevin"
       ],
@@ -1070,7 +1070,7 @@
     },
     {
       "id": "q25",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "estimation"
       ],
@@ -1114,7 +1114,7 @@
     },
     {
       "id": "q26",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "estimation"
       ],
@@ -1158,7 +1158,7 @@
     },
     {
       "id": "q27",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "estimation"
       ],
@@ -1202,7 +1202,7 @@
     },
     {
       "id": "q28",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "estimation"
       ],
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "q29",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "estimation"
       ],
@@ -1291,7 +1291,7 @@
     },
     {
       "id": "q30",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "estimation"
       ],
@@ -1335,7 +1335,7 @@
     },
     {
       "id": "q31",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "estimation"
       ],
@@ -1379,7 +1379,7 @@
     },
     {
       "id": "q32",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "estimation"
       ],
@@ -1423,7 +1423,7 @@
     },
     {
       "id": "q33",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "spectral-estimation"
       ],
@@ -1467,7 +1467,7 @@
     },
     {
       "id": "q34",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "spectral-estimation"
       ],
@@ -1511,7 +1511,7 @@
     },
     {
       "id": "q35",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "spectral-estimation"
       ],
@@ -1555,7 +1555,7 @@
     },
     {
       "id": "q36",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "spectral-estimation"
       ],
@@ -1599,7 +1599,7 @@
     },
     {
       "id": "q37",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "spectral-estimation"
       ],
@@ -1643,7 +1643,7 @@
     },
     {
       "id": "q38",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "spectral-estimation"
       ],
@@ -1688,7 +1688,7 @@
     },
     {
       "id": "q39",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "spectral-estimation"
       ],
@@ -1732,7 +1732,7 @@
     },
     {
       "id": "q40",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "spectral-estimation",
         "matlab-labs"
