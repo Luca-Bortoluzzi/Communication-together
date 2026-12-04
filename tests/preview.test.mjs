@@ -21,7 +21,7 @@ test('a test with only drafts disappears for students', () => {
   assert.equal(visibleTest(t, true).exercises.length, 1);
 });
 
-test('practice tests never appear among past exams and are labelled unofficial', () => {
+test('practice tests never appear among past exams and are labelled AI-generated', () => {
   const tests = [
     { id: 'p', kind: 'practice' },
     { id: 'o1', kind: 'official', date: '2024-01-30' },
@@ -31,7 +31,7 @@ test('practice tests never appear among past exams and are labelled unofficial',
   const { past, practice } = sectionize(tests);
   assert.deepEqual(past.map((t) => t.id), ['o2', 'o1', 's']);
   assert.deepEqual(practice.map((t) => t.id), ['p']);
-  assert.match(KIND_LABEL.practice, /unofficial/i);
+  assert.match(KIND_LABEL.practice, /AI-generated/);
 });
 
 test('exam page sections: a notes-only exam shows only its notes', async () => {
@@ -39,7 +39,7 @@ test('exam page sections: a notes-only exam shows only its notes', async () => {
   assert.deepEqual(examSections({ tests: [], notes: [{}] }), ['notes']);
   assert.deepEqual(examSections({ notes: [{}] }), ['notes']);
   assert.deepEqual(examSections({ tests: ['a'], generated_structure: [{ id: 'g' }] }),
-    ['notes', 'past', 'practice', 'generated', 'results']);
+    ['notes', 'past', 'practice', 'topics', 'generated', 'results']);
   assert.deepEqual(examSections({ tests: ['a'] }), ['notes', 'past', 'practice', 'results']);
 });
 
@@ -47,6 +47,6 @@ test('exam page sections: "About the exam" comes first when the exam has an info
   const { examSections } = await import('../assets/js/data.js');
   assert.deepEqual(examSections({ tests: [], info: '## Exam' }), ['about', 'notes']);
   assert.deepEqual(examSections({ tests: ['a'], info: 'x', generated_structure: [{ id: 'g' }] }),
-    ['about', 'notes', 'past', 'practice', 'generated', 'results']);
+    ['about', 'notes', 'past', 'practice', 'topics', 'generated', 'results']);
   assert.deepEqual(examSections({ tests: [], info: '  ' }), ['notes']);
 });

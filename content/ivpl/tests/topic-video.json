@@ -1,0 +1,74 @@
+{
+  "id": "topic-video",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Video compression",
+  "focus": [
+    "video"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "video"
+      ],
+      "points": 12,
+      "text": "**Motion estimation: a worked example.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Reference frame (rows 0–3) $\\begin{bmatrix}10&10&10&10\\\\10&80&90&10\\\\10&70&60&10\\\\10&10&10&10\\end{bmatrix}$, current frame $\\begin{bmatrix}10&10&10&10\\\\10&10&10&10\\\\10&80&90&10\\\\10&70&60&10\\end{bmatrix}$. Find the motion vector of the 2×2 block in rows 2–3, columns 1–2 of the current frame, testing $d_y \\in \\{-1, 0\\}$, $d_x \\in \\{-1, 0, 1\\}$ with the SAD.",
+          "solution": "- Block: $\\begin{bmatrix}80&90\\\\70&60\\end{bmatrix}$. $\\mathrm{SAD}(d_y,d_x) = \\sum |I_t(m,n) - I_{t-1}(m+d_y, n+d_x)|$:\n\n| | $d_x = -1$ | $d_x = 0$ | $d_x = +1$ |\n|---|---|---|---|\n| $d_y = -1$ | 150 | **0** | 150 |\n| $d_y = 0$ | 200 | 150 | 210 |\n\n- Example cell $(0,0)$: reference rows 2–3, cols 1–2 = $\\begin{bmatrix}70&60\\\\10&10\\end{bmatrix}$: $10 + 30 + 60 + 50 = 150$.\n- **MV = (−1, 0)**: the block comes from one row above in the reference: the object moved **down** by one pixel. The DFD (current − prediction) is all zeros."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Estimate the cost of a full search with $S = 16$ on 16×16 macroblocks for a 1920×1080 frame. Why is decoding much cheaper than encoding?",
+          "solution": "- Candidates per block: $(2S+1)^2 = 33^2 = 1089$; each needs $16\\cdot16 = 256$ absolute differences → $278\\,784$ operations per macroblock.\n- A 1080p frame has about $120\\times68 = 8160$ macroblocks (1080 padded to 1088) → ≈ $2.3\\times10^9$ operations per frame, ×30 frames/s. Hence fast search strategies and hardware encoders.\n- The **decoder** does no search: it receives the MV and just copies the pointed block and adds the DFD. Video coding is strongly asymmetric."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why does motion compensation reduce the bit rate? What is sub-pixel accuracy for?",
+          "solution": "- Without compensation the residual is current − previous frame at the same position, which contains the whole moving object (high energy, many bits). With the MV, the residual (DFD) of a well-predicted block is small or zero; it is coded with DCT, quantization and entropy coding, plus a few bits for the MV.\n- Objects rarely move by whole pixels. **Sub-pixel** accuracy (½, ¼, ⅛ pixel) searches on an interpolated reference (e.g. half-pixel between 10 and 20 is 15): better prediction, smaller DFD, at the cost of more search work and MV bits."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "video"
+      ],
+      "points": 12,
+      "text": "**Frame types, GOP and rate–distortion optimization.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "For the GOP I B B P B B P (frames 0–6), give the coding order and explain what happens if P3 is lost during transmission.",
+          "solution": "- B frames are predicted from the previous **and** the next I/P, so the future reference must arrive first. Display order I0 B1 B2 P3 B4 B5 P6 → coding/transmission order **I0 P3 B1 B2 P6 B4 B5**.\n- If **P3** is lost: B1, B2 (which use P3), P6 (predicted from P3) and B4, B5 (which use P3 and P6) are all corrupted: the error propagates until the next **I** frame, which depends on nothing. Losing a B frame instead only damages that frame, since no frame uses B frames as references."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Why are I frames repeated periodically if they cost many bits?",
+          "solution": "- **Random access**: to start playback at minute 10 the decoder needs an I frame to begin from.\n- **Error resilience**: errors stop propagating at the next I frame.\n- Trade-off: a shorter GOP gives faster access and recovery but a higher bit rate (I frames are much more expensive than P and B). Dropping all B frames gives a valid stream at a lower frame rate (temporal scalability)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "A macroblock can be coded as SKIP ($D = 120$, $R = 2$ bits), P ($D = 30$, $R = 40$) or I ($D = 12$, $R = 150$). Which mode does RDO choose for $\\lambda = 0.1$, $0.5$ and $3$?",
+          "solution": "- RDO minimises $J = D + \\lambda R$ for each macroblock (Lagrangian form of \"minimum distortion with at most $R_c$ bits\").\n\n| mode | $\\lambda = 0.1$ | $\\lambda = 0.5$ | $\\lambda = 3$ |\n|---|---|---|---|\n| SKIP | 120.2 | 121 | **126** |\n| P | 34 | **50** | 150 |\n| I | **27** | 87 | 462 |\n\n- Small λ (bits are cheap) → **I**, the lowest distortion; medium → **P**; large λ (bits are expensive) → **SKIP**. Changing λ moves the coder along its rate–distortion curve to hit the target bit rate."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

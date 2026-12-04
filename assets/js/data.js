@@ -40,14 +40,37 @@ export function examSections(exam) {
   const hasTests = Array.isArray(exam.tests) && exam.tests.length > 0;
   if (!hasTests) return [...about, 'notes'];
   const hasGenerated = Array.isArray(exam.generated_structure) && exam.generated_structure.length > 0;
-  return [...about, 'notes', 'past', 'practice', ...(hasGenerated ? ['generated'] : []), 'results'];
+  // Topic practice needs the real exam size, which comes from generated_structure.
+  return [...about, 'notes', 'past', 'practice', ...(hasGenerated ? ['topics', 'generated'] : []), 'results'];
+}
+
+/** Practice tests with a `focus` (topic simulations) are listed apart from full simulations. */
+export function splitPractice(practice) {
+  const focused = (t) => Array.isArray(t.focus) && t.focus.length > 0;
+  return { full: practice.filter((t) => !focused(t)), focused: practice.filter(focused) };
+}
+
+/**
+ * Attempt slot of a topic practice. The colon can never appear in a test id ([a-z0-9-]), so a
+ * topic practice never shares its slot with a test (e.g. the test "topic-compression").
+ */
+export function drillSlot(topicId) {
+  return `drill:${topicId}`;
+}
+
+/** Where "try again" leads from a result, decided by the attempt kind (never by the slot's spelling). */
+export function retryHref(examId, attempt) {
+  if (attempt.kind === 'generated') return `#/exam/${examId}/generated`;
+  if (attempt.kind === 'topic') return `#/exam/${examId}/topic/${attempt.meta?.topic ?? String(attempt.slot).replace(/^drill:/, '')}`;
+  return `#/exam/${examId}/test/${attempt.slot}`;
 }
 
 export const KIND_LABEL = Object.freeze({
   official: 'Official exam',
   sample: 'Sample',
-  practice: 'Unofficial',
+  practice: 'AI-generated',
   generated: 'Generated',
+  topic: 'Topic practice',
 });
 
 /** Unique key of an exercise across the whole exam. */
@@ -95,5 +118,7 @@ export function loadTest(examId, testId) {
 
 export async function loadAllTests(examId) {
   const exam = await loadExam(examId);
-  return Promise.all((exam.tests || []).map((id) => loadTest(examId, id)));
+  // One unreadable test file must not break the whole exam page: skip it (the validator reports it).
+  const tests = await Promise.all((exam.tests || []).map((id) => loadTest(examId, id).catch(() => null)));
+  return tests.filter(Boolean);
 }

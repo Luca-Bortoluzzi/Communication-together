@@ -1,0 +1,74 @@
+{
+  "id": "topic-compression",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Entropy coding & quantization",
+  "focus": [
+    "compression"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "compression"
+      ],
+      "points": 12,
+      "text": "**Entropy and coding of a binary image.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "A black-and-white document has 90% white pixels and 10% black pixels, independent. Compute the entropy per pixel and explain why Huffman coding single pixels is wasteful.",
+          "solution": "- $H = 0.9\\log_2\\frac{1}{0.9} + 0.1\\log_2\\frac{1}{0.1} = 0.9\\cdot0.152 + 0.1\\cdot3.322 = 0.137 + 0.332 = 0.469$ bits/pixel.\n- With two symbols Huffman can only assign codes 0 and 1: **1 bit/pixel**, more than twice the entropy. Every symbol costs at least 1 bit, so Huffman is inefficient whenever one symbol is very likely ($H \\le \\bar l < H + p_\\text{max}$ when $p_\\text{max} \\ge 0.5$)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Code pairs of pixels instead. Build the Huffman code for the pairs and compute the bits per pixel.",
+          "solution": "- Pair probabilities: WW $0.81$, WB $0.09$, BW $0.09$, BB $0.01$.\n- Huffman: merge BB + BW $= 0.10$; merge WB + (0.10) $= 0.19$; merge with WW → root. Lengths: WW 1, WB 2, BW 3, BB 3 (e.g. WW = 0, WB = 10, BW = 110, BB = 111).\n- Average: $0.81\\cdot1 + 0.09\\cdot2 + 0.09\\cdot3 + 0.01\\cdot3 = 1.29$ bits per pair = **0.645 bits/pixel** (pair entropy $0.938$ → 0.469 per pixel).\n- Coding blocks of symbols brings the rate closer to the entropy, as the source coding theorem promises ($H + \\varepsilon$ with longer blocks)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain run-length coding and why it suits this source.",
+          "solution": "- Instead of sending every pixel, send **how many times a symbol repeats in a row**: e.g. \"white ×37, black ×2, white ×120…\".\n- With 90% white, long white runs are common, so a few numbers replace many pixels. The run lengths themselves are then entropy-coded (short runs are more frequent → short codes). Fax standards and JPEG's coding of zero runs after quantization use this idea. It is a **modelling** step that changes the symbols to make them more predictable before the entropy coder."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "compression"
+      ],
+      "points": 12,
+      "text": "**Lossy compression: measuring quality and quantizing.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Define MSE and PSNR for 8-bit images. Compute the PSNR when MSE $= 13$, and say how PSNR relates to visual quality.",
+          "solution": "- $\\mathrm{MSE} = \\frac1N\\sum_n (X[n] - \\hat X[n])^2$: the mean squared error between original and decoded image. $\\mathrm{PSNR} = 10\\log_{10}\\frac{255^2}{\\mathrm{MSE}}$ dB, higher = better; +10 dB = 10× less error.\n- MSE $= 13$: $\\mathrm{PSNR} = 10\\log_{10}(65025/13) = 10\\log_{10}5002 \\approx 37.0$ dB (typical error $\\sqrt{13} \\approx 3.6$ grey levels per pixel: practically identical to the original).\n- Rough scale: ~48 dB (MSE 1) identical, 38 dB practically identical, 30 dB acceptable with slight defects, 20 dB clearly damaged. PSNR does not always match perception (e.g. GAN outputs look sharper but have lower PSNR)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Lossless vs lossy coding: what can each remove, and what is the rate–distortion trade-off?",
+          "solution": "- **Lossless** ($\\hat X = X$, ZIP, PNG): removes only **redundancy** (what is predictable), compresses about 2–3×, limited by the entropy.\n- **Lossy** ($\\hat X \\approx X$, JPEG, video): also removes what the eye does not notice, compressing 10–200×. The loss happens in **quantization**.\n- **Rate–distortion**: fewer bits (rate $R$) means more error (distortion $D$); a coder is a curve of achievable $(R, D)$ points (e.g. JPEG at different quality factors). At equal rate the better coder has lower distortion (higher PSNR); the curve flattens at high rate (many more bits for little gain)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How many bits per sample does a uniform quantizer need to reach an SNR of at least 40 dB on a uniform input? Justify with the formula for the distortion.",
+          "solution": "- At high rate the quantization error is uniform on $[-\\Delta/2, \\Delta/2]$, so $D = \\Delta^2/12$. With $\\Delta = 2A/2^R$: $D = \\frac{A^2}{3}2^{-2R}$.\n- A uniform input on $(-A, A)$ has $\\sigma^2 = A^2/3$, hence $\\mathrm{SNR} = \\sigma^2/D = 2^{2R}$ and $\\mathrm{SNR_{dB}} \\approx 6.02R$.\n- $6.02R \\ge 40 \\Rightarrow R \\ge 6.64$ → **7 bits** (42.1 dB); 6 bits would give only 36.1 dB. Each extra bit adds 6 dB."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

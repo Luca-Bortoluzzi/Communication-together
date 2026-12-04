@@ -2,6 +2,10 @@
   "id": "theme-7",
   "kind": "practice",
   "title": "ML4N Theme 7: Evaluation Metrics",
+  "focus": [
+    "evaluation-metrics",
+    "clustering"
+  ],
   "duration_min": 90,
   "total_points": 38,
   "source_pdf": "ML4N_TEMI_TEMATICI.pdf",

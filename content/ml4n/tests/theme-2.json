@@ -2,6 +2,11 @@
   "id": "theme-2",
   "kind": "practice",
   "title": "ML4N Theme 2: Regression & Optimization",
+  "focus": [
+    "empirical-risk",
+    "gradient-descent",
+    "models"
+  ],
   "duration_min": 90,
   "total_points": 39,
   "source_pdf": "ML4N_TEMI_TEMATICI.pdf",

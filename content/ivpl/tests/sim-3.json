@@ -1,7 +1,7 @@
 {
   "id": "sim-3",
   "kind": "practice",
-  "title": "IVPL Simulation 3 (unofficial)",
+  "title": "IVPL Simulation 3",
   "duration_min": 60,
   "total_points": 24,
   "exercises": [
@@ -33,7 +33,7 @@
           "solution": "- The codewords arrive concatenated with no separator. In a **prefix-free** code no codeword is the beginning of another, so the decoder can read bit by bit and recognise each symbol as soon as it is complete (codes are the leaves of a binary tree). With $a = 0$, $b = 01$, reading \"0\" would be ambiguous.\n- Huffman spends **at least 1 bit per symbol**, so it is inefficient when one symbol dominates: $p = \\{0.8, 0.18, 0.02\\}$ gives $\\bar l = 1.2$ bits while $H = 0.82$. Remedies: code **groups** of symbols together, or change the model.\n- **Run-length coding**: send \"how many times in a row\" instead of the repeated symbol (e.g. long runs of zeros after quantization, as in JPEG).\n- **Predictive (differential) coding**: send differences from the previous value, $e_n = x_n - x_{n-1}$; for slowly varying data they are small and frequent, so they need fewer bits. Both are **modelling** stages that make the data more predictable before the entropy coder."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     },
     {
@@ -64,7 +64,7 @@
           "solution": "- At every training iteration, a random fraction $p$ of the neurons of a layer is **switched off** (output 0).\n- Each neuron must be useful on its own, not relying on specific others (less co-adaptation), and every iteration trains a different thinned network: the result behaves like an **average of many networks**.\n- **Scale correction**: at test time all neurons are on, so the input of the next layer would be about $1/(1-p)$ times larger than in training. Either multiply the weights by $1-p$ at test time, or (**inverted dropout**, used in practice) multiply the surviving outputs by $1/(1-p)$ during training and change nothing at test time. With $p = 0.5$ the factor is 2."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     }
   ]

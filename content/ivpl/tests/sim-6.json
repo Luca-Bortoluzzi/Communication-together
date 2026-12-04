@@ -1,7 +1,7 @@
 {
   "id": "sim-6",
   "kind": "practice",
-  "title": "IVPL Simulation 6 (unofficial)",
+  "title": "IVPL Simulation 6",
   "duration_min": 60,
   "total_points": 24,
   "exercises": [
@@ -33,7 +33,7 @@
           "solution": "- **Median**: replace each pixel by the median of its neighbourhood (non-linear). An outlier (0 or 255 among grey values) goes to the end of the sorted list and is ignored, while the mean spreads it to the neighbours and blurs the image. E.g. $\\{1,1,2,3,3,4,4,4,5\\}$ → median 3.\n- **Frequency domain**: since $y = h * x \\iff Y = H\\cdot X$, compute the 2D DFT, multiply by a mask $H(u,v)$, inverse DFT. E.g. an ideal low-pass keeps a disk of radius $r$ around zero frequency.\n- **Ringing**: an ideal (sharp) cut-off corresponds in space to a sinc, which oscillates, so ripples appear around edges. A smooth (Gaussian) mask avoids it."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     },
     {
@@ -64,7 +64,7 @@
           "solution": "- The cost is an average over all $N$ examples; computing the exact gradient at every step is too expensive. **SGD** estimates it on a random **minibatch** of $B$ examples: $g = \\frac1B\\sum_{i=1}^B \\nabla_w C_{x_i}$, $w \\leftarrow w - \\eta g$. One **epoch** = $N/B$ iterations. Large batches: more precise gradient, better GPU use; small batches: noisier, which can help escape bad local minima.\n- **Learning rate** $\\eta$: too large overshoots and diverges (cost rises or becomes NaN), too small is slow. **Learning-rate decay**: start larger, then reduce it.\n- **Adam**: keeps moving averages of the gradient, $m \\leftarrow \\beta_1 m + (1-\\beta_1)g$ (momentum), and of its square, $v \\leftarrow \\beta_2 v + (1-\\beta_2)g^2$, and updates $w \\leftarrow w - \\eta\\,m/(\\sqrt v + \\varepsilon)$: every weight gets its own step size ($\\beta_1 = 0.9$, $\\beta_2 = 0.999$ typical; the full algorithm uses bias-corrected $\\hat m = m/(1-\\beta_1^t)$, $\\hat v = v/(1-\\beta_2^t)$)."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai",
       "admin_notes": "The course summary (part 2, §4.5) omits Adam's bias correction: accept answers with or without it."
     }

@@ -2,6 +2,12 @@
   "id": "theme-1",
   "kind": "practice",
   "title": "ML4N Theme 1: Data Foundations",
+  "focus": [
+    "data-features",
+    "statistics",
+    "distance-similarity",
+    "pca"
+  ],
   "duration_min": 90,
   "total_points": 38,
   "source_pdf": "ML4N_TEMI_TEMATICI.pdf",

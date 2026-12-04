@@ -2,7 +2,7 @@
   "id": "ivpl",
   "name": "Image and Video Processing and Learning",
   "short": "IVPL",
-  "info": "From the professor's introduction slides, academic year 2026/2027.\n\n### Exam\n- Written exam, **up to 24 points**, plus a project challenge, **up to 9 points**.\n- If cheating or misconduct is suspected, the instructor may hold an oral exam instead, and the grade is then based entirely on it.\n- Challenge points from this or previous years are valid only until **September 2027**: next year the exam scoring will change.\n\n### Written exam (theory)\n- Duration: **1 hour**, up to **24 points**.\n- **Open questions**: each answer is at most **one written page (one side)**.\n- Typically you discuss **2 topics**.\n\n### Project challenge\n- Solve a given problem in a code notebook and submit your results to a test server, which scores the quality of your solution.\n- The grade is based on the server score and an **oral presentation**.\n- **No points are awarded unless you present the project in person on 8 January 2027.**\n- Alone or in a group of up to 3, in Python; every group gets the same problem. Students say it takes about one day of work, presentation included.\n\n### On this site\n- **8 unofficial simulations** in the real format: 1 hour, 2 open questions of 12 points each, one on image processing and compression and one on deep learning. Each model answer is about one page long, the most you can write in the exam.\n- Open answers are not graded automatically: after submitting, compare your answer with the model answer and give yourself full, half or no points for each part.\n- The **generated exam** draws one question from each half of the course. There are no official IVPL exams here, so tick *Also use exercises from unofficial practice tests* when you set it up.\n\n### Syllabus\n- Introduction to image processing\n- 2D filters, upsampling, downsampling, interpolation\n- Introduction to data compression\n- Transforms, quantization and entropy coding\n- The JPEG coding standard\n- Neural networks, backpropagation, loss functions, regularization, convolutional neural networks and Transformers\n- Image classification, segmentation and object detection\n- Inverse problems in imaging (denoising, super-resolution, …)\n- Generative Adversarial Networks\n\n### Labs\n- 9 hours on image processing, 6 hours on image compression, 9 hours on neural networks, in the classroom with your own laptop.\n- In Python: a sample notebook to complete is provided; Google Colab is recommended but not mandatory.\n- No lab reports are required.\n\n### Final grade\nIVPL is one half of *Signal, Image and Video Processing and Learning*, which shares its timetable with SPMA: final grade = average of the SPMA and IVPL grades. Students report that **both** must be at least 15.\n\n### Study material\nThe slides on Portale della Didattica cover everything; no textbook is mandatory. Extra readings:\n- Sayood, *Introduction to Data Compression*, 3rd edition.\n- Gonzalez, Woods, *Digital Image Processing*, 3rd edition.\n- Bishop, *Deep Learning: Foundations and Concepts*.",
+  "info": "From the professor's introduction slides, academic year 2026/2027.\n\n### Exam\n- Written exam, **up to 24 points**, plus a project challenge, **up to 9 points**.\n- If cheating or misconduct is suspected, the instructor may hold an oral exam instead, and the grade is then based entirely on it.\n- Challenge points from this or previous years are valid only until **September 2027**: next year the exam scoring will change.\n\n### Written exam (theory)\n- Duration: **1 hour**, up to **24 points**.\n- **Open questions**: each answer is at most **one written page (one side)**.\n- Typically you discuss **2 topics**.\n\n### Project challenge\n- Solve a given problem in a code notebook and submit your results to a test server, which scores the quality of your solution.\n- The grade is based on the server score and an **oral presentation**.\n- **No points are awarded unless you present the project in person on 8 January 2027.**\n- Alone or in a group of up to 3, in Python; every group gets the same problem. Students say it takes about one day of work, presentation included.\n\n### On this site\n- **8 AI-generated full simulations** in the real format: 1 hour, 2 open questions of 12 points each, one on image processing and compression and one on deep learning. Each model answer is about one page long, the most you can write in the exam.\n- **10 topic simulations**, one per topic, in the same format, to train on a single subject (many include worked calculations).\n- **Train by topic** builds a practice exam from all the questions on the topic you choose.\n- Open answers are not graded automatically: after submitting, compare your answer with the model answer and give yourself full, half or no points for each part.\n- The **generated exam** draws one question from each half of the course. There are no official IVPL exams here, so tick *Also use exercises from AI-generated practice tests* when you set it up.\n\n### Syllabus\n- Introduction to image processing\n- 2D filters, upsampling, downsampling, interpolation\n- Introduction to data compression\n- Transforms, quantization and entropy coding\n- The JPEG coding standard\n- Neural networks, backpropagation, loss functions, regularization, convolutional neural networks and Transformers\n- Image classification, segmentation and object detection\n- Inverse problems in imaging (denoising, super-resolution, …)\n- Generative Adversarial Networks\n\n### Labs\n- 9 hours on image processing, 6 hours on image compression, 9 hours on neural networks, in the classroom with your own laptop.\n- In Python: a sample notebook to complete is provided; Google Colab is recommended but not mandatory.\n- No lab reports are required.\n\n### Final grade\nIVPL is one half of *Signal, Image and Video Processing and Learning*, which shares its timetable with SPMA: final grade = average of the SPMA and IVPL grades. Students report that **both** must be at least 15.\n\n### Study material\nThe slides on Portale della Didattica cover everything; no textbook is mandatory. Extra readings:\n- Sayood, *Introduction to Data Compression*, 3rd edition.\n- Gonzalez, Woods, *Digital Image Processing*, 3rd edition.\n- Bishop, *Deep Learning: Foundations and Concepts*.",
   "duration_min": 60,
   "total_points": 24,
   "topics": [
@@ -35,6 +35,10 @@
       "label": "CNNs, ResNet & Transformers"
     },
     {
+      "id": "nn-quantization",
+      "label": "Quantization of neural networks"
+    },
+    {
       "id": "vision-tasks",
       "label": "Segmentation, detection & inverse problems"
     },
@@ -63,6 +67,7 @@
       "topics": [
         "nn-training",
         "cnn-architectures",
+        "nn-quantization",
         "vision-tasks",
         "generative"
       ]
@@ -88,6 +93,16 @@
     "sim-5",
     "sim-6",
     "sim-7",
-    "sim-8"
+    "sim-8",
+    "topic-image-basics",
+    "topic-filtering",
+    "topic-compression",
+    "topic-transform-coding",
+    "topic-video",
+    "topic-nn-training",
+    "topic-cnn-architectures",
+    "topic-nn-quantization",
+    "topic-vision-tasks",
+    "topic-generative"
   ]
 }

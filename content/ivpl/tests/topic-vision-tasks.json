@@ -1,0 +1,74 @@
+{
+  "id": "topic-vision-tasks",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Segmentation, detection & inverse problems",
+  "focus": [
+    "vision-tasks"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "vision-tasks"
+      ],
+      "points": 12,
+      "text": "**Segmentation and detection in numbers.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Compute the receptive field after 5 stacked $3\\times3$ convolutions with stride 1, and the effective size of a $3\\times3$ convolution with dilation $r = 2$ and $r = 4$. Why does segmentation need a large receptive field?",
+          "solution": "- $\\mathrm{RF} = 1 + L(K-1) = 1 + 5\\cdot2 = 11$ → $11\\times11$.\n- Dilated: $K_\\text{eff} = K + (K-1)(r-1)$: $r = 2 \\to 5$, $r = 4 \\to 9$, still with 9 weights and no loss of resolution.\n- Each pixel must be classified using enough **context** (car or grey road?). Downsampling enlarges the receptive field but loses detail; dilated convolutions (DeepLabv3's ASPP, several rates in parallel) see large contexts at full resolution. An FCN then goes back up to full resolution and ends with a 1×1 conv + softmax per pixel."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Compute the IoU of the boxes $A = (0, 0, 4, 3)$ and $B = (2, 1, 6, 5)$ given as $(x_\\min, y_\\min, x_\\max, y_\\max)$. What is IoU used for?",
+          "solution": "- Intersection: $x \\in [2, 4]$ (width 2), $y \\in [1, 3]$ (height 2) → area 4.\n- Areas: $A = 4\\cdot3 = 12$, $B = 4\\cdot4 = 16$; union $= 12 + 16 - 4 = 24$.\n- $\\mathrm{IoU} = 4/24 = 0.17$: a poor match.\n- IoU measures how well a predicted box matches the ground truth: it decides whether a detection counts as correct (e.g. IoU ≥ 0.5), and in YOLO the confidence of a box is trained to approximate its IoU, with only the best-IoU box of each cell entering the cost."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Compute the YOLO output size for an $S = 7$ grid, $B = 3$ boxes per cell and $C = 80$ classes, and compare one-stage and two-stage detectors.",
+          "solution": "- Per cell $5B + C = 15 + 80 = 95$ values ($x, y, w, h$, confidence for each box, plus class probabilities); output $7\\times7\\times95 = 4\\,655$ numbers.\n- **Two-stage** (R-CNN → Fast R-CNN → Faster R-CNN): first propose regions (selective search, then a Region Proposal Network), then classify and refine each region; accurate but slower.\n- **One-stage** (YOLO): a single CNN pass gives all boxes and classes at once: much faster, suitable for real time."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "vision-tasks"
+      ],
+      "points": 12,
+      "text": "**Denoising and super-resolution as inverse problems.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "For super-resolution from $128\\times128$ to $256\\times256$, write the model $y = Ax + n$ and give the size of $A$. Why is the problem ill-posed?",
+          "solution": "- $x$: the high-resolution image as a vector of $256^2 = 65\\,536$ values; $y$: the low-resolution one, $128^2 = 16\\,384$ values; $A = DB$ (blur, then downsampling): a $16\\,384\\times65\\,536$ matrix; $n$ is noise.\n- **Ill-posed**: $A$ has 4× more unknowns than equations, so infinitely many $x$ give the same $y$ (non-unique), and small noise changes can produce large changes in a naive solution. What the downsampling destroyed cannot be recovered; a prior (a regulariser, or a network that learned what natural images look like) must choose a plausible solution."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Compute the PSNR of an image corrupted by Gaussian noise with $\\sigma = 25$ and $\\sigma = 50$. How does DnCNN denoise, and what does blind training change?",
+          "solution": "- The noise MSE is $\\sigma^2$: $\\sigma = 25$ → $10\\log_{10}(255^2/625) = 20.2$ dB; $\\sigma = 50$ → $14.2$ dB.\n- **DnCNN** (residual learning): the CNN estimates the noise, $\\hat n = f_\\theta(y)$, and $\\hat x = y - f_\\theta(y)$; trained on clean patches with fresh noise drawn at every minibatch, cost $\\|n - f_\\theta(y)\\|^2$.\n- A network trained at a single σ performs badly at other levels; **blind training** draws σ ∈ [10, 50] at each minibatch: slightly worse at each level, robust to all."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why does Noise2Noise work without clean images, and why do GAN-based super-resolution methods look sharper but score a lower PSNR?",
+          "solution": "- **Noise2Noise**: input one noisy version, target another noisy version of the same scene. The noise has zero mean, so the MSE-optimal output is the average of the targets, i.e. the clean image.\n- An MSE-trained super-resolution network outputs the **average** of all plausible high-resolution images: blurry but close to the truth on average (high PSNR). **SRGAN** adds an adversarial cost that pushes the output onto the manifold of realistic images: sharp, plausible details, but **invented**, not the true ones, so the pixel error is higher and the PSNR lower."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

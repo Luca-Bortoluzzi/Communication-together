@@ -1,7 +1,7 @@
 {
   "id": "sim-7",
   "kind": "practice",
-  "title": "IVPL Simulation 7 (unofficial)",
+  "title": "IVPL Simulation 7",
   "duration_min": 60,
   "total_points": 24,
   "exercises": [
@@ -33,7 +33,7 @@
           "solution": "- **Linear** transformations (scaling, rotation, shear) are a $2\\times2$ matrix; **affine** = linear + translation, written with homogeneous coordinates: $[x\\ y\\ 1] = [v\\ w\\ 1]\\,T$, with $T = \\begin{bmatrix}t_{11}&t_{12}&0\\\\t_{21}&t_{22}&0\\\\t_{31}&t_{32}&1\\end{bmatrix}$, where $(t_{31}, t_{32})$ is the shift. Rotation by $\\theta$: $x = v\\cos\\theta - w\\sin\\theta$, $y = v\\sin\\theta + w\\cos\\theta$.\n- New coordinates rarely fall on existing pixels. **Forward mapping** (push each source pixel) leaves holes; **inverse mapping**: for every output pixel compute $(v,w) = T^{-1}(x,y)$ and **interpolate** the input there.\n- **Bilinear**: two interpolations along $x$, then one along $y$:\n  - $R_1 = (1-a)Q_{11} + aQ_{21} = 0.75\\cdot10 + 0.25\\cdot20 = 12.5$\n  - $R_2 = (1-a)Q_{12} + aQ_{22} = 0.75\\cdot30 + 0.25\\cdot40 = 32.5$\n  - $P = (1-b)R_1 + bR_2 = 0.5\\cdot12.5 + 0.5\\cdot32.5 = 22.5$"
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     },
     {
@@ -64,7 +64,7 @@
           "solution": "- Input: a sequence of $N$ tokens, $x \\in \\mathbb{R}^{N\\times F}$. **Self-attention**: $q = xW_q$, $k = xW_k$, $v = xW_v$ (learned matrices) and\n$$h = \\mathrm{softmax}\\!\\left(\\frac{q k^T}{\\sqrt F}\\right) v$$\nwith the softmax applied to each row. Row $i$ of the $N\\times N$ attention matrix says how much token $i$ looks at every token: the output is a weighted average of the values, with larger weights where the key resembles the query. $\\sqrt F$ keeps the dot products from saturating the softmax. (Cross-attention: queries from one sequence, keys and values from another.)\n- **Multi-head**: $H$ independent sets of $W_q, W_k, W_v$, each capturing a different kind of relation; outputs concatenated ($N\\times FH$).\n- **Transformer block**: multi-head attention → add the input (skip) → LayerNorm → feed-forward network applied to each token → skip → LayerNorm, repeated many times (e.g. GPT-3: 96 blocks, 175 billion parameters).\n- **ViT**: split the image into patches that become tokens, e.g. $224\\times224$ with $16\\times16$ patches → $14\\times14 = 196$ tokens of $16\\cdot16\\cdot3 = 768$ values."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     }
   ]

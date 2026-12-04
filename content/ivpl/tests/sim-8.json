@@ -1,7 +1,7 @@
 {
   "id": "sim-8",
   "kind": "practice",
-  "title": "IVPL Simulation 8 (unofficial)",
+  "title": "IVPL Simulation 8",
   "duration_min": 60,
   "total_points": 24,
   "exercises": [
@@ -33,7 +33,7 @@
           "solution": "- The DFT treats the block as **periodic**: the end is glued to the beginning and the jump at the border spreads energy to many high-frequency coefficients. The DCT corresponds to a **mirrored** (even) extension, continuous at the borders, so the energy stays in few low frequencies: better **compaction**, fewer significant coefficients for the same error, and less visible blocking after quantization.\n- The DCT is **real** (no complex coefficients to code) and, for natural images modelled as highly correlated signals, very close to the **KLT**, the optimal decorrelating transform (which depends on the data statistics and has no fast algorithm).\n- The two properties that matter for coding: **decorrelation** (each coefficient brings new information) and **approximation** (keeping only the first, low-frequency coefficients reconstructs the image well; e.g. keeping 144 of 4096 coefficients of a 64×64 block already gives a recognisable image, 19.8 dB in the course figure)."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai",
       "admin_notes": "The 144-of-4096 remark is from the course summary figure (part 1, p. 21)."
     },
@@ -65,7 +65,7 @@
           "solution": "- **YOLO** (\"you only look once\") is a **one-stage** detector: one CNN pass outputs everything. The image is divided into an $S\\times S$ grid; each cell predicts $B$ boxes, each with 5 numbers ($x, y, w, h$, confidence), and $C$ class probabilities: output $S\\times S\\times(5B + C)$.\n- **IoU** = area of intersection / area of union, in $[0,1]$: how much a predicted box overlaps the true one. The confidence of a box should approximate its IoU with the ground truth; in training, only the box with the highest IoU in each cell enters the cost (MSE on coordinates and confidence).\n- Numbers: $5\\cdot2 + 20 = 30$ values per cell → $7\\times7\\times30 = 1470$ outputs. IoU: intersection $3\\cdot4 = 12$, union $16 + 16 - 12 = 20$, $\\mathrm{IoU} = 12/20 = 0.6$."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     }
   ]

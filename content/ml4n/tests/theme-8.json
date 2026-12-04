@@ -2,6 +2,10 @@
   "id": "theme-8",
   "kind": "practice",
   "title": "ML4N Theme 8: Coding & Algorithms",
+  "focus": [
+    "numpy",
+    "pandas"
+  ],
   "duration_min": 90,
   "total_points": 38,
   "source_pdf": "ML4N_TEMI_TEMATICI.pdf",

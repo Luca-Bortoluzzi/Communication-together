@@ -10,13 +10,13 @@
       "id": "spma",
       "name": "Signal Processing: Methods and Algorithms",
       "short": "SPMA",
-      "description": "Course notes, a formula compendium, two unofficial pre-test practice tests and a generated exam in the real format."
+      "description": "Course notes, a formula compendium, two AI-generated pre-test practice tests and a generated exam in the real format."
     },
     {
       "id": "ivpl",
       "name": "Image and Video Processing and Learning",
       "short": "IVPL",
-      "description": "Exam format, two illustrated summaries and 8 unofficial simulations of the 1-hour written exam."
+      "description": "Exam format, two illustrated summaries, AI-generated full and topic simulations of the 1-hour written exam."
     },
     {
       "id": "comm-sys",

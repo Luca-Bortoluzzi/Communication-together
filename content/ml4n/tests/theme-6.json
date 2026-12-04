@@ -2,6 +2,10 @@
   "id": "theme-6",
   "kind": "practice",
   "title": "ML4N Theme 6: Neural Networks",
+  "focus": [
+    "neural-networks",
+    "gradient-descent"
+  ],
   "duration_min": 90,
   "total_points": 40,
   "source_pdf": "ML4N_TEMI_TEMATICI.pdf",

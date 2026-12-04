@@ -1,7 +1,7 @@
 {
   "id": "sim-4",
   "kind": "practice",
-  "title": "IVPL Simulation 4 (unofficial)",
+  "title": "IVPL Simulation 4",
   "duration_min": 60,
   "total_points": 24,
   "exercises": [
@@ -33,7 +33,7 @@
           "solution": "- After quantization the indices are not equally likely (small values are much more frequent), so an entropy coder (Huffman, …) spends about $H(k)$ bits instead of $\\log_2 L$. What counts is then the **entropy of the indices**, not the number of levels.\n- So the number of levels need not be limited: extra levels at the extremes are rarely used, cost almost no bits, and remove the overload error.\n- **Deadzone**: $k = \\mathrm{sign}(x)\\lfloor |x|/\\Delta \\rfloor$, reconstruction $x^* = \\mathrm{sign}(k)(|k| + 0.5)\\Delta$ ($0$ if $k = 0$). The zero interval becomes $(-\\Delta, \\Delta)$, twice as wide: more values become exactly 0 → lower entropy, long zero runs for run-length coding → fewer bits, at the price of a larger error. At low rate it gives the better rate–distortion trade-off; run-length and entropy coders (as in JPEG's zero-run coding) exploit the many zeros it creates."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai",
       "admin_notes": "Deadzone rule is the course formula (part 1, §9.6). Real codecs often reconstruct with an offset below 0.5: accept any offset the student states and applies consistently."
     },
@@ -65,7 +65,7 @@
           "solution": "- **Wasserstein (earth mover's) distance**: the minimum cost of moving the probability mass of $P_g$ onto $P_r$ (amount × distance).\n- Example: $P_r$ all mass at 0, $P_g$ all mass at $\\theta$: $W = |\\theta|$, which decreases smoothly as $\\theta \\to 0$ and gives a gradient; the JSD is $\\log 2$ for every $\\theta \\ne 0$ (constant, zero gradient).\n- Dual form (Kantorovich–Rubinstein): $\\min_G \\max_{\\|D\\|_L \\le 1} \\mathbb{E}_{x\\sim P_r}[D(x)] - \\mathbb{E}_z[D(G(z))]$. $D$ becomes a **critic** that outputs a real number (no sigmoid) and must be 1-Lipschitz.\n- **WGAN-GP** enforces the Lipschitz constraint with a gradient penalty $\\lambda\\,\\mathbb{E}[(\\|\\nabla_{\\hat x} D(\\hat x)\\| - 1)^2]$ at random interpolations $\\hat x = \\varepsilon x + (1-\\varepsilon)\\tilde x$ between real and generated images.\n- Result: meaningful gradients even when the distributions do not overlap, more stable training and less mode collapse."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     }
   ]

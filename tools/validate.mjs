@@ -151,6 +151,18 @@ export function validateTest(test, ctx) {
   if (test.kind === 'official' && !(isStr(test.date) && DATE.test(test.date))) r.error(where, 'official tests need a date (YYYY-MM-DD)');
   if (test.date !== undefined && !(isStr(test.date) && DATE.test(test.date))) r.error(where, 'date must be YYYY-MM-DD');
   if (!isNum(test.duration_min) || test.duration_min <= 0) r.error(where, 'duration_min must be a positive number');
+  if (test.id === 'generated') r.error(where, 'the test id "generated" is reserved (attempt slot of the generated exam)');
+  if (test.focus !== undefined) {
+    if (!Array.isArray(test.focus) || test.focus.length === 0) r.error(where, 'focus must be a non-empty array of topic ids');
+    else {
+      const seen = new Set();
+      for (const t of test.focus) {
+        if (!ctx.topics.has(t)) r.error(where, `focus: unknown topic "${t}"`);
+        if (seen.has(t)) r.error(where, `focus: duplicate topic "${t}"`);
+        seen.add(t);
+      }
+    }
+  }
   if (!Array.isArray(test.exercises) || test.exercises.length === 0) return r.error(where, 'exercises must be a non-empty array');
   const seen = new Set();
   test.exercises.forEach((ex, i) => {

@@ -18,7 +18,7 @@
   --warn-soft: #fdf1d8;
   --draft: #7a2fb8;
   --draft-soft: #f1e6fb;
-  --focus: #e0a100;
+  --focus: #8a5a00;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .04);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -28,6 +28,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --focus: #e0a100;
     --bg: #14161b;
     --surface: #1c1f26;
     --surface-2: #242833;
@@ -50,6 +51,7 @@
   }
 }
 :root[data-theme="dark"] {
+  --focus: #e0a100;
   --bg: #14161b;
   --surface: #1c1f26;
   --surface-2: #242833;
@@ -72,7 +74,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
 body {
   margin: 0;
   background: var(--bg);
@@ -142,6 +144,13 @@ main:focus, h1[tabindex="-1"]:focus { outline: none; }
 .badge-sample { color: var(--accent); background: var(--accent-soft); }
 .badge-practice { color: var(--warn); background: var(--warn-soft); }
 .badge-generated { color: var(--muted); background: var(--surface-2); }
+.badge-topic { color: var(--accent); background: var(--accent-soft); }
+.focus { margin: .2rem 0 .5rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.topic-chip { font-size: .8rem; padding: .1rem .55rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); }
+.topic-list { list-style: none; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.topic-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .5rem; min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); text-decoration: none; color: var(--text); }
+.topic-link:hover, .topic-link:focus-visible { border-color: var(--accent); }
+.topic-name { font-weight: 600; }
 .badge-draft { color: var(--draft); background: var(--draft-soft); }
 h2 .badge { font-size: .7rem; }
 .note { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: .6rem .9rem; border-radius: 6px; }
@@ -168,12 +177,17 @@ pre.error { white-space: pre-wrap; color: var(--ko); }
 /* exam page */
 .crumbs { font-size: .88rem; color: var(--muted); margin-top: 1rem; }
 .section-nav { display: flex; flex-wrap: wrap; gap: .25rem .9rem; padding: .5rem 0; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 5; }
-.section-nav a { font-size: .92rem; padding: .35rem 0; }
+.section-nav a { font-size: .92rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
+section[id^="sec-"] { scroll-margin-top: 6rem; }
+@media (max-width: 40rem), (max-height: 30rem) { .section-nav { position: static; } }
 section[tabindex]:focus { outline: none; }
 .cards { list-style: none; padding: 0; display: grid; gap: .75rem; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.1rem; }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
-.card-head h3 a { color: var(--text); }
+.card-head h3 a, .card-head h4 a { color: var(--text); }
+.card-head h4 { font-size: 1.05rem; margin: 0; }
+#sec-practice h3 { font-size: 1.15rem; margin: 1.25rem 0 .5rem; }
+ul.focus { list-style: none; padding: 0; }
 .test-card p { margin: .4rem 0 .75rem; }
 .notes { padding-left: 1.1rem; }
 .notes p { margin: .1rem 0 .6rem; }

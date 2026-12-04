@@ -2,6 +2,10 @@
   "id": "theme-5",
   "kind": "practice",
   "title": "ML4N Theme 5: Unsupervised Clustering",
+  "focus": [
+    "clustering",
+    "distance-similarity"
+  ],
   "duration_min": 90,
   "total_points": 40,
   "source_pdf": "ML4N_TEMI_TEMATICI.pdf",

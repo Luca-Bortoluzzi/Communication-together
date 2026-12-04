@@ -3,7 +3,7 @@
 Project created based on the fact that we are all in the same sh*t.
 
 A free, static website to prepare the exams of Communication Engineering: past exams,
-unofficial practice tests and a generated exam with the real structure, with a 90-minute
+AI-generated practice tests, topic practice and a generated exam with the real structure, with a 90-minute
 timer, automatic grading of true/false, multiple-choice and numeric answers, and model
 solutions for open questions. No account: your attempts and results stay in your browser.
 
@@ -14,7 +14,7 @@ CS (Communication Systems, exam information only for now).
 ## For students
 Open the site, pick an exam, start a test. Answers are saved as you type (you can
 reload); the test is submitted automatically when the time is up. Numeric answers
-accept `0.45`, `0,45`, `3/4` or `1.2e-3`. Unofficial practice tests are always labelled
+accept `0.45`, `0,45`, `3/4` or `1.2e-3`. AI-generated practice tests are always labelled
 as such. Solutions are written by students and may contain mistakes: report them!
 
 ## For maintainers

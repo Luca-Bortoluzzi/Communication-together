@@ -1,0 +1,74 @@
+{
+  "id": "topic-nn-training",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Neural networks & training",
+  "focus": [
+    "nn-training"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "nn-training"
+      ],
+      "points": 12,
+      "text": "**Backpropagation by hand.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "A network $x \\to [w_1, b_1, \\sigma] \\to a_1 \\to [w_2, b_2, \\sigma] \\to a_2$ with sigmoid activations and cost $C = (a_2 - y)^2$ has $x = 2$, $y = 1$, $w_1 = 0.5$, $b_1 = 0$, $w_2 = -1$, $b_2 = 0.5$. Do the forward pass.",
+          "solution": "- $h_1 = w_1x + b_1 = 1$, $\\quad a_1 = \\sigma(1) = 0.7311$\n- $h_2 = w_2a_1 + b_2 = -0.7311 + 0.5 = -0.2311$, $\\quad a_2 = \\sigma(-0.2311) = 0.4425$\n- $C = (0.4425 - 1)^2 = 0.3108$: the network says 0.44, the target is 1."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Compute $\\partial C/\\partial w_2$, $\\partial C/\\partial b_2$, $\\partial C/\\partial w_1$ and $\\partial C/\\partial b_1$ with the chain rule.",
+          "solution": "Using $\\sigma'(h) = a(1-a)$:\n- $\\delta_2 = \\partial C/\\partial h_2 = 2(a_2 - y)\\cdot a_2(1-a_2) = 2(-0.5575)(0.2467) = -0.2751$\n- $\\partial C/\\partial w_2 = \\delta_2 a_1 = -0.2011$, $\\quad\\partial C/\\partial b_2 = \\delta_2 = -0.2751$\n- Back to layer 1: $\\partial C/\\partial a_1 = \\delta_2 w_2 = 0.2751$; $\\delta_1 = 0.2751\\cdot a_1(1-a_1) = 0.2751\\cdot0.1966 = 0.0541$\n- $\\partial C/\\partial w_1 = \\delta_1 x = 0.1082$, $\\quad\\partial C/\\partial b_1 = \\delta_1 = 0.0541$\n\nPattern: δ = incoming derivative × σ′(h); weight gradient = δ × layer input; bias gradient = δ; pass back δ × weight."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Apply one gradient descent step with $\\eta = 1$ and check that the cost decreases.",
+          "solution": "- $w \\leftarrow w - \\eta\\,\\partial C/\\partial w$: $w_1 = 0.5 - 0.1082 = 0.3918$, $b_1 = -0.0541$, $w_2 = -1 + 0.2011 = -0.7989$, $b_2 = 0.5 + 0.2751 = 0.7751$.\n- New forward pass: $a_2 = 0.5587$, $C = 0.1947$ (was 0.3108): the cost went down. $w_2$ increased because its gradient was negative.\n- A numerical check, $(C(w+\\epsilon) - C(w-\\epsilon))/2\\epsilon$, confirms backprop gradients."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "nn-training"
+      ],
+      "points": 12,
+      "text": "**Normalization, initialization and data.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Apply Batch Normalization to one feature over the minibatch $h = [1, 3, 5, 11]$ with $\\gamma = 1$, $\\beta = 0$ (standard deviation with $B - 1$). What changes at test time?",
+          "solution": "- $\\mu = (1 + 3 + 5 + 11)/4 = 5$; deviations $-4, -2, 0, 6$; $\\sigma = \\sqrt{(16 + 4 + 0 + 36)/3} = \\sqrt{18.67} = 4.32$.\n- $z = \\gamma(h - \\mu)/\\sigma + \\beta = [-0.93,\\ -0.46,\\ 0,\\ 1.39]$.\n- $\\gamma, \\beta$ are learned, so the network can undo the normalization if useful.\n- At test time there may be a single input: running averages $\\bar\\mu, \\bar\\sigma$ accumulated during training replace the minibatch statistics. BN keeps derivatives on a standard scale, fighting vanishing gradients."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Compute the Glorot standard deviation for a layer with 512 inputs and 256 outputs and explain where the formula comes from. Why not initialize all weights to 0?",
+          "solution": "- $\\sigma^2 = 2/(F_\\text{in} + F_\\text{out}) = 2/768 = 0.0026$, $\\sigma = 0.051$; weights drawn from $\\mathcal N(0, \\sigma^2)$.\n- Forward, $\\mathbb E\\|y\\|^2 = F_\\text{out}\\sigma^2\\|x\\|^2$ → keep the norm with $\\sigma^2 = 1/F_\\text{out}$; backward, the gradient norm needs $\\sigma^2 = 1/F_\\text{in}$; Glorot averages the two. Too large a variance explodes activations layer after layer; too small makes them vanish.\n- All zeros: every neuron of a layer computes the same output and receives the same gradient, so they stay identical forever (symmetry never broken)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How should data be split and normalized for training, and why must the normalization statistics come from the training set only?",
+          "solution": "- Split into **training** (learn weights), **validation** (choose hyperparameters, early stopping) and **test** (final evaluation, used once); e.g. 60/20/20, randomly, by time, or stratified. Beware correlated samples (consecutive video frames) across sets.\n- Normalize features to a common scale, e.g. z-score $\\hat X = (X - \\mu)/\\sigma$ per feature or min-max to $[0,1]$: very different scales slow down and destabilise gradient descent.\n- $\\mu, \\sigma$ (or min, max) are computed on the **training set** and reused unchanged for validation and test; computing them on the test set leaks information and makes the final score optimistic."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

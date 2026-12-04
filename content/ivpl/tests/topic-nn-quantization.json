@@ -1,0 +1,75 @@
+{
+  "id": "topic-nn-quantization",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Quantization of neural networks",
+  "focus": [
+    "nn-quantization"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "nn-quantization",
+        "compression"
+      ],
+      "points": 12,
+      "text": "**Post-training quantization of weights.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Quantize the weights $w = [-0.6,\\ -0.2,\\ 0.1,\\ 0.9]$ with $L = 2$ bits using min-max uniform quantization. Give $\\Delta$, the stored integers, the reconstructed weights and the errors.",
+          "solution": "- $\\Delta = (w_\\max - w_\\min)/(2^L - 1) = 1.5/3 = 0.5$.\n- $w_q = \\mathrm{round}((w - w_\\min)/\\Delta)$: $(w + 0.6)/0.5 = [0,\\ 0.8,\\ 1.4,\\ 3]$ → $w_q = [0, 1, 1, 3]$.\n- $\\hat w = \\Delta w_q + w_\\min = [-0.6,\\ -0.1,\\ -0.1,\\ 0.9]$; errors $w - \\hat w = [0,\\ -0.1,\\ 0.2,\\ 0]$ (at most $\\Delta/2$).\n- Two different weights ($-0.2$ and $0.1$) become the same value: with few bits precision is poor."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "How much memory does ResNet-50 (26 million weights) take in float32, int8 and 4 bits? What are the other advantages and the risks of quantization?",
+          "solution": "- float32: $26\\times10^6\\cdot4$ B ≈ **104 MB**; int8: **26 MB** (4× smaller); 4 bits: **13 MB**.\n- Advantages: less memory and bandwidth, faster integer arithmetic (simpler circuits than floating point), runs on embedded chips without an FPU (e.g. Coral, phone NPUs), lower energy.\n- Risks: with few bits the network is represented by very few values → accuracy loss, instability; activations also need memory and may need quantization (calibrated min/max)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why does the bell-shaped distribution of weights make min-max quantization with few bits wasteful?",
+          "solution": "- Weights concentrate near 0 with a few rare large values. Min-max spreads the $2^L$ levels uniformly between the extremes, so with 2 bits most levels are \"spent\" on the tails where almost no weight lives, and the dense region near 0 gets one or two levels. Most weights end up with large relative errors.\n- With more bits (e.g. 4 bits = 16 levels) the dense region gets enough levels. Clipping the range (ignoring rare outliers) or non-uniform levels are common remedies."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "nn-quantization"
+      ],
+      "points": 12,
+      "text": "**Quantization-aware training.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Compare post-training quantization (PTQ) and quantization-aware training (QAT): procedure, cost and accuracy.",
+          "solution": "- **PTQ**: train normally in float32, then quantize the trained weights (and, with some calibration data, the activations). Easy and fast, no retraining; some accuracy loss, larger with few bits.\n- **QAT**: train already knowing that weights will be quantized, so the network learns weights that still work after quantization. Accuracy close to float32, but it needs its own training.\n- Example (ResNet-50, ImageNet): float32 76.3%, QAT int8 76.1%, PTQ int8 75.9%; int8 inference ≈ 103 ms vs 214 ms per image on one CPU core."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Why does rounding break backpropagation, and how does the straight-through estimator solve it?",
+          "solution": "- $Q(w)$ is a staircase: its derivative is 0 almost everywhere (and undefined at the jumps). By the chain rule every gradient through it would be 0, so the weights would never be updated.\n- **Straight-through estimator**: in the **forward** pass use the quantized weights $Q(w)$ (so the loss sees the real quantization error); in the **backward** pass pretend $Q$ is the identity, $\\partial Q/\\partial w := 1$, so the gradient flows to a full-precision copy of $w$, which is then quantized again at the next step."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Two ways to use a quantized network at inference: only quantized weights, or integer arithmetic. When is each one needed?",
+          "solution": "- **Weights only**: store $w_q$ (saves storage and download size), dequantize to float and compute in floating point. Needs an FPU; no speed-up in the arithmetic.\n- **Integer arithmetic**: weights and activations are quantized and the products are computed with integers. Needed on chips without an FPU and much faster/more energy-efficient (e.g. 624 int8 TOPS vs 156 TF32 on an A100, as in the course figures), but activations must be quantized too, which adds error."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

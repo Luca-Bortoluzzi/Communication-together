@@ -49,6 +49,7 @@ rendered; grading still works.
 | `#/exam/:id` | Notes, Past exams, Practice tests, Generated exam, My results |
 | `#/exam/:id/test/:testId` | test intro, start / resume |
 | `#/exam/:id/generated` | generated-exam setup |
+| `#/exam/:id/topic/:topicId` | topic practice setup ("Train by topic") |
 | `#/exam/:id/attempt/:attemptId` | running attempt with timer |
 | `#/exam/:id/result/:attemptId` | score, corrections, solutions, self-assessment |
 
@@ -58,7 +59,8 @@ with a DRAFT label, `admin_notes` are visible, and preview attempts are stored a
 ### Storage (localStorage, prefix `ct:v1:`)
 
 - `attempt:<id>`: answers, self-assessment, `startedAt`, `durationMin`, `submitted`, result
-- `active:<exam>:<slot>[:preview]`: running attempt for a test or for `generated`
+- `active:<exam>:<slot>[:preview]`: running attempt for a test, for `generated`, or for a topic
+  practice (`drill:<topicId>`: the colon can never appear in a test id, so slots never collide)
 - `results`: summaries, newest first (max 200)
 - `theme`: auto / light / dark
 
@@ -109,7 +111,8 @@ appear once a test is listed.
 }
 ```
 `kind`: `official` (needs `date`) → Past exams; `sample` → Past exams with "Sample"
-label; `practice` → Practice tests, always labelled "Unofficial".
+label; `practice` → Practice tests, always labelled "AI-generated". An optional `focus` (array of topic
+ids) lists a practice test under "Topic simulations" with its topics shown.
 
 ### Exercise
 | Field | Notes |
@@ -155,6 +158,13 @@ parts are all of that type; a `topics` group takes exercises whose primary topic
 listed (and that are not in a `part_type` group). Draws without replacement, so no
 exercise repeats. Practice tests only if the student ticks the option. Groups with too
 few published exercises are skipped and listed at the top of the attempt.
+
+## Topic practice
+"Train by topic" (shown when the exam has a `generated_structure`) lists every topic with its
+number of visible exercises (primary or secondary topic). A topic practice (`topicDrill()` in
+`generate.js`) draws, without repeats and from every test kind, as many exercises as the real
+exam has (sum of the group counts), or all of them if fewer; its time is the real exam pace
+(`duration_min × points / total_points`, at least 5 minutes). Attempts have kind `topic`.
 
 ## Security
 All content Markdown is sanitized by DOMPurify; KaTeX runs with `trust: false`; all

@@ -1,0 +1,74 @@
+{
+  "id": "topic-generative",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Generative models & GANs",
+  "focus": [
+    "generative"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "generative"
+      ],
+      "points": 12,
+      "text": "**Measuring the distance between distributions.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Compute $KL(P\\|Q)$ and $KL(Q\\|P)$ for $P = [0.5, 0.5]$ and $Q = [0.8, 0.2]$ (natural log). What does the result show, and how is KL related to maximum likelihood?",
+          "solution": "- $KL(P\\|Q) = 0.5\\ln\\frac{0.5}{0.8} + 0.5\\ln\\frac{0.5}{0.2} = 0.5(-0.470) + 0.5(0.916) = 0.223$\n- $KL(Q\\|P) = 0.8\\ln1.6 + 0.2\\ln0.4 = 0.376 - 0.183 = 0.193$\n- Different values: KL is **not symmetric**, so it is not a true distance.\n- Maximising the average log-likelihood of the data, $\\max_\\theta \\frac1N\\sum\\log P_\\theta(x^{(i)})$, is equivalent to minimising $KL(P_r\\|P_\\theta)$. It penalises the model heavily where real data exist but the model gives low probability (missing modes)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Define the Jensen–Shannon divergence, compute it for the same $P$ and $Q$, and explain its link with the original GAN.",
+          "solution": "- $JSD(P\\|Q) = \\frac12KL(P\\|M) + \\frac12KL(Q\\|M)$, $M = (P+Q)/2 = [0.65, 0.35]$: symmetric, bounded by $\\ln2 = 0.693$.\n- Here $JSD \\approx 0.051$.\n- With the optimal discriminator, the GAN generator minimises $2\\,JSD(P_r\\|P_g) - 2\\log2$. When the two distributions do not overlap (typical for images on a low-dimensional manifold), $JSD = \\ln2$ whatever their distance: constant, so **no gradient** for the generator."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain why the Wasserstein distance is better behaved, with the example of two point masses at $0$ and $\\theta$.",
+          "solution": "- Wasserstein (earth mover's) distance = minimum cost (mass × distance) to move one distribution onto the other.\n- Point masses at 0 and $\\theta$: $W = |\\theta|$, which decreases smoothly as $\\theta \\to 0$, giving a useful gradient; $JSD = \\ln 2$ for every $\\theta \\ne 0$.\n- **WGAN** uses the dual form $\\max_{\\|D\\|_L\\le1}\\mathbb E[D(x)] - \\mathbb E[D(G(z))]$ with a 1-Lipschitz critic (enforced by a gradient penalty in WGAN-GP): more stable training and less mode collapse."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "generative"
+      ],
+      "points": 12,
+      "text": "**Families of generative models and their uses.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Compare VAEs, normalizing flows, GANs and diffusion models: how they work and their pros and cons.",
+          "solution": "- **VAE**: an encoder maps $x$ to a Gaussian latent (mean, variance), a decoder reconstructs; cost = reconstruction + KL to a standard Gaussian. Generate by sampling the Gaussian and decoding. Simple and fast, but less powerful (blurry samples).\n- **Normalizing flows**: an invertible network maps a simple distribution to the data; the likelihood can be computed exactly and maximised. Fast, but special invertible layers limit power.\n- **GAN**: generator vs discriminator game. Very sharp samples and fast generation, but hard to train, no likelihood, mode collapse.\n- **Diffusion**: noise is added step by step until pure noise; a network learns to remove it step by step. State of the art, easy to condition on text, but training and generation (iterative) are expensive."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "The discriminator gives $D(x) = 0.7$ on a real image and $D(G(z)) = 0.4$ on a generated one. Evaluate the GAN objective for this pair and say what each network wants.",
+          "solution": "- $V = \\ln D(x) + \\ln(1 - D(G(z))) = \\ln0.7 + \\ln0.6 = -0.357 - 0.511 = -0.868$.\n- $D$ wants to **maximise** $V$ (towards 0): $D(x) \\to 1$ on real images, $D(G(z)) \\to 0$ on fakes. $G$ wants to **minimise** it by making $D(G(z)) \\to 1$. Training alternates the two updates.\n- Early in training $D(G(z)) \\approx 0$ and $\\ln(1 - D)$ is flat, so in practice $G$ minimises $-\\ln D(G(z))$ instead (much larger gradient)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "What are the latent space and its interpolations, and how does CycleGAN translate images without paired examples?",
+          "solution": "- The **latent space** is the space of the generator's inputs $z$. Interpolating $z = \\varepsilon z_1 + (1-\\varepsilon)z_2$ gives a smooth sequence of realistic images between $G(z_1)$ and $G(z_2)$, unlike mixing pixels (which just overlays two photos): the generator has \"flattened\" the manifold of natural images. Even vector arithmetic can be meaningful.\n- **CycleGAN**: two generators $G: X\\to Y$, $F: Y\\to X$ and two discriminators. Besides the adversarial costs, a **cycle-consistency** cost requires $F(G(x)) \\approx x$ and $G(F(y)) \\approx y$ (photo → painting → photo returns the same photo), which keeps the content while changing the style, with no paired data."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

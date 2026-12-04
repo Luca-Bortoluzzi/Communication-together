@@ -1,7 +1,7 @@
 {
   "id": "sim-5",
   "kind": "practice",
-  "title": "IVPL Simulation 5 (unofficial)",
+  "title": "IVPL Simulation 5",
   "duration_min": 60,
   "total_points": 24,
   "exercises": [
@@ -33,7 +33,7 @@
           "solution": "- **I** frames are coded alone (like JPEG): expensive, depend on nothing. **P** frames are predicted from a previous I/P frame (MV + DFD). **B** frames are predicted from a previous and/or a following frame (can average both): the cheapest, and no other frame depends on them (they can be dropped: temporal scalability).\n- Macroblock modes in a P frame: **I-mode** (no prediction, e.g. new content), **P-mode** (MV + DFD), **SKIP** (copy the prediction, no DFD, almost 0 bits).\n- **GOP**: e.g. I B B P B B P … up to the next I. I frames are repeated for **random access** and **error resilience** (errors propagate through P/B frames until the next I).\n- Since B frames need a future P, the **coding order** differs from the **display order**: I0 B1 B2 P3 B4 B5 P6 is sent as I0 P3 B1 B2 P6 B4 B5.\n- **RDO**: for each macroblock choose the mode minimising $J = D + \\lambda R$ (distortion + λ × bits). Small λ (cheap bits) → low-distortion modes such as I; large λ → SKIP. Changing λ moves along the rate–distortion curve."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     },
     {
@@ -64,7 +64,7 @@
           "solution": "- **Noise2Noise**: with several noisy versions of the same scene, train with input one noisy version and **target another noisy version**: $C = \\sum \\|f_\\theta(y^{(i)}) - y^{(j)}\\|^2$. Since the noise has zero mean, the MSE learns the average of the targets, i.e. the clean image; with enough data it matches training on clean images.\n- **Blind-spot networks**: only one noisy image. Assumption: the noise of a pixel is independent of its neighbours, but the clean value can be predicted from them. The network predicts each pixel **without seeing it** (the pixel is excluded from its receptive field), and the cost is the MSE with the noisy image itself: it cannot copy the noise, so it outputs the clean estimate.\n- Implementation: 4 branches on the image rotated by 0°, 90°, −90°, 180°, each with a receptive field restricted to the half-plane above the pixel (shift the feature maps by one pixel), then undo the rotations and combine."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     }
   ]

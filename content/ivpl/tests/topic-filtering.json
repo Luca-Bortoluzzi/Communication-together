@@ -1,0 +1,74 @@
+{
+  "id": "topic-filtering",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Fourier, 2D filtering & resampling",
+  "focus": [
+    "filtering"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "filtering"
+      ],
+      "points": 12,
+      "text": "**The Fourier transform of signals and images.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write the 1D DFT and its inverse. What do $X[k]$, $|X[k]|$, $X[0]$ and the normalized frequency $f = k/N$ represent?",
+          "solution": "- $X[k] = \\sum_{n=0}^{N-1} x[n]e^{-j2\\pi kn/N}$, $\\quad x[n] = \\frac1N\\sum_{k=0}^{N-1} X[k]e^{j2\\pi kn/N}$ (numpy convention; the slides sometimes put $1/N$ in the forward transform).\n- $e^{-j2\\pi kn/N}$ is a sinusoid making $k$ full turns in $N$ samples; $X[k]$ is the dot product of the signal with it: **how much** of that frequency the signal contains. $|X[k]|$ is the amount, $\\angle X[k]$ the phase (shift).\n- $X[0] = \\sum x[n]$: the **DC** component, proportional to the mean.\n- $f = k/N$ in cycles per sample, from $-0.5$ to $0.5$. Example: $x[n] = \\cos(2\\pi\\cdot4n/16)$, $N = 16$: only $k = 4$ and $k = 12$ ($\\equiv -4$) are non-zero, each with $|X| = 8$."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Describe the 2D DFT of an image and explain how to read its magnitude spectrum.",
+          "solution": "- $F(u,v) = \\frac1N\\sum_m\\sum_n x(m,n)e^{-j2\\pi(um+vn)/N}$: $u$ is the vertical frequency, $v$ the horizontal one. It is **separable** (1D DFT of every row, then of every column) and, for a real image, symmetric: $|F(u,v)| = |F(-u,-v)|$.\n- **Display**: `fftshift` moves zero frequency to the centre, and $\\log(1 + |F|)$ compresses the range (otherwise only the DC is visible).\n- **Reading**: the centre is the DC (mean brightness); distance from the centre = spatial frequency; a pure sinusoid gives **two symmetric dots**, at a distance equal to its number of cycles, along the direction perpendicular to its stripes. Natural images concentrate energy at low frequencies (smooth regions); strong straight edges produce lines through the centre, perpendicular to the edges; textures and noise spread energy to high frequencies."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "State the convolution theorem and explain how a filter can be applied in the frequency domain. What is the risk of an ideal low-pass filter?",
+          "solution": "- $y = h * x \\iff Y(f) = H(f)\\,X(f)$: convolution in space is a product in frequency, so $|H(f)|$ says how much of each frequency the filter lets through.\n- Frequency-domain filtering: 2D DFT of the image → multiply by a mask $H(u,v)$ → inverse DFT (take the real part). E.g. ideal low-pass: $H = 1$ inside a disk of radius $r_c$, 0 outside.\n- **Ringing**: the ideal mask has a sharp cut-off; in space it corresponds to a sinc, which oscillates, so ripples appear around edges. A smooth mask (Gaussian) has a Gaussian impulse response and no ringing."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "filtering"
+      ],
+      "points": 12,
+      "text": "**Aliasing and interpolation in practice.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "The signal $x[n] = \\cos(2\\pi\\cdot0.3\\,n)$ is downsampled by $M = 2$ and, separately, by $M = 4$ without any filter. At which frequency does the sinusoid appear in each case? What should have been done?",
+          "solution": "- $y[n] = x[nM] = \\cos(2\\pi\\cdot0.3M\\,n)$; frequencies are defined modulo 1 and the sign does not matter for a cosine.\n- $M = 2$: $0.6 \\equiv 0.6 - 1 = -0.4$ → the sinusoid appears at $|f| = 0.4$: its frequency after decimation, $0.6$, is above $0.5$ and cannot be represented, so it folds back to $1 - 0.6 = 0.4$.\n- $M = 4$: $1.2 \\equiv 0.2$ → it appears at $f = 0.2$: a slow oscillation that was never in the signal. This is **aliasing**: after downsampling by $M$ only $|f| < 1/(2M)$ survives correctly ($0.25$ and $0.125$ here), and $0.3$ is above both.\n- Fix: an **anti-aliasing low-pass filter** with cutoff $1/(2M)$ before decimating: the sinusoid is removed instead of turning into a fake low frequency. In images, aliasing shows up as moiré patterns."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Upsample $y = [2, 4, 6, 4]$ by $L = 2$ with zero insertion followed by the filter $h = [0.5,\\ 1,\\ 0.5]$. Write the result and explain what the filter does in frequency.",
+          "solution": "- Zero insertion: $u = [2, 0, 4, 0, 6, 0, 4, 0]$. Its spectrum is $U(f) = Y(fL)$: compressed by 2, with an **image** (ghost copy) appearing.\n- Filtering, $v[n] = 0.5u[n-1] + u[n] + 0.5u[n+1]$: $v = [2, 3, 4, 5, 6, 5, 4, 2]$. Original samples are kept (weight 1) and each zero becomes the average of its neighbours: this is **linear interpolation**. The last value is 2 because the right neighbour is missing (border effect).\n- In frequency, $h$ is a low-pass with gain $L = 2$ at DC and cutoff around $1/(2L)$: it attenuates the images. The ideal interpolator is a sinc; linear and cubic kernels are short practical approximations."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why is the median filter not a linear filter, and when is it preferred to a mean filter? Apply both, $3\\times3$, to the window $\\{12, 10, 11, 255, 13, 9, 10, 11, 12\\}$.",
+          "solution": "- The median sorts the values and takes the middle one: it is not a weighted sum, so superposition does not hold (the median of a sum is not the sum of the medians) and it cannot be written as a convolution.\n- Sorted window: $\\{9, 10, 10, 11, 11, 12, 12, 13, 255\\}$ → **median = 11**. Mean $= 343/9 \\approx 38.1$: the single outlier (a \"salt\" pixel, 255) drags the mean far from the true grey level, and a mean filter would smear it over the neighbourhood.\n- The median is therefore preferred against **salt-and-pepper (impulsive) noise**: outliers go to the ends of the sorted list and are ignored, while edges are preserved better than with averaging. For Gaussian noise a linear low-pass (mean, Gaussian) is the natural choice."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

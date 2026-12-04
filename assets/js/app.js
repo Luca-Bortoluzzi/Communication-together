@@ -11,9 +11,9 @@ import {
 import { partPoints, gradeAttempt, formatScore, DEFAULT_TF_GRADING } from './grading.js';
 import { parseNumber, describeParse, formatNumber } from './numeric.js';
 import {
-  loadExams, loadExam, loadTest, loadAllTests, visibleTest, isVisible, sectionize, examSections, KIND_LABEL, exKey, hasDraft,
+  loadExams, loadExam, loadTest, loadAllTests, visibleTest, isVisible, sectionize, examSections, splitPractice, drillSlot, retryHref, KIND_LABEL, exKey, hasDraft,
 } from './data.js';
-import { generateExam } from './generate.js';
+import { generateExam, topicDrill, topicCounts } from './generate.js';
 import { setMarkdown } from './markdown.js';
 
 // ---------- global state ----------
@@ -51,7 +51,7 @@ function h(tag, attrs = {}, ...children) {
     else if (v === true) el.setAttribute(k, '');
     else el.setAttribute(k, String(v));
   }
-  for (const c of children.flat()) {
+  for (const c of children.flat(Infinity)) {
     if (c === null || c === undefined || c === false) continue;
     el.append(c instanceof Node ? c : document.createTextNode(String(c)));
   }
@@ -245,19 +245,31 @@ async function viewHome() {
   );
   render(
     h('h1', {}, 'Exams'),
-    h('p', { class: 'lead' }, 'Pick an exam to download the notes and practise with past sessions, unofficial practice tests or a generated exam. No account needed: your attempts and results are saved in this browser.'),
+    h('p', { class: 'lead' }, 'Pick an exam to download the notes and practise with past sessions, AI-generated practice tests, topic practice or a generated exam. No account needed: your attempts and results are saved in this browser.'),
     h('ul', { class: 'tiles' }, tiles),
   );
 }
 
-function testCard(examId, t) {
+function topicChips(exam, ids) {
+  return h('ul', { class: 'focus', role: 'list', 'aria-label': 'Topics' }, topicLabels(exam, ids).map((l) => h('li', { class: 'topic-chip' }, l)));
+}
+
+function topicLabels(exam, ids) {
+  const byId = new Map((exam.topics || []).map((x) => [x.id, x.label]));
+  return (ids || []).map((id) => byId.get(id) || id);
+}
+
+function testCard(examId, t, exam, level = 'h3') {
   const slot = t.id;
   const active = findActive(store, examId, slot, preview);
   const total = t.exercises.reduce((s, e) => s + (e.points || 0), 0);
   return h('li', { class: 'card test-card' },
     h('div', { class: 'card-head' },
-      h('h3', {}, h('a', { href: `#/exam/${examId}/test/${t.id}` }, t.title)),
+      h(level, {}, h('a', { href: `#/exam/${examId}/test/${t.id}` }, t.title)),
       h('div', { class: 'badges' }, badge(t.kind), preview && hasDraft(t) ? draftBadge() : null)),
+    Array.isArray(t.focus) && t.focus.length && exam
+      ? topicChips(exam, t.focus)
+      : null,
     h('p', { class: 'muted' },
       [t.date ? fmtDate(t.date) : null, `${t.exercises.length} exercise${t.exercises.length === 1 ? '' : 's'}`, pts(total), `${t.duration_min} min`]
         .filter(Boolean).join(' · ')),
@@ -308,11 +320,13 @@ async function viewExam(examId) {
   const structure = (exam.generated_structure || []).map((g) => h('li', {}, `${g.count ?? 1} × ${g.label}`));
   const activeGen = findActive(store, examId, 'generated', preview);
 
-  const NAV_LABEL = { about: 'About the exam', notes: 'Notes', past: 'Past exams', practice: 'Practice tests', generated: 'Generated exam', results: 'My results' };
+  const { full: fullSims, focused: focusedSims } = splitPractice(practice);
+  const topicItems = topicCounts(exam, tests, preview).filter((t) => t.count > 0);
+  const NAV_LABEL = { topics: 'Train by topic', about: 'About the exam', notes: 'Notes', past: 'Past exams', practice: 'Practice tests', generated: 'Generated exam', results: 'My results' };
   const jump = (id) => (ev) => {
     ev.preventDefault();
     const el = document.getElementById(`sec-${id}`);
-    el?.scrollIntoView({ behavior: 'smooth' });
+    el?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     el?.focus({ preventScroll: true });
   };
 
@@ -343,12 +357,29 @@ async function viewExam(examId) {
     show('past') ? h('section', { id: 'sec-past', tabindex: '-1', 'aria-labelledby': 'h-past' },
       h('h2', { id: 'h-past' }, 'Past exams'),
       h('p', { class: 'muted small' }, 'Official exam sessions, newest first, and the professor\'s sample exam. Solutions are written by students and reviewed before publishing.'),
-      past.length ? h('ul', { class: 'cards' }, past.map((t) => testCard(examId, t))) : h('p', { class: 'muted' }, 'No past exams published yet.')) : null,
+      past.length ? h('ul', { class: 'cards' }, past.map((t) => testCard(examId, t, exam))) : h('p', { class: 'muted' }, 'No past exams published yet.')) : null,
 
     show('practice') ? h('section', { id: 'sec-practice', tabindex: '-1', 'aria-labelledby': 'h-practice' },
       h('h2', { id: 'h-practice' }, 'Practice tests ', badge('practice')),
-      h('p', { class: 'muted small' }, 'Unofficial simulations and thematic sets written to practise. They are not past exams and may differ from the real exam.'),
-      practice.length ? h('ul', { class: 'cards' }, practice.map((t) => testCard(examId, t))) : h('p', { class: 'muted' }, 'No practice tests published yet.')) : null,
+      h('p', { class: 'muted small' }, 'Simulations written with AI to practise. They are not past exams and may differ from the real exam.'),
+      practice.length
+        ? [
+            fullSims.length ? [h('h3', {}, 'Full simulations'), h('ul', { class: 'cards' }, fullSims.map((t) => testCard(examId, t, exam, 'h4')))] : null,
+            focusedSims.length ? [h('h3', {}, 'Topic simulations'), h('p', { class: 'muted small' }, 'Each one focuses on the topics shown on its card.'), h('ul', { class: 'cards' }, focusedSims.map((t) => testCard(examId, t, exam, 'h4')))] : null,
+          ]
+        : h('p', { class: 'muted' }, 'No practice tests published yet.')) : null,
+
+    show('topics') ? h('section', { id: 'sec-topics', tabindex: '-1', 'aria-labelledby': 'h-topics' },
+      h('h2', { id: 'h-topics' }, 'Train by topic'),
+      h('p', { class: 'muted small' }, 'Pick a topic: you get an exam in the real format (same number of questions, same time per point) made only of questions on that topic, drawn from past exams, samples and AI-generated tests.'),
+      topicItems.length
+        ? h('ul', { class: 'topic-list' }, topicItems.map((t) =>
+            h('li', {},
+              h('a', { class: 'topic-link', href: `#/exam/${examId}/topic/${t.id}` },
+                h('span', { class: 'topic-name' }, t.label),
+                h('span', { class: 'muted small' }, h('span', { class: 'visually-hidden' }, ', '), `${t.count} question${t.count === 1 ? '' : 's'}`),
+                findActive(store, examId, drillSlot(t.id), preview) ? h('span', { class: 'badge badge-topic' }, h('span', { class: 'visually-hidden' }, ', '), 'In progress') : null))))
+        : h('p', { class: 'muted' }, 'No published questions yet.')) : null,
 
     show('generated') ? h('section', { id: 'sec-generated', tabindex: '-1', 'aria-labelledby': 'h-generated' },
       h('h2', { id: 'h-generated' }, 'Generated exam'),
@@ -389,7 +420,8 @@ async function viewTestIntro(examId, testId) {
     h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Exams'), ' / ', h('a', { href: `#/exam/${examId}` }, exam.short || exam.name), ' / ', t.title),
     h('h1', {}, t.title),
     h('div', { class: 'badges' }, badge(t.kind), preview && hasDraft(t) ? draftBadge() : null),
-    isPractice ? h('p', { class: 'note note-warn' }, h('strong', {}, 'Unofficial practice test. '), 'This is not a past exam: it was written to practise and may differ from the real exam.') : null,
+    isPractice ? h('p', { class: 'note note-warn' }, h('strong', {}, 'AI-generated practice test. '), 'This is not a past exam: it was written with AI to practise, and it may differ from the real exam.') : null,
+    isPractice && Array.isArray(t.focus) && t.focus.length ? topicChips(exam, t.focus) : null,
     t.kind === 'sample' ? h('p', { class: 'note' }, 'Sample exam provided as an example of the exam format.') : null,
     h('ul', { class: 'facts' },
       t.date ? h('li', {}, `Date: ${fmtDate(t.date)}`) : null,
@@ -430,13 +462,61 @@ async function viewGenerated(examId) {
     h('h1', {}, 'Generated exam'),
     h('p', {}, `A random exam with the structure of the real one, ${exam.duration_min} minutes. No exercise is repeated. Groups without published exercises are skipped and listed when the exam starts.`),
     h('ul', { class: 'structure' }, (exam.generated_structure || []).map((g) => h('li', {}, `${g.count ?? 1} × ${g.label}`))),
-    h('div', { class: 'field-check' }, include, h('label', { for: 'inc-practice' }, 'Also use exercises from unofficial practice tests')),
+    h('div', { class: 'field-check' }, include, h('label', { for: 'inc-practice' }, 'Also use exercises from AI-generated practice tests')),
     active ? h('p', { class: 'note' }, 'You have a generated exam in progress. ', h('a', { href: `#/exam/${examId}/attempt/${active.id}` }, `Resume it (${fmtClock(remainingMs(active))} left)`), ', or start a new one below (the current one will be discarded).') : null,
     h('div', { class: 'actions' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: () => {
       if (active && !confirm('Discard the generated exam in progress and start a new one?')) return;
       start().catch(errorView);
     } }, 'Generate and start')),
     out,
+  );
+}
+
+async function viewTopic(examId, topicId) {
+  const exam = await loadExam(examId);
+  const topic = (exam.topics || []).find((t) => t.id === topicId);
+  const crumbs = (label) => h('nav', { class: 'crumbs', 'aria-label': 'Breadcrumb' }, h('a', { href: '#/' }, 'Exams'), ' / ', h('a', { href: `#/exam/${examId}` }, exam.short || exam.name), ' / ', h('span', { 'aria-current': 'page' }, label));
+  if (!topic) {
+    setTitle('Topic not found');
+    render(crumbs('Topic'), h('h1', {}, 'Topic not found'), h('p', {}, h('a', { href: `#/exam/${examId}` }, '← Back to the exam')));
+    return;
+  }
+  setTitle(`${topic.label}: topic practice`);
+  const slot = drillSlot(topicId);
+  const tests = await loadAllTests(examId);
+  const sample = topicDrill(exam, tests, topicId, { preview, seed: 1 });
+  const active = findActive(store, examId, slot, preview);
+  const start = () => {
+    if (active && !confirm('Discard the practice in progress on this topic and start a new one?')) return;
+    const d = topicDrill(exam, tests, topicId, { preview, seed: (Date.now() ^ Math.floor(Math.random() * 2 ** 31)) >>> 0 });
+    discardActive(store, examId, slot, preview);
+    const a = createAttempt(store, {
+      examId, slot, title: `${topic.label}: topic practice`, kind: 'topic', durationMin: d.durationMin, refs: d.refs, preview,
+      meta: { topic: topicId, available: d.available },
+    });
+    location.hash = `#/exam/${examId}/attempt/${a.id}`;
+  };
+  const n = sample.refs.length;
+  render(
+    crumbs(topic.label),
+    h('h1', {}, `${topic.label}: topic practice`),
+    h('div', { class: 'badges' }, badge('topic')),
+    active ? h('p', { class: 'note' }, 'You have a practice on this topic in progress. ', h('a', { href: `#/exam/${examId}/attempt/${active.id}` }, `Resume it (${fmtClock(remainingMs(active))} left)`), n ? ', or start a new one below.' : '.') : null,
+    n === 0
+      ? h('p', { class: 'note note-warn' }, 'There are no published questions on this topic yet.')
+      : [
+          h('ul', { class: 'facts' },
+            h('li', {}, `${sample.available} published question${sample.available === 1 ? '' : 's'} on this topic, from past exams, samples and AI-generated tests.`),
+            h('li', {}, sample.available > n
+              ? `Each practice draws ${n} of them at random: as many questions as the real exam.`
+              : sample.available < sample.size
+                ? `Each practice uses all of them, in random order (the real exam has ${sample.size} questions).`
+                : `Each practice uses all of them, in random order: as many questions as the real exam.`),
+            h('li', {}, 'The time follows the real exam pace: the same minutes per point. Answers are saved as you type.'),
+            h('li', {}, 'Questions from AI-generated tests are labelled as such.')),
+          h('div', { class: 'actions' }, h('button', { class: 'btn btn-primary', type: 'button', onclick: start }, active ? 'Start a new practice' : 'Start the practice')),
+        ],
+    h('p', {}, h('a', { href: `#/exam/${examId}` }, '← Back to the exam')),
   );
 }
 
@@ -671,7 +751,7 @@ async function viewAttempt(examId, attemptId) {
       h('button', { class: 'btn btn-primary', type: 'button', onclick: () => confirm('Submit your answers now? You will not be able to change them afterwards.') && doSubmit('manual') }, 'Submit')),
     h('h1', {}, attempt.title),
     h('div', { class: 'badges' }, badge(attempt.kind), attempt.preview ? draftBadge() : null),
-    attempt.kind === 'practice' ? h('p', { class: 'note note-warn' }, h('strong', {}, 'Unofficial practice test. '), 'Not a past exam.') : null,
+    attempt.kind === 'practice' ? h('p', { class: 'note note-warn' }, h('strong', {}, 'AI-generated practice test. '), 'Not a past exam.') : null,
     h('p', { class: 'muted' }, `${entries.length} exercises · ${pts(total)} · answers are saved automatically`),
     skipped.length ? h('div', { class: 'note note-warn' }, h('strong', {}, 'Some groups were skipped '), '(no published exercises available):',
       h('ul', {}, skipped.map((s) => h('li', {}, `${s.label}: ${s.found} of ${s.wanted}`)))) : null,
@@ -818,9 +898,8 @@ async function viewResult(examId, attemptId) {
     exNodes,
     h('div', { class: 'actions' },
       h('a', { class: 'btn', href: `#/exam/${examId}` }, '← Back to the exam'),
-      attempt.slot === 'generated'
-        ? h('a', { class: 'btn btn-primary', href: `#/exam/${examId}/generated` }, 'New generated exam')
-        : h('a', { class: 'btn btn-primary', href: `#/exam/${examId}/test/${attempt.slot}` }, 'Try again')),
+      h('a', { class: 'btn btn-primary', href: retryHref(examId, attempt) },
+        attempt.kind === 'generated' ? 'New generated exam' : attempt.kind === 'topic' ? 'New practice on this topic' : 'Try again')),
   );
 }
 
@@ -831,6 +910,7 @@ const ROUTES = [
   [/^#\/exam\/([a-z0-9-]+)\/?$/, (m) => viewExam(m[1])],
   [/^#\/exam\/([a-z0-9-]+)\/test\/([a-z0-9-]+)$/, (m) => viewTestIntro(m[1], m[2])],
   [/^#\/exam\/([a-z0-9-]+)\/generated$/, (m) => viewGenerated(m[1])],
+  [/^#\/exam\/([a-z0-9-]+)\/topic\/([a-z0-9-]+)$/, (m) => viewTopic(m[1], m[2])],
   [/^#\/exam\/([a-z0-9-]+)\/attempt\/([a-z0-9-]+)$/, (m) => viewAttempt(m[1], m[2])],
   [/^#\/exam\/([a-z0-9-]+)\/result\/([a-z0-9-]+)$/, (m) => viewResult(m[1], m[2])],
 ];

@@ -1,0 +1,74 @@
+{
+  "id": "topic-image-basics",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Digital images, colour & geometric transformations",
+  "focus": [
+    "image-basics"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "image-basics"
+      ],
+      "points": 12,
+      "text": "**Colour spaces and chroma subsampling.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "A pixel has $(R, G, B) = (200, 100, 50)$. Compute $Y$, $C_b$, $C_r$ and show how $G$ is recovered from $Y$, $R$ and $B$.",
+          "solution": "- $Y = 0.299R + 0.587G + 0.114B = 59.8 + 58.7 + 5.7 = 124.2$\n- $C_b = B - Y = 50 - 124.2 = -74.2$, $\\quad C_r = R - Y = 200 - 124.2 = 75.8$ (chrominances can be negative).\n- Inverse: $B = C_b + Y = 50$, $R = C_r + Y = 200$, $G = (Y - 0.299R - 0.114B)/0.587 = (124.2 - 59.8 - 5.7)/0.587 = 100$. The transform is invertible, so no information is lost by changing colour space."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Why do image and video coders convert RGB to YCbCr? Compare 4:4:4, 4:2:2 and 4:2:0 (samples per block of 4 pixels and bytes per pixel).",
+          "solution": "- $Y$ carries the brightness (the black-and-white image), $C_b, C_r$ the colour. The eye is far more sensitive to luminance detail than to colour detail, so the chrominances can be stored at **lower resolution** with no visible loss; in RGB every channel contains brightness and none can be reduced.\n- Per 4 pixels (1 byte per sample):\n  - **4:4:4**: 4 Y + 4 Cb + 4 Cr = 12 samples → 3 bytes/pixel.\n  - **4:2:2**: chroma halved horizontally: 4 + 2 + 2 = 8 → 2 bytes/pixel.\n  - **4:2:0**: chroma halved horizontally and vertically: 4 + 1 + 1 = 6 → 1.5 bytes/pixel (half of 4:4:4). A 1920×1080 frame then takes about 3.1 MB.\n- JPEG and all video coders use it before the transform stage."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Explain sampling and quantization in image acquisition and their visible artifacts.",
+          "solution": "- **Sampling**: the sensor is a grid of cells; each pixel stores the average light over its area. Fewer, larger pixels = lower spatial resolution: a blocky image, and fine detail is lost (or aliased if it was not blurred first).\n- **Quantization**: each value is rounded to one of $2^B$ levels ($B$ = bit depth; $B = 8$ → 0…255). With few bits, smooth gradients (e.g. the sky) show visible steps: **false contouring**. At 8 bits nobody sees a difference; at 4 bits (16 levels) the steps appear; at 1 bit the image is black and white.\n- Colour cameras add a **Bayer** mosaic (each pixel sees R, G or B, half of them G) and **demosaicking** interpolates the missing colours."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "image-basics"
+      ],
+      "points": 12,
+      "text": "**Geometric transformations and interpolation.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Write, in homogeneous coordinates with the row convention $[x\\ y\\ 1] = [v\\ w\\ 1]\\,T$, the matrix of a rotation by $90°$ followed by a shift of $(5, 2)$. Where do the points $(v, w) = (3, 1)$ and $(0, 0)$ go?",
+          "solution": "- Rotation by $\\theta$: $x = v\\cos\\theta - w\\sin\\theta$, $y = v\\sin\\theta + w\\cos\\theta$, i.e. the linear block $\\begin{bmatrix}\\cos\\theta & \\sin\\theta\\\\ -\\sin\\theta & \\cos\\theta\\end{bmatrix}$; the shift goes in the third row:\n$$T = \\begin{bmatrix}0 & 1 & 0\\\\ -1 & 0 & 0\\\\ 5 & 2 & 1\\end{bmatrix}\\quad(\\theta = 90°)$$\n- $[3\\ 1\\ 1]\\,T = [3\\cdot0 - 1 + 5,\\ 3 + 0 + 2,\\ 1] = [4\\ 5\\ 1]$ → $(4, 5)$.\n- $[0\\ 0\\ 1]\\,T = [5\\ 2\\ 1]$ → the origin goes to the shift $(5, 2)$.\n- The extra \"1\" is what lets a translation, which is not linear, be written as a matrix product, so transformations can be chained by multiplying matrices."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Why is inverse mapping used to apply a geometric transformation to an image?",
+          "solution": "- **Forward mapping** takes each source pixel and pushes it to $T(v,w)$: the results are non-integer positions, some destination pixels receive nothing (**holes**) and others receive several values.\n- **Inverse mapping** loops over every destination pixel $(x,y)$, computes where it came from, $(v,w) = T^{-1}(x,y)$, and **interpolates** the source image at that (generally non-integer) position. Every output pixel gets exactly one value, with no holes. This is what `cv2.warpAffine` does."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Compare nearest-neighbour and bilinear interpolation, and compute the bilinear value at fractions $a = 0.5$ (in $x$), $b = 0.25$ (in $y$) from $Q_{11} = 40$, $Q_{21} = 80$, $Q_{12} = 120$, $Q_{22} = 160$.",
+          "solution": "- **Nearest neighbour**: copy the closest pixel: fast, blocky and jagged.\n- **Bilinear**: weighted average of the 4 neighbours, closer ones weigh more: two linear interpolations along $x$, then one along $y$. Smoother, slightly blurry. (Bicubic uses 16 neighbours: sharper.)\n- $R_1 = (1-a)Q_{11} + aQ_{21} = 0.5\\cdot40 + 0.5\\cdot80 = 60$\n- $R_2 = (1-a)Q_{12} + aQ_{22} = 0.5\\cdot120 + 0.5\\cdot160 = 140$\n- $P = (1-b)R_1 + bR_2 = 0.75\\cdot60 + 0.25\\cdot140 = 45 + 35 = 80$"
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

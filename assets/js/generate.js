@@ -77,3 +77,49 @@ export function generateExam(exam, tests, opts = {}) {
   }
   return { refs, skipped, points };
 }
+
+// ---------- topic practice ----------
+
+function topicPool(tests, topicId, preview) {
+  const pool = [];
+  for (const t of tests) {
+    for (const ex of t.exercises || []) {
+      if (isVisible(ex, Boolean(preview)) && (ex.topics || []).includes(topicId)) pool.push({ test: t, ex });
+    }
+  }
+  return pool;
+}
+
+/** Every exam topic with the number of visible exercises tagged with it (any position). */
+export function topicCounts(exam, tests, preview = false) {
+  return (exam.topics || []).map((t) => ({ id: t.id, label: t.label, count: topicPool(tests, t.id, preview).length }));
+}
+
+/**
+ * A practice exam on one topic: exercises tagged with the topic (primary or secondary) from every
+ * test kind, without repeats, as many as the real exam has (sum of the generated_structure counts),
+ * or all of them if fewer. Time follows the real exam pace: duration_min * points / total_points.
+ * @returns {{refs: Array<{testId, exId}>, available: number, points: number, durationMin: number}}
+ */
+export function topicDrill(exam, tests, topicId, opts = {}) {
+  const rand = seededRandom(opts.seed ?? Date.now());
+  const pool = topicPool(tests, topicId, opts.preview);
+  const size = (exam.generated_structure || []).reduce((s, g) => s + (g.count ?? 1), 0) || 10;
+  const shuffled = [...pool];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const picked = shuffled.slice(0, size);
+  const points = picked.reduce((s, c) => s + (c.ex.points || 0), 0);
+  const duration = exam.duration_min > 0 ? exam.duration_min : 0;
+  // Same minutes per point as the real exam; without total_points, same minutes per question.
+  const minutes = exam.total_points > 0 ? (points * duration) / exam.total_points : (picked.length * duration) / size;
+  return {
+    refs: picked.map((c) => ({ testId: c.test.id, exId: c.ex.id })),
+    available: pool.length,
+    size,
+    points,
+    durationMin: Math.max(5, Math.round(minutes)),
+  };
+}

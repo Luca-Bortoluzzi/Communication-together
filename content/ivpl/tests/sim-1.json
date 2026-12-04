@@ -1,7 +1,7 @@
 {
   "id": "sim-1",
   "kind": "practice",
-  "title": "IVPL Simulation 1 (unofficial)",
+  "title": "IVPL Simulation 1",
   "duration_min": 60,
   "total_points": 24,
   "exercises": [
@@ -34,7 +34,7 @@
           "solution": "- $Q(u,v)$ is the **step size** for each coefficient: small in the top-left corner (low frequencies, which the eye sees well: kept precise) and large in the bottom-right (high frequencies: most of them become 0). Dividing by a large step and rounding is where the bits are saved: many zeros → long zero runs → few bits.\n- The **QF** (1–100) scales the standard matrix: $S = 5000/\\mathrm{QF}$ if QF < 50, $S = 200 - 2\\,\\mathrm{QF}$ otherwise, and $Q_\\text{new} \\approx Q \\cdot S/100$. QF = 50 gives the standard matrix, QF = 75 halves the steps, QF = 10 multiplies them by 5.\n- Lower QF → fewer bits (lower rate) but more distortion (lower PSNR): it moves along the rate–distortion curve.\n- **Artifacts at low QF**: **blocking** (each 8×8 block becomes almost only its DC: visible flat squares), **ringing** (oscillations near edges, because high-frequency coefficients were removed) and loss of fine detail/texture."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     },
     {
@@ -65,7 +65,7 @@
           "solution": "- **Batch Normalization**: after a layer, each feature is normalised with the minibatch mean and standard deviation, then rescaled with learned $\\gamma, \\beta$: $z = \\gamma \\odot (h - \\mu)/\\sigma + \\beta$. It keeps activations, and therefore many derivatives, on a standard scale → faster and more stable training, less sensitivity to initialization. At test time, moving averages of $\\mu,\\sigma$ collected during training are used.\n- **Skip connections**: a residual block computes $y = x + \\mathcal{F}(x)$, so it only has to learn a correction. By the chain rule $\\partial L/\\partial x = \\partial L/\\partial y + \\partial L/\\partial y\\,\\partial\\mathcal{F}/\\partial x$: the first term reaches earlier layers **without being multiplied** by anything, so the gradient cannot vanish along the identity path. This made networks with hundreds of layers trainable (ResNet-50, 101, …)."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     }
   ]

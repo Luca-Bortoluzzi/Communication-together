@@ -1,0 +1,74 @@
+{
+  "id": "topic-transform-coding",
+  "kind": "practice",
+  "title": "IVPL topic simulation: Transforms (DCT) & JPEG",
+  "focus": [
+    "transform-coding"
+  ],
+  "duration_min": 60,
+  "total_points": 24,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "transform-coding"
+      ],
+      "points": 12,
+      "text": "**JPEG quantization and entropy coding: a worked block.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "An 8×8 block has these non-zero DCT coefficients: $F(0,0) = 305$, $F(0,1) = -30$, $F(1,0) = 25$, $F(0,2) = 9$, $F(1,1) = -7$, $F(2,0) = 6$. The standard QF 50 matrix has $Q(0,0) = 16$, $Q(0,1) = 11$, $Q(1,0) = 12$, $Q(0,2) = 10$, $Q(1,1) = 12$, $Q(2,0) = 14$. Compute the quantized coefficients and the values rebuilt by the decoder.",
+          "solution": "$F_q = \\mathrm{round}(F/Q)$, $F_r = F_q\\cdot Q$:\n\n| $(u,v)$ | $F$ | $F/Q$ | $F_q$ | $F_r$ | error |\n|---|---|---|---|---|---|\n| (0,0) | 305 | 19.06 | 19 | 304 | 1 |\n| (0,1) | −30 | −2.73 | −3 | −33 | 3 |\n| (1,0) | 25 | 2.08 | 2 | 24 | 1 |\n| (0,2) | 9 | 0.90 | 1 | 10 | −1 |\n| (1,1) | −7 | −0.58 | −1 | −12 | 5 |\n| (2,0) | 6 | 0.43 | 0 | 0 | 6 |\n\nEvery error is at most $Q/2$; $F(2,0)$ is lost entirely. All other 58 coefficients are 0."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Write the zig-zag sequence and the symbols JPEG sends for this block, if the DC of the previous block was 23.",
+          "solution": "- Zig-zag order (0,0), (0,1), (1,0), (2,0), (1,1), (0,2), (0,3)…: $19,\\ -3,\\ 2,\\ 0,\\ -1,\\ 1,\\ 0,\\ 0,\\ \\dots$\n- **DC**: differential coding, $19 - 23 = -4$.\n- **AC** as (RUNLENGTH, SIZE)(AMPLITUDE), SIZE = bits for the amplitude ($|1| \\to 1$, $|2|,|3| \\to 2$):\n  - $-3$: (0, 2)(−3)\n  - $2$: (0, 2)(2)\n  - $-1$ after one zero: (1, 1)(−1)\n  - $1$: (0, 1)(1)\n  - then **EOB**: all remaining zeros in a single symbol.\n- The symbols are then Huffman coded: a few dozen bits instead of $64\\times8 = 512$."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How do the steps change with quality factor 75 and with QF 25? Compute $Q(0,0)$ and $Q(0,1)$ for QF 75.",
+          "solution": "- $S = 200 - 2\\,\\mathrm{QF}$ if QF ≥ 50, $S = 5000/\\mathrm{QF}$ if QF < 50; $Q_\\text{new} = \\lfloor (S\\,Q + 50)/100 \\rfloor$ (minimum 1).\n- QF 75: $S = 50$: $Q(0,0) = \\lfloor (800 + 50)/100\\rfloor = 8$, $Q(0,1) = \\lfloor(550+50)/100\\rfloor = 6$: steps halved → more non-zero coefficients, more bits, higher quality.\n- QF 25: $S = 200$: steps doubled ($Q(0,0) = 32$): fewer non-zero coefficients, fewer bits, more blocking and ringing."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "transform-coding"
+      ],
+      "points": 12,
+      "text": "**The DCT and why we transform before quantizing.**\n\n*Write at most one page (one side), as in the real exam.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Compute the orthonormal 4-point DCT of $x = [10, 10, 10, 10]$ and of $x = [1, 2, 3, 4]$. Comment on where the energy goes.",
+          "solution": "- $y[k] = \\alpha[k]\\sum_n x[n]\\cos\\frac{\\pi(2n+1)k}{2N}$, $\\alpha[0] = \\sqrt{1/N}$, $\\alpha[k] = \\sqrt{2/N}$.\n- Constant block: $y = [20, 0, 0, 0]$: only the DC, $y[0] = \\sqrt N\\cdot\\text{mean} = 2\\cdot10$.\n- Ramp: $y \\approx [5,\\ -2.23,\\ 0,\\ -0.16]$. Energy check: $1 + 4 + 9 + 16 = 30$ and $25 + 4.97 + 0 + 0.03 = 30$ (orthonormal: energy preserved). About 83% of the energy is in the DC and 99.9% in the first two coefficients.\n- Smooth signals put almost all their energy in a few low-frequency coefficients: **energy compaction**."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Why does transform coding quantize DCT coefficients instead of pixels? Mention decorrelation and approximation.",
+          "solution": "- Pixels are strongly **correlated** and all equally important: quantizing them directly gives the same error everywhere and saves little.\n- After an orthonormal transform: (1) **decorrelation**: coefficients are nearly independent, each carries new information; (2) **approximation**: few coefficients hold most of the energy. So the small (mostly high-frequency) coefficients can be quantized coarsely, many become 0, and the error stays small. Since the transform is orthonormal, the squared error in the coefficients equals the squared error in the pixels.\n- The quantized coefficients have low entropy and long zero runs → efficient entropy coding."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why does JPEG use 8×8 blocks? What are blocking artifacts and why does the DCT reduce them compared with the DFT?",
+          "solution": "- **Block size trade-off**: larger blocks capture more correlation (better compaction) but cost more computation and adapt less to local content (an edge spreads energy over the whole block); 8×8 is a compromise, and each block is processed independently.\n- **Blocking**: at low quality each block keeps only its DC and a few coefficients, so it becomes nearly flat and the borders between blocks appear as a grid of squares.\n- The DFT assumes a periodic extension, which creates a jump at the block border (high frequencies to code); the DCT assumes a mirrored, continuous extension, so fewer coefficients are needed and border discontinuities after quantization are smaller."
+        }
+      ],
+      "source": "AI-generated IVPL topic simulation, written from the course summaries",
+      "solution_author": "ai"
+    }
+  ]
+}

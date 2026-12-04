@@ -1,7 +1,7 @@
 {
   "id": "sim-2",
   "kind": "practice",
-  "title": "IVPL Simulation 2 (unofficial)",
+  "title": "IVPL Simulation 2",
   "duration_min": 60,
   "total_points": 24,
   "exercises": [
@@ -33,7 +33,7 @@
           "solution": "- **Nearest neighbour**: copies the closest pixel. Fastest, but the result is blocky (visible pixel squares, jagged edges).\n- **Bilinear**: weighted average of the **4** neighbours, two linear interpolations along $x$ then one along $y$: $P = (1-b)\\big[(1-a)Q_{11} + aQ_{21}\\big] + b\\big[(1-a)Q_{12} + aQ_{22}\\big]$. Smooth but somewhat blurry.\n- **Bicubic**: uses **16** neighbours (4×4) with cubic weights: smoother and sharper than bilinear, at a higher cost.\n- In geometric transformations they are used with **inverse mapping**: for each output pixel compute where it comes from, $(v,w) = T^{-1}(x,y)$, and interpolate the input there (forward mapping would leave holes)."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     },
     {
@@ -64,7 +64,7 @@
           "solution": "- Structure: blocks of conv → BatchNorm → ReLU, with the resolution reduced (stride/pooling) and the number of channels increased as we go deeper. The first layers detect edges and corners, the deeper ones textures, parts and objects. A final fully-connected layer with **softmax** gives class probabilities, trained with cross-entropy.\n- **Flatten** puts all $H\\cdot W\\cdot F$ feature values in a vector: the last FC layer then has $N\\cdot HWF$ weights and works only for one image size.\n- **Global Average Pooling**: the spatial mean of each feature map, $\\bar h = \\frac{1}{HW}\\sum_{x,y} h_{x,y,:}$ ($F\\times1$). Far fewer weights and any input size works. Example: $7\\times7\\times512$ features, 1000 classes: flatten $25\\,088\\,000$ weights, GAP $512\\,000$ (49× fewer)."
         }
       ],
-      "source": "IVPL simulation (unofficial), written from the course summaries",
+      "source": "AI-generated IVPL simulation, written from the course summaries",
       "solution_author": "ai"
     }
   ]
