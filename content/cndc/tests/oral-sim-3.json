@@ -1,0 +1,134 @@
+{
+  "id": "oral-sim-3",
+  "kind": "practice",
+  "title": "CNDC oral simulation 3",
+  "duration_min": 40,
+  "total_points": 30,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "lab",
+        "sdn"
+      ],
+      "points": 6,
+      "text": "**Lab 1: dynamic rerouting without losses.**\n\nIn the 4-switch mesh (topo4), `routes.sh` installs a bidirectional path H1–S1–S2–S3–H2. While `ping -i 0.1 10.0.0.2` runs from h1, you move the ICMP traffic to the path H1–S1–S4–S3–H2 by issuing `ovs-ofctl` commands \"as the controller\".\n\n*The oral starts with a question on the lab: answer from your lab notes, as you would explain them to the professor.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What does `-i 0.1` do? Which losses can you observe when the route changes, and are they permanent or temporary?",
+          "solution": "- `-i 0.1`: send one echo request every **0.1 s** (10 per second) instead of every second, so even a short disruption causes visible losses; the final statistics give transmitted/received/lost packets.\n- Losses appear if, for a moment, a switch receives packets for which it has **no matching rule** (table miss → dropped, there is no controller) or if a rule points to a port where the next switch is not ready yet.\n- They are **temporary**: they last only while the rule set is inconsistent (between two commands); once all the new rules are installed, ping works again. A loss would be permanent only if a rule is missing on the new path (in either direction: the echo reply also needs a path)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "In which order must the flow-mod commands be issued to reroute without any loss? Give an example of a wrong order.",
+          "solution": "**Make before break**: prepare the new path first, then switch the branching points, then remove the old rules.\n1. Install the rules in **S4** for both directions (towards S3 for h2, towards S1 for h1). No traffic reaches S4 yet, so this changes nothing.\n2. Make sure **S3** forwards packets coming from S4 to h2 (if its rules match on `in_port`, add the rule for the S4 port; if they match on `nw_dst`, nothing to do).\n3. **Modify S1** (forward direction: h2's traffic → port towards S4) and **S3** (reverse direction: h1's traffic → port towards S4). From now on packets use the new path; packets already on the old path still find the old rules in S2.\n4. Delete the old rules in S2 (optional cleanup).\n\n**Wrong order**: modify S1 first (output to S4) while S4 has an empty table → every echo request reaching S4 is dropped until its rule is installed. Same if you delete S2's rules before redirecting S1/S3. With an SDN controller this is the problem of **consistent updates** (rules installed downstream first, barrier messages to know when a flow_mod has been applied)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How would the reroute be triggered automatically after a link failure in an SDN network?",
+          "solution": "- The switch detecting the failure sends an OpenFlow **port status** message to the controller.\n- The controller updates the link state in its network view; the **routing application** (e.g. Dijkstra), registered for link-change events, recomputes the routes on the network graph.\n- The controller computes the new flow tables and sends **flow_mod** messages to the switches that need updating (in a safe order, as in B).\n- Faster alternative (optional part of the lab): pre-install the backup path and let the switch switch locally (fast-failover group, or a stateful data plane), without waiting for the controller round trip."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 3, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "buffer-management"
+      ],
+      "points": 8,
+      "text": "**Random Early Detection (RED).**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What problem does buffer management address? What is wrong with drop-tail?",
+          "solution": "- Buffer management decides **when** to drop (buffer full, or occupancy growing too much = **AQM**, Active Queue Management) and **which** packet (the arriving one, one of the most active flow, the head of the queue).\n- Goals: offer **fairness** to best-effort flows, protect against **non-responsive** flows, obtain **high link utilization** with low delay.\n- **Drop-tail** (drop arriving packets when the buffer is full): simple, and large buffers reduce losses, but\n  - all flows are punished regardless of behaviour;\n  - bad for TCP: **synchronization** (many connections lose packets at the same time and reduce their windows together → oscillating utilization), several losses in one window cause timeouts;\n  - queues stay full → long delays."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "How does RED work? Explain the average occupancy, the thresholds, the drop probability, and why the drop is random.",
+          "solution": "- **Average occupancy** $x$ estimated with a low-pass filter (EWMA), so short bursts are absorbed: e.g. $avg \\leftarrow (1-w)\\,avg + w\\,q$.\n- At each packet arrival:\n  - $avg < min_{th}$: accept (no congestion);\n  - $min_{th} \\le avg < max_{th}$: drop with probability $p(avg)$, growing linearly from 0 to $p_{max}$;\n  - $avg \\ge max_{th}$: drop.\n- Example: $min_{th}=20$, $max_{th}=60$, $p_{max}=0.1$, $avg = 40$ → $p = 0.1\\cdot(40-20)/(60-20) = 0.05$.\n- **Why random**: avoids dropping several adjacent packets of the same flow (at most ~one loss per TCP window → fast retransmit instead of timeout); flows sending more packets are statistically dropped more (approximately fair without per-flow state); desynchronizes TCP connections.\n- Goal: low but non-zero average queue → low delay (good for multimedia and TCP) and high utilization. Single FIFO queue, not flow aware, simple to implement; recommended in RFC 2309."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Problems and variants of RED.",
+          "solution": "- **Parameter setting** is difficult ($min_{th}$, $max_{th}$, $p_{max}$, $w$): with wrong values performance can be worse than drop-tail.\n- With **many TCP flows** $p$ oscillates around $p_{max}$ and RED becomes unstable → **gentle RED**: between $max_{th}$ and $2\\,max_{th}$ the probability grows linearly from $p_{max}$ to 1 instead of jumping to 1.\n- Not flow aware: non-responsive flows (UDP) are not really controlled → **FRED** (estimates active flows, punishes heavy ones), **BRED** (balanced, flows with more packets in the buffer), **SRED** (stabilized, adapts to the number of flows), **DRED**, **BLUE**.\n- **WRED** (Weighted RED): different curves for different packet types (e.g. standard vs premium profile, or the three drop precedences of a DiffServ AF class) → used with AF PHB.\n- Instead of dropping, packets can be **marked** (ECN bits in the IP header) so TCP reduces its rate without losses."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 3, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q3",
+      "status": "draft",
+      "topics": [
+        "cac-routing"
+      ],
+      "points": 8,
+      "text": "**Types of Connection Admission Control (CAC).**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What is CAC? Input, output, constraints, where it runs.",
+          "solution": "- **Preventive** traffic control (it can become reactive) executed at **connection setup**: decide whether to accept a new call.\n- **Input**: traffic characterization of the new call, its QoS requirements, the path(s) chosen by (QoS) routing, network status (available rate, buffer occupancy) and the calls already accepted.\n- **Output**: accept or refuse (possibly renegotiate the QoS parameters).\n- **Constraint**: never violate or reduce the QoS of already accepted calls; refuse calls to avoid overload/congestion.\n- Executed in **every node** on the path (per link). QoS routing selects candidate paths using aggregated information; CAC checks the detailed resources on each link and allocates them."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Describe the parameter-based methods (peak, average, worst case, equivalent bandwidth) with their pros and cons. Use the example of a 100 Mb/s link and VBR calls with peak 10 Mb/s and average 1 Mb/s.",
+          "solution": "- **Peak rate**: accept call $k$ if $B_P^{(k)} \\le C - \\sum_{acc} B_P^{(i)}$. Worst case, circuit-like: rate guarantee, (almost) no loss, simple; no statistical multiplexing, utilization $\\propto B_M/B_P$. Example: **10 calls**, average utilization **10%**.\n- **Average rate**: $B_M^{(k)} \\le C - \\sum B_M^{(i)}$. Very high utilization, no permanent overload, but zero loss only with infinite buffers: uncontrolled losses and delays (datagram-like). Example: **100 calls**, worst-case offered load **1 Gb/s**, 10× the link. A safety margin below 100% can be kept.\n- **Worst case with token bucket** sources: accept if $\\sum \\rho_i \\le C$ and $\\sum b_i \\le$ buffer → zero loss, delay bounds (with WFQ, allocate rate to meet the worst-case delay), but low utilization.\n- **Equivalent bandwidth**: from a traffic model and the QoS target (e.g. loss), compute $B_{eq}$ such that the call's QoS is met; accept if $B_{eq}^{(k)} \\le C - \\sum B_{eq}^{(i)}$. Usually $B_M \\le B_{eq} \\le B_P$ ($B_{eq}$ can exceed $B_P$ with very tight delay, never below $B_M$). Exploits statistical multiplexing with controlled QoS, but only as good as the model, computation intensive on-line (→ precomputed per traffic class), hard to extend to a sequence of links."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Measurement-based CAC, and general issues of CAC. Why do statistical guarantees pay off?",
+          "solution": "- **Measurement-based**: declare only the peak $B_P$; measure the load on each link over a window; accept if $B_P^{(k)} \\le B_{measured\\,available}$. After acceptance, calls are accounted for their *real* traffic. High utilization, useful when parameters are unknown or inaccurate; but QoS is hard to guarantee and predict, results depend on the **measurement window** (long: stable but slow; short: unreliable), assumes calls behave in the next window as in the last one, and if many calls arrive in one window many are rejected (accepted on their peak).\n- **Issues**: unfairness against calls needing a large rate in saturated conditions (→ resource partitioning); hard to extend single-link rules to the **end-to-end** path users care about.\n- **Statistical gain** (slides): 10 independent sources of rate 1, each active with probability 0.1, link of capacity 8: $P(\\text{overload}) = P(N \\ge 9) = 10\\cdot0.1^9\\cdot0.9 + 0.1^{10} \\approx 9.1\\cdot10^{-9} < 10^{-6}$. Accepting a tiny overflow probability saves 20% of the capacity with respect to peak allocation (8 instead of 10)."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 3, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q4",
+      "status": "draft",
+      "topics": [
+        "sdn"
+      ],
+      "points": 8,
+      "text": "**SDN network configuration: architecture, flow tables and controller design choices.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What are the key elements of SDN with respect to traditional networks?",
+          "solution": "- Traditional networks: **data plane** (per-packet: forwarding, filtering, scheduling, marking; in HW, ns–µs), **control plane** (distributed algorithms: topology discovery, routing, installing forwarding rules; seconds), **management plane** (configuration, monitoring; human time scale). Closed, vertically integrated boxes, vendor-specific interfaces, many protocols → slow innovation, costly management.\n- **SDN**:\n  - clean, open **API between data and control plane** (southbound, e.g. OpenFlow);\n  - **logically centralized control plane** running on general-purpose HW: the **controller / Network OS** with a **global network view**;\n  - simple, fast \"dumb\" switches doing **flow-based forwarding** programmed by the controller;\n  - **network applications** (routing, access control, load balancing, TE) on top of the NOS via the **northbound** API → network programmability.\n- Pros: faster innovation, global view (traffic engineering, steering, security), simpler and cheaper switches, fewer misconfigurations, virtualization. Cons: controller performance/scalability bottleneck, overhead, single point of failure, interoperability."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "What is in an OpenFlow flow entry, which header fields can be matched and modified, and which messages do controller and switch exchange?",
+          "solution": "- **Flow entry**: rule (match on: input port, source/destination MAC, EtherType, VLAN id and priority, source/destination IP, ToS, IP protocol, source/destination TCP/UDP port, with masks/wildcards) + **priority** + **actions** (forward to zero or more ports, encapsulate and send to controller, normal pipeline, **modify fields** — e.g. rewrite MACs, IPs, ports, VLAN tags) + **counters** (packets, bytes).\n- Addresses are just header fields: a switch can forward on MAC (L2), on IP prefix (L3), on 5-tuple (flow switching, firewall), and rewrite headers (NAT, VLAN tagging).\n- **Messages** (over TCP/TLS): controller-to-switch (features, config, **flow_mod** = modify state, read state/stats, **packet_out**, barrier); asynchronous switch-to-controller (**packet_in** on table miss, flow removed/expired, **port status**, error); symmetric (hello, echo, experimenter).\n- packet_in may carry only the header + buffer id (less control traffic, but the switch must buffer) or the whole packet."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Reactive vs proactive configuration, flow-based vs aggregated rules, and why multiple controllers or stateful switches.",
+          "solution": "| Reactive | Proactive |\n|---|---|\n| empty table at boot, first packet of each flow → controller → flow_mod | controller pre-populates the tables |\n| setup delay for every flow, heavy control traffic and controller load | zero setup time |\n| efficient table use, dynamic network | essentially needs wildcard rules, static network |\n| switch useless if the control connection is lost | losing the controller does not disrupt traffic |\n\n- **Flow-based** (exact match, one entry per flow): fine-grain control (campus). **Group-based** (wildcards, one entry per aggregate): fewer entries, less signalling, coarse QoS control, harder load balancing (ISPs).\n- Scenario: data center (many co-located devices, low delays, out-of-band control network) vs ISP (fewer distributed devices, high latency, **in-band** control traffic).\n- **Distributed controllers**: resilience to controller failure, scalability (load balancing, switch migration); need east-west coordination and a consistent network view (strong vs weak consistency, temporary rule conflicts).\n- **Stateful data plane** (OpenState, OPP, P4): simple local decisions (FSMs) in the switch → faster reaction, less controller load and signalling."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 3, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    }
+  ]
+}

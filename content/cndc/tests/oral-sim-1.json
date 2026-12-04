@@ -1,0 +1,134 @@
+{
+  "id": "oral-sim-1",
+  "kind": "practice",
+  "title": "CNDC oral simulation 1",
+  "duration_min": 40,
+  "total_points": 30,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "lab",
+        "sdn"
+      ],
+      "points": 6,
+      "text": "**Lab 1: forwarding rules in a single OpenFlow switch.**\n\nYou started Mininet with `sudo mn --topo=single --switch=ovsk --controller=none --mac --arp` (hosts h1 and h2 on switch s1) and configured the flow table by hand with `ovs-ofctl`.\n\n*The oral starts with a question on the lab: answer from your lab notes, as you would explain them to the professor.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Right after startup, `h1 ping h2` fails while `h1 ping h1` works. Why?",
+          "solution": "- An SDN switch boots with an **empty flow table**. With `--controller=none` there is no controller to send a *packet_in* to (and nobody to install rules), so every packet is a **table miss** and is dropped. `sh ovs-ofctl dump-flows s1` shows no entries.\n- `h1 ping h1` never leaves h1: the packets go through the host's own stack (loopback), the switch is not involved.\n- `--arp` pre-loads static ARP entries in the hosts, so no ARP broadcast is needed; `--mac` gives simple, readable MAC addresses (00:00:00:00:00:01, …)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Make ping work with **port-based** forwarding. Which rules do you install, and how many are needed?",
+          "solution": "First find which port each host uses (`ports`, `links`, `net`): say h1 on port 1 and h2 on port 2.\n\n```\nsh ovs-ofctl add-flow s1 in_port=1,actions=output:2\nsh ovs-ofctl add-flow s1 in_port=2,actions=output:1\n```\n\n**Two rules**, one per direction: ping needs the echo *request* (h1→h2) and the echo *reply* (h2→h1). With one rule only, the request arrives but the reply is dropped. Check with `dump-flows`: the `n_packets` counter of both rules grows while ping runs. These rules match *all* traffic entering a port (IP, ARP, …), so they would also carry ARP if it were not static."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Now use **IP-based** forwarding. Explain every field of `dl_type=0x800,nw_dst=10.0.0.1/32,actions=output:1`. What changes with respect to port-based forwarding, and what would happen without `--arp`?",
+          "solution": "- `dl_type=0x800`: EtherType = IPv4. It is a **prerequisite**: OpenFlow matches on IP fields (`nw_*`) only if the packet is declared to be IP.\n- `nw_dst=10.0.0.1/32`: destination IP address with a /32 mask, i.e. exactly host h1 (a shorter mask would match a whole subnet).\n- `actions=output:1`: send the packet out of port 1 (towards h1).\n- Clear the table first (`sh ovs-ofctl del-flows s1`), then install **two rules**, one per destination: `nw_dst=10.0.0.1 → port of h1`, `nw_dst=10.0.0.2 → port of h2`.\n\n**Difference:** the switch now behaves like a router (destination-based forwarding): one rule per destination, independent of the input port. It scales with the number of destinations and still works when many hosts sit behind one port; port-based rules only work when each port leads to exactly one destination.\n\n**Without `--arp`** the hosts send ARP requests (EtherType 0x0806, broadcast): they match no IP rule and are dropped, so no MAC address is learned and ping fails. You need ARP rules too, e.g. `sh ovs-ofctl add-flow s1 arp,actions=flood` (or one ARP rule per port)."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 1, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "policing"
+      ],
+      "points": 8,
+      "text": "**Leaky bucket and token bucket.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What kind of algorithms are they, what are they for, and where are they executed?",
+          "solution": "- **Traffic control algorithms** at the **user–network interface**, operating on the packets of one flow (connection).\n- **Policing** (conformance verification, UPC): the network checks that the user respects the declared traffic characterization; non-conformant packets are **dropped or marked** (DE=1 in Frame Relay, CLP=1 in ATM, yellow/red in DiffServ). It is needed because users may be dishonest or unable to generate conformant traffic.\n- **Shaping** (traffic conditioning): the same algorithm used by the source (or the edge) to make traffic conformant by **delaying** packets instead of dropping them.\n- Executed mainly at the network **edge** (UNI), but multiplexing stages modify traffic shape, so they may be re-applied inside the network (NNI). Mainly **preventive** control: they let CAC and resource allocation rely on the declared parameters."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "How does each one work? Give the parameters and the maximum amount of data that can enter the network in an interval $T$.",
+          "solution": "**Leaky bucket** (parameters: rate $\\rho$, buffer $B$)\n- Packets enter a buffer that is emptied at constant rate $\\rho$; traffic exceeding the buffer is dropped. Any source becomes a **CBR** source at rate $\\rho$ (with fixed packet size).\n- As a policer: a packet arriving *earlier* than allowed by $\\rho$ is dropped.\n- Data in $T$: at most $\\rho T$. **No burstiness** admitted. $B$ is not critical (can be taken as infinite).\n\n**Token bucket** (parameters: token rate $\\rho$, bucket depth $b$)\n- Tokens are generated at rate $\\rho$ and stored up to $b$. A packet is sent only if enough tokens are available (and consumes them); otherwise it waits (shaper) or is dropped/marked (policer).\n- Data in $T$: at most $\\rho T + b$. The source becomes **VBR**: average rate $B_M \\le \\rho$, peak rate = access rate, burst length proportional to $b$ (a full bucket allows a burst of $b$ bits at the access rate).\n\nExample: $\\rho = 2$ Mb/s, $b = 1$ Mbit, $T = 0.5$ s: leaky bucket 1 Mbit, token bucket 2 Mbit."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Compare them. How do you dimension $\\rho$ for a VBR source with peak $B_P$ and average $B_M$, and how can the two be combined?",
+          "solution": "- **Leaky bucket** is too rigid for VBR traffic: with $\\rho \\approx B_M$ too much traffic is delayed or discarded; with $\\rho \\approx B_P$ the reserved rate is largely wasted (link underutilized). It is the right tool only for CBR.\n- **Token bucket** allows controlled bursts: it describes VBR traffic with two parameters ($\\rho \\approx B_M$, $b$ = tolerated burst) and gives a bound $\\rho T + b$ that CAC and schedulers can use (e.g. WFQ delay bound $B/R$).\n- **Cascade token bucket ($\\rho_2$, $b$) + leaky bucket ($\\rho_1 > \\rho_2$)** regulates the **average rate** $\\rho_2$, the **peak rate** $\\rho_1$ and the **burst duration** ($b/(\\rho_1-\\rho_2)$ at peak rate). This is the model of the IntServ T-spec (r, b, p) and of ATM SCR/MBS + PCR (dual GCRA).\n- Implementation: both are simple counters/timers, easy in hardware; the hard part is **measurement** (fixed windows have border effects, sliding windows need arrival times, fluid approximations are used). Frame Relay uses the same idea with CIR/CBS/EBS over an interval $T = \\mathrm{CBS}/\\mathrm{CIR}$ (DE=0, DE=1, discard)."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 1, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q3",
+      "status": "draft",
+      "topics": [
+        "scheduling"
+      ],
+      "points": 8,
+      "text": "**Weighted Fair Queueing (WFQ).**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "WFQ approximates an ideal scheduler. Which one? Define it and give its properties.",
+          "solution": "**GPS (Generalized Processor Sharing)**: a fluid, work-conserving scheduler with one queue per flow and a weight $w_j$ per queue (derived from the rate requirement). At time $t$ every *active* (backlogged) queue is served simultaneously at\n\n$$r_j(t) = C \\,\\frac{w_j}{\\sum_{i \\in \\text{active}} w_i}$$\n\n- Excess bandwidth of idle flows is redistributed in proportion to the weights (work-conserving).\n- **Flow isolation** and per-flow **rate guarantee** $\\ge C\\,w_j/\\sum_i w_i$, also through a network of GPS nodes (CAC must keep the sum of reserved rates below $C$).\n- **Delay bound** for a token-bucket $(R, B)$ flow served at rate $R$: $B/R$; bounds on buffer size; jitter in $[0, D_{max}]$.\n- Ideal: packets are not fluids and cannot be served in infinitesimal pieces → approximations: frame-based (WRR, WDRR) or **sorted-priority** (Virtual Clock, WFQ/PGPS, SCFQ)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "How does WFQ (PGPS) choose the next packet? Explain the tag and the virtual time.",
+          "solution": "- Rule: when the link becomes free, send the packet that **would finish first in the GPS system** (if no more packets arrived).\n- Each packet $k$ of flow $j$ gets a tag = its finishing time in GPS, computed **at arrival**:\n\n$$F_j^k = \\max\\{F_j^{k-1},\\, V(a_j^k)\\} + \\frac{L_j^k}{\\phi_j}, \\qquad r_j = \\phi_j C$$\n\n- $V(t)$ is the **virtual time** (system potential): $V(0)=0$, it grows as $dV/dt = 1/\\sum_{\\text{active}} \\phi_i$, i.e. faster when fewer flows are active. If all flows are always active it coincides with real time.\n- Why virtual time: the real GPS finishing time depends on future arrivals; with $V(t)$ the tags of packets already queued never need recomputing — they are \"scaled\" automatically.\n- Packets are kept in a **sorted priority queue** by tag; the smallest tag is transmitted (non-preemptive)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Properties, complexity and variants (WF2Q, SCFQ). How does it compare with WRR?",
+          "solution": "- Same guarantees as GPS: a packet finishes in WFQ **at most $L_{max}/C$ later** than in GPS. End-to-end delay bound for a $(R,B)$ flow over $n$ WFQ nodes: $\\dfrac{B + n P_{max}}{R} + \\sum_{i=1}^{n}\\dfrac{P_{max}}{C_i}$ (**bandwidth–delay coupling**: to get a low delay you must reserve a high rate).\n- **Complex**: emulate GPS to track $V(t)$ (number of active flows changes), sort tags (log N per packet), real-number arithmetic.\n- **WF2Q**: WFQ may send packets **too early** (ahead of GPS). WF2Q chooses the smallest tag only among packets whose service has already *started* in GPS → service closer to GPS, less burstiness.\n- **SCFQ** (Self-Clocked FQ): virtual time = tag of the packet in service. No GPS emulation, much simpler, but looser delay bound (term $k_i P_{max}/C_i$ grows with the number of flows).\n- **Virtual Clock**: TDM emulation with tag $\\max(\\text{tag}, a) + L/(r C)$; simple but can punish flows that used idle bandwidth.\n- **WRR**: frame-based, simple for few flows and fixed packet size, but long cycles (many flows or very different weights) give bursty service and poor delay; needs DRR-like extensions for variable sizes. WFQ gives better short-term fairness and delay at higher complexity."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 1, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q4",
+      "status": "draft",
+      "topics": [
+        "switching"
+      ],
+      "points": 8,
+      "text": "**Circuit switching and packet switching (datagram and virtual circuit services): pros and cons.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Describe the three techniques: resource use, connection, state, addressing, routing and forwarding.",
+          "solution": "| | Circuit switching | Packet switching, datagram | Packet switching, virtual circuit |\n|---|---|---|---|\n| Resources | dedicated to the circuit (physical channel, TDM slot) | fully shared | shared among VCs on the same link |\n| Connection | open / transfer / close | connectionless | open / transfer / close (or PVC) |\n| State in nodes | per circuit (stateful) | none (stateless) | per VC (stateful) |\n| Address | used only at setup | carried in **every** packet (source + destination) | used only at setup |\n| Data unit identified by | **position** (slot) | addresses | **label** (local to each link, re-labelled hop by hop) |\n| Routing | once, at setup | independently for every packet | once, at setup |\n| Forwarding | static table (one entry per circuit), no delay | routing-table lookup per packet, buffering | table lookup on (input port, input label) → (output port, output label) |\n\nExamples: telephone network (POTS), SDH; Internet (IP), Ethernet; X.25, Frame Relay, ATM, MPLS."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Pros and cons of each technique (delay, utilization, QoS, robustness).",
+          "solution": "**Circuit switching**\n- ➕ Guaranteed constant bit rate, only propagation delay (no queueing), no loss, QoS independent of other users (apart from blocking).\n- ➖ Setup delay; resources wasted when the source is idle (VBR / bursty data) → low utilization; blocking probability; rigid rate.\n\n**Datagram**\n- ➕ No setup, statistical multiplexing → high utilization; robust (each packet rerouted around failures); simple stateless nodes.\n- ➖ Store-and-forward and **queueing delays**, possible congestion and losses, out-of-order delivery, header overhead (full addresses), no QoS: performance depends on other users.\n\n**Virtual circuit**\n- ➕ Statistical multiplexing (high utilization) **and** a known path: resources can be reserved, CAC, policing and scheduling can be applied per connection → negotiable QoS; short labels, fast lookup.\n- ➖ Setup delay and per-VC state (scalability); a node failure breaks all VCs through it; labels must be managed."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Which technique is best suited to provide QoS, and why?",
+          "solution": "- QoS needs to know **where** traffic control algorithms must run (CAC, scheduling, policing): this requires a **connection-oriented** paradigm, so the path is known.\n- High utilization requires **packet switching** (statistical multiplexing).\n- Hence **packet switching with virtual circuit service** (Frame Relay, ATM/B-ISDN, MPLS in the Internet) is the most suited technique: it trades network utilization and user satisfaction, in between POTS (high satisfaction, low utilization) and the best-effort Internet (high utilization, possibly low satisfaction).\n- In the Internet the same idea comes back as flows and labels: IntServ/RSVP (per-flow state), MPLS LSPs, SDN flow-based forwarding."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 1, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    }
+  ]
+}

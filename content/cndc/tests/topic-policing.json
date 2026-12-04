@@ -1,0 +1,270 @@
+{
+  "id": "topic-policing",
+  "kind": "practice",
+  "title": "CNDC exercises: policing and shaping",
+  "focus": [
+    "policing"
+  ],
+  "duration_min": 45,
+  "total_points": 32,
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "policing"
+      ],
+      "points": 8,
+      "text": "**Token bucket and leaky bucket.** A source with access rate $P = 10$ Mb/s is regulated by a token bucket with token rate $\\rho = 2$ Mb/s and bucket depth $b = 1$ Mbit (fluid model: one token = one bit). The bucket is full at $t = 0$.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Maximum amount of data the source can send in $T = 0.5$ s through the token bucket, and through a leaky bucket of rate $\\rho = 2$ Mb/s (Mbit).",
+          "numeric": [
+            {
+              "label": "token bucket",
+              "value": 2,
+              "unit": "Mbit"
+            },
+            {
+              "label": "leaky bucket",
+              "value": 1,
+              "unit": "Mbit"
+            }
+          ],
+          "solution": "- Token bucket: $\\rho T + b = 2\\cdot0.5 + 1 = $ **2 Mbit**.\n- Leaky bucket: $\\rho T = $ **1 Mbit** (no burst allowed)."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Starting with a full bucket, the source transmits at its access rate $P$. How long can the burst last, and how much data does it send?",
+          "numeric": [
+            {
+              "label": "duration",
+              "value": 0.125,
+              "unit": "s"
+            },
+            {
+              "label": "data",
+              "value": 1.25,
+              "unit": "Mbit"
+            }
+          ],
+          "solution": "During the burst tokens are consumed at $P$ and regenerated at $\\rho$: the bucket empties at rate $P - \\rho = 8$ Mb/s.\n\n$$t_{burst} = \\frac{b}{P-\\rho} = \\frac{1}{8} = 0.125 \\text{ s}, \\qquad P\\,t_{burst} = 1.25 \\text{ Mbit}$$\n\n(= $b$ + the tokens generated during the burst, $\\rho t = 0.25$ Mbit). Afterwards the source can only send at $\\rho$."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "A leaky bucket with rate $\\rho_1 = 5$ Mb/s is cascaded after the token bucket to limit the peak rate. How long is the maximum burst now, and how much data does it carry?",
+          "numeric": [
+            {
+              "label": "duration",
+              "value": 0.3333333333333333,
+              "unit": "s"
+            },
+            {
+              "label": "data",
+              "value": 1.6666666666666667,
+              "unit": "Mbit"
+            }
+          ],
+          "solution": "Now the peak is $\\rho_1 = 5$ Mb/s, so the bucket empties at $\\rho_1 - \\rho_2 = 3$ Mb/s:\n\n$$t_{burst} = \\frac{b}{\\rho_1-\\rho_2} = \\frac{1}{3} \\approx 0.333 \\text{ s}, \\qquad \\rho_1 t_{burst} = \\frac{5}{3} \\approx 1.67 \\text{ Mbit}$$\n\nThe cascade controls **average rate** ($\\rho_2$), **peak rate** ($\\rho_1$) and **burst duration** — like an IntServ T-spec (r, b, p) or ATM SCR/MBS + PCR."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "policing"
+      ],
+      "points": 8,
+      "text": "**Frame Relay access contract.** A virtual circuit has CIR = 64 kb/s, CBS = 32 kbit, EBS = 16 kbit, access rate 2 Mb/s. At the start of a measurement interval the user sends 7 frames of 8 kbit back-to-back.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Length $T$ of the measurement interval (s).",
+          "numeric": [
+            {
+              "label": "T",
+              "value": 0.5,
+              "unit": "s"
+            }
+          ],
+          "solution": "With CIR > 0 and CBS > 0: $T = \\mathrm{CBS}/\\mathrm{CIR} = 32/64 = $ **0.5 s**."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "How many of the 7 frames are sent with DE = 0, with DE = 1, and how many are discarded?",
+          "numeric": [
+            {
+              "label": "DE=0",
+              "value": 4,
+              "unit": "frames"
+            },
+            {
+              "label": "DE=1",
+              "value": 2,
+              "unit": "frames"
+            },
+            {
+              "label": "discarded",
+              "value": 1,
+              "unit": "frames"
+            }
+          ],
+          "solution": "Cumulative data in the interval: 8, 16, 24, 32 kbit ≤ CBS → frames 1–4 **DE = 0** (high priority). 40, 48 ≤ CBS + EBS = 48 → frames 5–6 **DE = 1** (marked, discarded first in case of congestion). 56 > 48 → frame 7 **discarded** at network access."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "A second VC has CIR = 0, CBS = 0, EBS = 16 kbit on the same access line. What is $T$ now (s)?",
+          "numeric": [
+            {
+              "label": "T",
+              "value": 0.008,
+              "unit": "s"
+            }
+          ],
+          "solution": "With CIR = 0 the interval is defined as $T = \\mathrm{EBS}/\\text{access rate} = 16\\,\\text{kbit} / 2\\,\\text{Mb/s} = $ **8 ms**. All the traffic of this VC is excess traffic: every frame is sent with **DE = 1** (no guarantee)."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "policing"
+      ],
+      "points": 8,
+      "text": "**GCRA.** A GCRA with $T = 10$ and $\\tau = 3$ (time units) polices a cell stream; cells arrive at $t = 0, 8, 15, 22, 35, 37, 41$. TAT is initialised to the arrival time of the first cell.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "How many cells are conformant, and what is TAT after the last arrival?",
+          "numeric": [
+            {
+              "label": "conformant cells",
+              "value": 4
+            },
+            {
+              "label": "TAT",
+              "value": 45
+            }
+          ],
+          "solution": "Rule: if $t_a < TAT - \\tau$ → non-conformant (TAT unchanged); else conformant and $TAT \\leftarrow \\max(TAT, t_a) + T$.\n\n| $t_a$ | $TAT - \\tau$ | result | TAT after |\n|---|---|---|---|\n| 0 | −3 | C | 10 |\n| 8 | 7 | C | 20 |\n| 15 | 17 | NC | 20 |\n| 22 | 17 | C | 32 |\n| 35 | 29 | C | 45 |\n| 37 | 42 | NC | 45 |\n| 41 | 42 | NC | 45 |\n\n**4** conformant cells, final TAT = **45**."
+        },
+        {
+          "label": "B",
+          "type": "choice",
+          "text": "Which cells are non-conformant?",
+          "multiple": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "t = 8"
+            },
+            {
+              "id": "b",
+              "text": "t = 15"
+            },
+            {
+              "id": "c",
+              "text": "t = 22"
+            },
+            {
+              "id": "d",
+              "text": "t = 37"
+            },
+            {
+              "id": "e",
+              "text": "t = 41"
+            }
+          ],
+          "correct": [
+            "b",
+            "d",
+            "e"
+          ],
+          "solution": "Cells at **15, 37 and 41** (see table). The cell at 8 arrives 2 units early, within the tolerance $\\tau = 3$, so it is conformant. Note that non-conformant cells do not advance TAT: the cell at 41 is judged against TAT = 45 left by the cell at 35."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "What would a shaper do with the same arrivals, and what is the role of $\\tau$?",
+          "solution": "- A **shaper** delays each non-conformant cell until it becomes conformant ($t = TAT - \\tau$) instead of dropping/tagging it: the cell at 15 leaves at 17 (TAT → 27), and so on; the output stream respects the contract at the cost of delay.\n- $\\tau$ is the tolerance: CDVT for a PCR check (cell clumping due to multiplexing), $IBT + CDVT$ for an SCR check (allowed bursts). $\\tau = 0$ would force exact spacing $T$; larger $\\tau$ admits bursts of $\\approx 1 + \\tau/(T - T_{min})$ cells."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "policing"
+      ],
+      "points": 8,
+      "text": "**ATM traffic contract.** An SBR (VBR) connection has PCR = 10 000 cell/s, SCR = 2 000 cell/s and MBS = 21 cells.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Compute the intrinsic burst tolerance IBT (ms).",
+          "numeric": [
+            {
+              "label": "IBT",
+              "value": 8,
+              "unit": "ms"
+            }
+          ],
+          "solution": "$$IBT = (MBS - 1)\\Big(\\frac{1}{SCR} - \\frac{1}{PCR}\\Big) = 20\\,(0.5 - 0.1)\\text{ ms} = 8 \\text{ ms}$$"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Give the parameters $(T, \\tau)$ of the GCRA that checks the SCR, with $CDVT_{SCR} = 0.5$ ms (values in ms).",
+          "numeric": [
+            {
+              "label": "T",
+              "value": 0.5,
+              "unit": "ms"
+            },
+            {
+              "label": "tau",
+              "value": 8.5,
+              "unit": "ms"
+            }
+          ],
+          "solution": "$T = 1/SCR = 0.5$ ms; $\\tau = IBT + CDVT_{SCR} = 8 + 0.5 = 8.5$ ms. A second GCRA checks the PCR with $T = 1/PCR = 0.1$ ms and $\\tau = CDVT_{PCR}$: SBR always uses **two** GCRA instances."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "With the same PCR and IBT = 8 ms, the SCR is raised to 2 500 cell/s. What is the new MBS (cells, real value before rounding down)?",
+          "numeric": [
+            {
+              "label": "MBS",
+              "value": 27.666666666666664,
+              "unit": "cells",
+              "accept": [
+                27
+              ]
+            }
+          ],
+          "solution": "$$MBS = 1 + \\frac{IBT}{1/SCR - 1/PCR} = 1 + \\frac{8}{0.4 - 0.1} = 1 + 26.67 = 27.67$$\n\nso at most **27** whole cells can be sent back-to-back at PCR. A higher SCR shortens the gap $1/SCR - 1/PCR$, so the same tolerance allows a longer burst."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    }
+  ]
+}

@@ -23,6 +23,12 @@
       "name": "Communication Systems",
       "short": "CS",
       "description": "How the exam works and the professor's official list of written-exam questions."
+    },
+    {
+      "id": "cndc",
+      "name": "Computer Network Design and Control",
+      "short": "CNDC",
+      "description": "Oral exam: how it works, AI-generated oral simulations with a lab question, and numeric exercise sets on QoS algorithms."
     }
   ]
 }

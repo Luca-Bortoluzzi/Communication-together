@@ -1,0 +1,134 @@
+{
+  "id": "oral-sim-5",
+  "kind": "practice",
+  "title": "CNDC oral simulation 5",
+  "duration_min": 40,
+  "total_points": 30,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "lab",
+        "sdn"
+      ],
+      "points": 6,
+      "text": "**Lab 1: multipath (protocol-based) routing.**\n\nIn topo4 two disjoint paths connect h1 and h2; in topo5 hosts h1 and h2 send TCP and UDP traffic to h3 and h4. You must route all TCP traffic on one path and all UDP traffic on the other.\n\n*The oral starts with a question on the lab: answer from your lab notes, as you would explain them to the professor.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "How do you write the rules that separate TCP and UDP? Give an example for the first switch.",
+          "solution": "- Match on the IP protocol field: `nw_proto=6` (TCP), `nw_proto=17` (UDP); `dl_type=0x800` is required before any IP field. Combine with `nw_dst` to choose the destination (topo5).\n- Example in s1, with port 2 towards the upper path and port 3 towards the lower path:\n\n```\nsh ovs-ofctl add-flow s1 dl_type=0x800,nw_proto=6,nw_dst=10.0.0.3,actions=output:2\nsh ovs-ofctl add-flow s1 dl_type=0x800,nw_proto=17,nw_dst=10.0.0.3,actions=output:3\n```\n\n- Traffic flows in **both directions** (TCP ACKs, server replies), so each switch also needs the reverse rules (e.g. `nw_dst=10.0.0.1 → host port`). This is **protocol-based forwarding**, impossible with destination-based IP routing."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "How can you prove that the multipath routing works as expected?",
+          "solution": "- Run TCP and UDP iperf3 tests at the same time (h3/h4 as servers, h1/h2 as clients).\n- Watch the per-port and per-rule counters: `stats.py s1 s2 s3 s4` shows, every second, packets and kbit/s in and out of each port and matched by each rule; `ovs-ofctl dump-flows` shows `n_packets`/`n_bytes` per rule; `ifconfig` counters on the switch interfaces.\n- The UDP rate (e.g. `-u -b 100k`) must appear only on the ports/rules of the UDP path and the TCP traffic only on the other path; the switch of the unused path for a protocol shows (almost) no traffic. `tshark` on an interface can confirm which protocol crosses it."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "iperf3 also opens a TCP connection when it runs a UDP test, and ping uses ICMP. Which path do these follow with your rules? Why does it matter?",
+          "solution": "- iperf3 opens a **TCP control connection** (port 5201) to set up and report the test even in UDP mode: it matches the `nw_proto=6` rules, so it follows the **TCP path**. A UDP test therefore produces some (small) traffic on the TCP path too, and fails if the TCP path is broken.\n- **ICMP** (`nw_proto=1`) matches neither rule: ping fails unless you add ICMP rules (or a lower-priority rule matching all IP traffic). ARP is not needed because of `--arp`.\n- It matters when interpreting the counters and to understand that a \"flow\" in the switch is whatever the rule matches, not what the application thinks of as one test."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 5, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "scheduling"
+      ],
+      "points": 8,
+      "text": "**QoS schedulers: strict priority, GPS and Weighted Round Robin.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Classify schedulers (work-conserving or not) and state the conservation law. What are the goals of best-effort and QoS schedulers?",
+          "solution": "- **Work-conserving**: always transmits if a packet is queued → maximum throughput; but multiplexing increases burstiness and jitter, worse with many hops. **Non-work-conserving**: may keep the link idle (packets wait to become eligible, regulators): lower throughput, larger average delay, but preserves traffic shape, controls jitter, needs smaller buffers independent of network depth, eases CAC (e.g. Stop & Go, jitter-EDD).\n- **Conservation law** (Kleinrock): the sum of the mean queueing delays of the connections, weighted by their share of the load, does not depend on the (work-conserving) scheduler. A scheduler can only **redistribute** delay: lowering one connection's delay raises another's. A non-work-conserving one cannot do better.\n- Goals: best effort → same service to all active flows, max-min fairness, no delay guarantee (FIFO, PS, RR, DRR). QoS → per-flow rate and delay guarantees (strict priority, GPS, WRR, WFQ, EDD). Desired property: **flow isolation** (per-flow queues)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Strict priority: how it works, properties, and how it is made safe (e.g. for DiffServ EF).",
+          "solution": "- Buffer split into $k$ queues, one per priority class; FIFO inside each class. The highest-priority non-empty queue is always served (**non-preemptive**: the packet in transmission is completed).\n- Work-conserving, very simple, minimal delay for the top class.\n- **Perfect isolation only for the top class**; lower classes may **starve** (cf. Lab 2: high-priority h1 at 1 Mb/s leaves 0 to h2). No rate, loss or delay guarantees in general; no isolation among flows of the same class.\n- Made safe by limiting the high-priority traffic: **CAC** on the high class and **policing/rate limiting** (token bucket). Example: DiffServ **EF** = priority queue + token-bucket rate limiter, so EF cannot steal more than its configured rate."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "GPS and its frame-based approximation WRR: rate given to each flow, example, and WRR problems.",
+          "solution": "- **GPS**: fluid, per-flow queues, weights $w_j$; active queue $j$ served at $C\\,w_j/\\sum_{\\text{active}} w_i$; work-conserving with isolation; rate and delay bounds ($B/R$ for token-bucket flows). Ideal → approximations.\n- **WRR**: per-flow FIFO queues; in each **cycle** queue $i$ sends $w_i$ packets; cycle length $\\sum w_i$. With equal packet sizes flow $i$ gets $C\\,w_i/\\sum_j w_j$. Example weights 4, 2, 1, 1, 1 on a 9 Mb/s link: 4, 2, 1, 1, 1 Mb/s; if flow 1 is idle the others get 3.6, 1.8, 1.8, 1.8 Mb/s.\n- **Problems**: long cycles when many flows or very different weights → bursty service, poor delay and short-term fairness (slides: 45 Mb/s link, 500 flows with weight 1 and 500 with weight 10 → 5500 cells of 9.42 µs = **51.8 ms** per cycle); the cycle must be redefined when flows arrive/leave; variable packet sizes need **WDRR**. Easy to implement only for few flows."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 5, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q3",
+      "status": "draft",
+      "topics": [
+        "policing"
+      ],
+      "points": 8,
+      "text": "**Traffic characterization and policing in ATM: the Generic Cell Rate Algorithm (GCRA).**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Which traffic parameters describe an ATM connection? Define PCR, SCR, IBT, MBS and CDVT and the relation between them.",
+          "solution": "- **PCR** (Peak Cell Rate): inverse of the minimum inter-arrival between two cells.\n- **SCR** (Sustainable Cell Rate): inverse of the average inter-arrival time.\n- **IBT** (Intrinsic Burst Tolerance): how far ahead of the nominal SCR spacing a cell may be sent.\n- **MBS** (Maximum Burst Size): max number of cells sent back-to-back at PCR:\n\n$$MBS = 1 + \\frac{IBT}{1/SCR - 1/PCR}, \\qquad IBT = (MBS-1)\\Big(\\frac{1}{SCR} - \\frac{1}{PCR}\\Big)$$\n\n  e.g. PCR = 10 000 cell/s, SCR = 2 000 cell/s, MBS = 21 → IBT = 20 · (0.5 − 0.1) ms = 8 ms.\n- **CDVT** (Cell Delay Variation Tolerance): accepted ahead-of-time at an interface due to **multiplexing** delays (not user burstiness).\n- Requirements of the traffic contract: accurate, uniquely verifiable, simple enough to compute the resources to allocate."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Describe the GCRA (parameters, variables, decision) and apply it to cells arriving at 0, 8, 15, 22, 35, 37, 41 with $T = 10$ and $\\tau = 3$.",
+          "solution": "- Parameters: $T$ = nominal inter-arrival, $\\tau$ = tolerance. Variable: **TAT** (theoretical arrival time), initialised to the first arrival.\n- Cell arriving at $t_a$: if $t_a < TAT - \\tau$ → **non-conformant** (drop or tag CLP=1; a shaper would delay it), TAT unchanged; else **conformant** and $TAT \\leftarrow \\max(TAT, t_a) + T$.\n\n| $t_a$ | $TAT-\\tau$ | result | new TAT |\n|---|---|---|---|\n| 0 | −3 | C | 10 |\n| 8 | 7 | C | 20 |\n| 15 | 17 | **NC** | 20 |\n| 22 | 17 | C | 32 |\n| 35 | 29 | C | 45 |\n| 37 | 42 | **NC** | 45 |\n| 41 | 42 | **NC** | 45 |\n\n4 conformant cells, 3 non-conformant (15, 37, 41)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How is the GCRA used to check PCR and SCR, and how is it used in the ATM transfer capabilities? Policing vs shaping?",
+          "solution": "- PCR check: $T = 1/PCR$, $\\tau = CDVT_{PCR}$. SCR check: $T = 1/SCR$, $\\tau = IBT + CDVT_{SCR}$.\n- **DBR/CBR**: one GCRA on PCR; CAC on peak (or $B_{eq}$); class 1 (strict).\n- **SBR/VBR**: always **two GCRAs** (PCR + SCR/MBS), on the aggregate flow or with the CLP=0 flow checked separately; SBR3 allows **tagging** (CLP 0→1) of non-conformant cells instead of dropping.\n- **ABR**: GCRA with $T$ adapted to the rate signalled by the network. **UBR**: no conformance definition.\n- **Policing** (UPC at the UNI): non-conformant cells dropped or tagged; **shaping** at the source: non-conformant cells are delayed until conformant (the \"delay to shape\" branch). Same algorithm as a leaky bucket (virtual scheduling ≡ continuous-state leaky bucket)."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 5, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q4",
+      "status": "draft",
+      "topics": [
+        "management"
+      ],
+      "points": 8,
+      "text": "**Network management and SNMP.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What is network management, why does it matter, and which functional areas does it include?",
+          "solution": "- Activities, methods, procedures and tools for the **operation** (keep the network and its services up), **administration** (track resources and their assignment), **maintenance** (repairs, upgrades, configuration tuning) and **provisioning** (configure resources for a service) of networked systems.\n- Costs = **CAPEX** (equipment, amortized over years) + **OPEX** (personnel, power, space), and OPEX often dominate: management directly reduces OPEX; also needed to verify SLAs and to plan upgrades.\n- **ISO FCAPS** areas: **F**ault (detect, isolate, reconfigure, repair), **C**onfiguration (inventory, software releases, connection set-up, adaptation, reconfiguration), **A**ccounting (usage, quotas, billing), **P**erformance (monitoring and control of throughput, delay, utilization, loss, availability), **S**ecurity (access control, firewalls, IDS, logging).\n- Functional model: Network Elements with an **agent**, Element Management Systems, a central **Network Management System**, communicating over a Data Communication Network. Telcos: TMN/CMIP, CORBA; Internet: **SNMP + MIB**."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Describe the SNMP architecture: manager, agent, MIB, SMI, object naming, messages and transport.",
+          "solution": "- **Managing entity** (manager) ↔ **agents** on managed devices; each device stores its state in a **MIB** (Management Information Base), a tree of objects: counters (discarded IP datagrams, collisions), descriptions (software version), tables (routing table).\n- **SMI** defines the data types and syntax using **ASN.1**; common **encoding rules** make values device-independent.\n- Objects are named in the ISO **OID tree**, e.g. `1.3.6.1.2.1.7.1` = udpInDatagrams (iso.org.dod.internet.mgmt.mib-2.udp). MIB-2 groups: system (sysUpTime), interfaces (ifNumber, ifMtu), ip (ipDefaultTTL, ipInReceives, ipRoutingTable), icmp, tcp, udp.\n- SNMP does not define many commands: it **reads and writes MIB variables** (writing may trigger actions) → new functions = new variables.\n- Messages: **GetRequest/GetNext/GetBulk** (manager reads), **SetRequest** (manager writes), **InformRequest** (manager to manager), **Response** (agent), **Trap** (agent, asynchronous event).\n- Runs over **UDP**: port **161** for requests, **162** for traps. Three versions (v3 adds security)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How is SNMP used for monitoring, and which active measurement tools exist? Explain how the packet-pair technique estimates the bottleneck capacity (example: 1500-byte packets received 1.2 ms apart).",
+          "solution": "- **Polling** of devices: trade-off between precision (frequent polls) and management traffic. **Traps** report exceptional events (not fully reliable, not fast); polling frequency can be adapted after a trap. Long-term statistics, remote configuration.\n- **Active monitoring** (generates extra traffic): **ping** (reachability, RTT), **traceroute** (path, via increasing TTL and ICMP time-exceeded), **iperf** (throughput, client/server), **pathchar** (per-hop capacity from min RTT vs packet size). **Passive**: probes, sniffers, packet- or flow-based.\n- **Packet pair**: send two packets back-to-back; the bottleneck spreads them by the transmission time of one packet there, and faster links downstream preserve the spacing. Without cross traffic $C_{bottleneck} = L/\\Delta$: $1500\\cdot 8 / 1.2\\,\\text{ms} = $ **10 Mb/s**. **Packet trains** (L packets, average dispersion) are more robust to outliers and timestamp granularity, but more likely to be disturbed by cross traffic."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 5, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    }
+  ]
+}

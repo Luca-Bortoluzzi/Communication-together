@@ -1,0 +1,135 @@
+{
+  "id": "oral-sim-4",
+  "kind": "practice",
+  "title": "CNDC oral simulation 4",
+  "duration_min": 40,
+  "total_points": 30,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "lab",
+        "scheduling"
+      ],
+      "points": 6,
+      "text": "**Lab 3: scheduling algorithms in the ns.py simulator.**\n\n*The oral starts with a question on the lab: answer from your lab notes, as you would explain them to the professor.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Labs 1–2 used Mininet; Lab 3 uses the ns.py simulator in a Jupyter notebook. What is the difference, and why is a simulator convenient to study schedulers such as WFQ or Virtual Clock?",
+          "solution": "- **Mininet** is an *emulator*: real Linux network stacks, Open vSwitch and real traffic generators (iperf3) run in containers; schedulers are only those available in Linux `tc` (FIFO, RR/DRR, WRR-like, priority). Results depend on the host machine's CPU and on real time.\n- **ns.py** is a *discrete-event simulator*: flows, packet generators, queues and schedulers are models in Python. Time is simulated, so results are reproducible and independent of the PC, and any algorithm (DRR, WRR, Virtual Clock, WFQ, …) can be implemented, configured and modified in a few lines and observed in detail (per-packet departures, per-flow throughput, delays).\n- Trade-off: a simulator is only as accurate as its models (no real protocol stack)."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Two flows share a link, one with 1500-byte packets and one with 100-byte packets, both always backlogged. What throughput split do you expect with RR, with DRR, and how does the DRR quantum affect the result?",
+          "solution": "- **RR** serves one packet per flow per round: fair in packets, so the bit-rate split is proportional to packet size: $1500/(1500+100) \\approx 94\\%$ vs $6\\%$.\n- **DRR** gives each flow the same quantum of bytes per round: about **50/50** of the link rate in the long term (fair in bits).\n- **Quantum**: with $Q \\ge 1500$ B each visit sends at least one packet, and the split is fair over each round. With a small quantum (e.g. 100 B) the large-packet flow needs 15 rounds of credit before sending: still fair in the long term but with more work per packet and burstier service; a very large quantum makes rounds long → short-term unfairness (one flow sends a long batch while the other waits)."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "What would you observe with Virtual Clock if one flow is idle for a while and then becomes backlogged? How does WFQ behave in the same case?",
+          "solution": "- **Virtual Clock** tags: $VC_j^k = VC_j^{k-1} + L/(r_j C)$. In the basic version, an idle flow's clock stays behind real time, so when it restarts its packets have small tags and it **\"gains time\"**: it is served almost exclusively for a while, starving other (even conformant) flows. With the modification $VC_j^k = \\max(VC_j^{k-1}, a_j^k) + L/(r_j C)$ the clocks are synchronized to real time, fixing this.\n- But modified VC still has a problem: a flow that used **excess bandwidth** (when others were idle) has tags running *ahead* of real time and is **punished** later, when the other flows come back.\n- **WFQ** uses the system **virtual time** $V(t)$, which advances according to the set of active flows: a returning flow starts from $\\max(F, V(a))$, so it neither gains credit while idle nor is punished for having used spare bandwidth. Delay bound close to GPS."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 4, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai",
+      "admin_notes": "The Lab 3 guide only says to follow the schedulers.ipynb notebook (ns.py); the exact experiments of the notebook are not available. The answer is built from the scheduling slides and the lab introduction slide (RR, DRR, WRR, Virtual Clock, WFQ). Check against the actual notebook."
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "congestion"
+      ],
+      "points": 8,
+      "text": "**Congestion control techniques in switches.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What is congestion? Why don't larger buffers, faster links or faster processors solve it?",
+          "solution": "- Informally: too many sources sending too much data too fast for the network. Formally: **average input rate > average output rate** on a link/node.\n- Signals: long delays (queues), losses (buffer overflow). Effects: retransmissions (some useless), reduced throughput; on multi-hop paths a packet dropped downstream wastes all upstream capacity, and with growing cross traffic the throughput of a flow can go to 0.\n- **Bigger buffers** only absorb *short-term* congestion (contention); under permanent overload the excess is lost anyway, with more delay. **Faster links / processors** move the bottleneck and can make congestion worse elsewhere.\n- Congestion is caused by an **excess of traffic**: the only cure is to **reduce the input traffic**."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Classify the approaches (drop, credit, signalling) and describe forward vs backward signalling in Frame Relay, including the source behaviour.",
+          "solution": "- **Drop-based**: nodes just drop packets; end-to-end protocols (TCP) react. Easy, not flow aware (Internet).\n- **Credit-based / backpressure**: nodes give credits to upstream nodes (hop-by-hop flow control, X.25). Very complex, must be flow aware to avoid blocking a link (head-of-line blocking of other flows).\n- **Signalling-based**: nodes detect congestion and notify the users, with one or few bits (forward/backward) or an **explicit rate**. Trades complexity vs effectiveness; can be flow aware or not. All rely on **cooperating** sources.\n\n**Frame Relay** (no flow control; only FECN/BECN bits and discarding; no congestion if all send at CIR):\n- **FECN**: the congested switch sets FECN=1 on packets crossing the congested buffer; the receiver reflects the indication to the transmitter on reverse traffic (ACKs). Slow (≈1 RTT), simple, no extra traffic, only active DLCIs are notified. Source: start at $R=\\mathrm{CIR}$; every measuring interval ($\\approx 2$ RTT) if more than 50% of frames had FECN=1, $R \\leftarrow 0.875R$, otherwise $R \\leftarrow 1.0625R$ (window-based: $W\\leftarrow 0.875W$ or $W+1$).\n- **BECN**: the switch sets BECN=1 on packets of the congested VCs travelling in the **opposite** direction (they do not cross the congested buffer); if there is no reverse traffic it must create signalling packets. Fast, but complex (list of congested DLCIs, waiting for/creating packets). Source reacts immediately: one frame with BECN=1 → $R_N = R_O/8$; BECN=0 → increase."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Design issues: how to detect congestion, signalling frequency, fairness, buffer sizing. Mention how ATM ABR does it.",
+          "solution": "- **Detection**: measure ingress rates (over which interval? worth it with 1-bit feedback?) or use **buffer thresholds**: instantaneous occupancy (fast, unstable → hysteresis with two thresholds), average over a window (stable, slow, window size?), **derivative** (100 packets after 150 ≠ 100 after 50). Threshold close to 0 to use the buffer, but with room for synchronous arrivals.\n- Mark packets entering or leaving the buffer? (leaving: the signal travels faster).\n- **Signalling frequency** should match the flows' RTT, which nodes do not know; short-RTT flows react faster (both up and down) and get more.\n- **Fairness**: more active flows receive more signals (fair?), temporarily inactive flows; binary feedback is not max-min.\n- **Buffer above threshold** must grow with number of flows, RTTs, in-flight data and rates. Parameters set off-line or adapted at run time; always check the scenario (often a single bottleneck), robustness to parameter choice, complexity vs gain.\n- **ATM ABR**: RM cells sent by the source every N cells, turned around by the destination; nodes use EFCI (1 bit), **RRM** (CI/NI bits: increase $CCR \\leftarrow CCR + PCR\\cdot RIF$, keep, decrease $CCR \\leftarrow CCR(1-RDF)$) or **ER** (explicit rate, e.g. ERICA, aims at max-min); the source never goes below MCR nor above PCR."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 4, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q3",
+      "status": "draft",
+      "topics": [
+        "cac-routing"
+      ],
+      "points": 8,
+      "text": "**QoS routing vs traditional routing.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "State the traditional routing problem and the QoS routing problem.",
+          "solution": "- Network = graph $G(V,E)$: nodes = switches/routers, edges = links.\n- **Traditional**: call (or packet) from $a$ to $b$ (or set $B$); a cost per edge; find the path (tree) minimizing the total cost. With equal costs, shortest path (min hop) \"optimizes\" network performance. Best-effort: no guarantee the path has enough resources.\n- **QoS routing**: the request comes with **QoS requirements** (rate, delay, jitter, loss); nodes and edges have a **state** (residual bandwidth, delay, buffer, cost). Find a **feasible** path (tree) with enough residual resources to meet the constraints; among feasible ones, possibly the cheapest.\n- It works together with **CAC**: routing selects tentative paths with aggregated (less detailed, scalable) information; CAC checks and reserves resources on each link."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Metrics and problem classes. Which problems are easy and which are NP-hard? Give examples of algorithms.",
+          "solution": "- Metric composition: **additive** (delay, hop count, cost), **multiplicative** (loss: $1-\\prod(1-p_i)$), **concave** (bandwidth: path value = bottleneck = min over links).\n- **Link-optimization / link-constrained** (bottleneck metrics, min–max): e.g. widest path, path whose bottleneck exceeds $B$. **Path-optimization / path-constrained** (additive metrics): least cost, delay ≤ $D$.\n- Composite problems solvable in polynomial time: LC-PO (bandwidth-constrained least-delay: **prune links with insufficient bandwidth, then shortest path**), LO-LC, LC-PC, PC-LO.\n- **NP-hard**: PC-PO (least cost with bounded delay) and multi-path-constrained (bounded delay *and* jitter) when the two metrics are independent and real-valued/unbounded → heuristics.\n- Algorithms: **widest path**, **shortest path**, **shortest-widest** (among widest, least delay), **widest-shortest** (among shortest, max bottleneck), delay-constrained least-cost (distributed, with roll-back on loops). Delay/jitter/buffer bounds can be turned into bandwidth bounds when sources are token-bucket shaped and nodes run WFQ-like schedulers."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Routing strategies (source, distributed, hierarchical) and the practical issues of QoS routing, including multicast.",
+          "solution": "- **Source routing**: every source keeps the full global state and computes the path locally, then signals it along the path (or puts it in the header). Centralized: no loops/deadlocks, but large overhead to keep the state updated, imprecise state, heavy computation.\n- **Distributed**: hop-by-hop computation with partial state; more scalable, parallel search, but loops from inconsistent state and high communication overhead.\n- **Hierarchical**: nodes grouped into clusters recursively; detailed state inside the cluster, **aggregated** state of others (needed to scale, but adds imprecision); often combined with source routing.\n- **Issues**: state changes dynamically and is often **outdated** → performance degrades; complex or dynamic metrics cost signalling, frequent updates and re-runs; hop-by-hop choices may be sub-optimal; QoS traffic may hurt best-effort traffic. At high load, **min-hop** routing gives the best throughput.\n- **Multicast**: constraints on the whole tree; least-cost (Steiner) tree is NP-hard (polynomial — minimum spanning tree — only if all nodes are destinations); dynamic joins/leaves (add via min-cost path, periodic re-optimization); heterogeneous receivers (layered coding); ACK explosion for reliable multicast."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 4, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q4",
+      "status": "draft",
+      "topics": [
+        "internet-qos"
+      ],
+      "points": 8,
+      "text": "**QoS architectures in the Internet: IntServ and DiffServ.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Describe IntServ: idea, signalling, traffic and QoS description, services.",
+          "solution": "- **Per-flow** QoS, derived from telephone/VC networks: each application flow asks for a reservation, is policed, and nodes reserve resources; the flow can be accepted or rejected (CAC).\n- **RSVP**: signalling protocol carried hop by hop over IP; supports unicast and multicast and heterogeneous receivers. **Receiver-driven** (PATH from sender, RESV from receivers, merged towards the source). **Soft state**: reservations expire unless refreshed periodically, so route changes are handled natively (new PATH/RESV follow the new route), but the guarantee holds only while routes are stable. RSVP does not specify routing, CAC or how QoS is enforced.\n- **T-spec**: token bucket (r, b), peak rate p, max/min packet size M, m: traffic ≤ $M + \\min(pT,\\, rT + b - M)$. **R-spec**: reserved rate R and slack S.\n- **Guaranteed Quality** (RFC 2212, hard real time): absolute per-node delay bound, zero loss for conformant packets, worst-case CAC; non-conformant packets become best effort. **Controlled Load** (RFC 2211, soft real time): only T-spec, \"as if the network were unloaded\", statistical guarantees, measurement-based CAC; implemented e.g. with per-class WFQ + per-flow policing."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Describe DiffServ: edge and core functions, DSCP, PHBs, traffic conditioning.",
+          "solution": "- **Class-based**: only aggregates are handled → scalability; complexity at the **edge**, simple fast **core**.\n- **Edge/border routers**: classification and **marking** of the **DSCP** (6 bits of the old ToS byte; 2 bits for ECN), and **traffic conditioning** per SLA: **meter** (token bucket) + **marker** / **shaper** (delay) / **dropper**. Border routers do the same for inter-domain traffic and may re-map DSCPs.\n- **Core**: per-hop behaviour (**PHB**) chosen only from the DSCP; complexity scales with the number of classes, not flows.\n- PHBs: **Default** (best effort, 000000); **Class Selector** (xxx000, compatible with IP precedence); **EF** (Expedited Forwarding, 101110): service rate ≥ a configured rate independent of other classes → \"virtual leased line\", premium; implemented with priority queueing + token-bucket rate limiting/policing at the edge; **AF** (Assured Forwarding): 4 classes × 3 drop precedences (AFxy, 12 DSCPs), buffer and rate per class (e.g. Olympic gold/silver/bronze), WRED for drop precedence, WFQ with minimum rate per class.\n- Markers: **srTCM** (CIR, CBS, EBS: green within CBS, yellow within CBS+EBS, red beyond) and **trTCM** (PIR, PBS, CIR, CBS: red above PIR, yellow above CIR); color-blind or color-aware."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Compare IntServ and DiffServ. Where does MPLS fit?",
+          "solution": "- **IntServ**: per-flow guarantees (also hard delay bounds), but per-flow state, signalling and scheduling in every router → does not scale to the core; far from the original Internet philosophy.\n- **DiffServ**: scalable, no per-flow signalling, fits the ISP problem (ingress traffic known, destinations unknown), but only **per-class** and mostly qualitative/statistical guarantees; QoS end-to-end depends on provisioning and SLAs among domains.\n- Often combined: IntServ/RSVP at the edge, DiffServ in the core.\n- **MPLS**: connection-oriented label switching in the Internet: the ingress LER classifies packets into a **FEC** and pushes a label; LSRs swap labels along pre-computed **LSPs**; the egress pops it. Faster lookup, routing decided once per flow, **traffic engineering** (move traffic off congested shortest paths, CR-LDP/RSVP-TE), support for IntServ (per-LSP reservation) and DiffServ (EXP bits → class), VPNs, tunnelling with label stacks."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 4, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "cndc",
+  "name": "Computer Network Design and Control",
+  "short": "CNDC",
+  "info": "From the course website (TNG group, academic year 2026/2027, Prof. A. Bianco). Slides, lab guides and the hints for the exam are on the [course page](https://www.telematica.polito.it/course/computer-network-design-and-control/).\n\n### Exam\n- **Oral exam only**: a colloquium, usually in the professor's office.\n- There is **no exam on the official dates** unless you ask for it: they are only indicative. To book, **e-mail the professor at least one week before**, proposing a few dates and times and giving a phone number for last-minute problems.\n- **The exam starts with a question on the labs.** Bring your **lab notes with the answers** you wrote during the labs: it is mandatory.\n- Prerequisite test (Ethernet and IP, based on the *Networking Essentials* MOOC), taken in a lab: if passed, **up to 2 bonus points**.\n\n### How to answer\nThe professor's hints: for any algorithm, say\n- what type of algorithm it is and its **goals**;\n- **how it works**: input and output;\n- how it **compares** with the alternatives;\n- its **properties**, **pros and cons**, **implementation issues**.\n\nExample questions from his (non-exhaustive) list: circuit vs packet switching (datagram and virtual circuit); SDN network configuration (header and address management in switches); leaky and token bucket; Weighted Fair Queueing; Deficit Round Robin; Random Early Detection; max-min fairness; congestion control techniques in switches; forwarding in an IP router, an Ethernet switch and an SDN switch; types of CAC; QoS routing vs traditional routing.\n\nSlides marked with \\* in the title are the important ones.\n\n### Labs\nThree 3-hour labs in LED2 (CrownLabs Linux VM), no report needed:\n- **Lab 1**: SDN with Mininet and Open vSwitch, flow rules installed by hand (port-, IP- and protocol-based forwarding, multipath, rerouting without losses).\n- **Lab 2**: schedulers (FIFO, RR, WRR, strict priority) with two flows and five flows, under- and overload, compared with the max-min fair allocation.\n- **Lab 3**: schedulers (RR, DRR, WRR, Virtual Clock, WFQ) in the ns.py simulator, in a Jupyter notebook.\n\n### Syllabus\nReview (switching techniques, SDH/WDM, Frame Relay, ATM, Ethernet, TCP/IP); voice, video and audio coding; SDN and OpenFlow; QoS and traffic characterization; policing and shaping; fairness and congestion control; CAC and QoS routing; router/switch architectures; scheduling and buffer management; QoS in ATM, in the Internet (IntServ, DiffServ, MPLS) and in Ethernet; TCP congestion control; RTP/RTCP; network management (SNMP), capacity planning, fault management; data distribution in CDNs, data centers and P2P.\n\n### On this site\n- **5 AI-generated oral simulations**: a lab question (6 points) and three theory questions (8 points each), written as you would answer in the oral. The oral has no published point scale: the **/30 is only for self-assessment**.\n- **4 exercise sets** with numeric questions graded automatically (token bucket, GCRA, Frame Relay, WRR, DRR, GPS/WFQ, max-min, ERICA, CAC, RED, srTCM/trTCM, IntServ slack): the professor often asks you to run an algorithm on a small example.\n- The **generated exam** draws one lab question, two algorithm questions and one architecture question. There are no official CNDC exams here: tick *Also use exercises from AI-generated practice tests*.\n- Not covered yet: router/switch architectures, TCP congestion control, QoS in Ethernet, capacity planning, fault management and the applications taxonomy (these slides were not downloadable from the course page), and voice/video/audio coding, RTP/RTCP, CDN and P2P.",
+  "duration_min": 40,
+  "total_points": 30,
+  "topics": [
+    {
+      "id": "lab",
+      "label": "Labs: Mininet, OpenFlow rules & scheduler experiments"
+    },
+    {
+      "id": "switching",
+      "label": "Switching techniques & network devices"
+    },
+    {
+      "id": "sdn",
+      "label": "Software Defined Networking & OpenFlow"
+    },
+    {
+      "id": "policing",
+      "label": "Policing & shaping (token bucket, GCRA, markers)"
+    },
+    {
+      "id": "congestion",
+      "label": "Congestion control & max-min fairness"
+    },
+    {
+      "id": "cac-routing",
+      "label": "CAC & QoS routing"
+    },
+    {
+      "id": "scheduling",
+      "label": "Scheduling algorithms"
+    },
+    {
+      "id": "buffer-management",
+      "label": "Buffer management & RED"
+    },
+    {
+      "id": "internet-qos",
+      "label": "IntServ, DiffServ & MPLS"
+    },
+    {
+      "id": "management",
+      "label": "Network management & SNMP"
+    }
+  ],
+  "generated_structure": [
+    {
+      "id": "lab",
+      "label": "Lab question",
+      "count": 1,
+      "topics": [
+        "lab"
+      ]
+    },
+    {
+      "id": "algorithms",
+      "label": "QoS algorithms",
+      "count": 2,
+      "topics": [
+        "policing",
+        "congestion",
+        "cac-routing",
+        "scheduling",
+        "buffer-management"
+      ]
+    },
+    {
+      "id": "architectures",
+      "label": "Architectures & protocols",
+      "count": 1,
+      "topics": [
+        "switching",
+        "sdn",
+        "internet-qos",
+        "management"
+      ]
+    }
+  ],
+  "tests": [
+    "oral-sim-1",
+    "oral-sim-2",
+    "oral-sim-3",
+    "oral-sim-4",
+    "oral-sim-5",
+    "topic-policing",
+    "topic-scheduling",
+    "topic-fairness-cac",
+    "topic-internet-qos"
+  ]
+}

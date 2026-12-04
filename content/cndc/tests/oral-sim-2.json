@@ -1,0 +1,191 @@
+{
+  "id": "oral-sim-2",
+  "kind": "practice",
+  "title": "CNDC oral simulation 2",
+  "duration_min": 40,
+  "total_points": 30,
+  "exercises": [
+    {
+      "id": "q1",
+      "status": "draft",
+      "topics": [
+        "lab",
+        "scheduling"
+      ],
+      "points": 6,
+      "text": "**Lab 2: schedulers with two flows.**\n\nHosts h1 and h2 send UDP traffic (iperf3) to h3 and h4 through switches s1 and s2. Host links run at 2 Mb/s; the s1–s2 link is the **bottleneck at 1 Mb/s (1000 kb/s)**, and the scheduler runs on the s1 output towards s2. Compute the *expected* throughput (ideal fluid model, ignore header overhead).\n\n*The oral starts with a question on the lab: answer from your lab notes, as you would explain them to the professor.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "**FIFO**, input loads h1 = 400 kb/s, h2 = 1200 kb/s. Expected throughput of each flow (kb/s)?",
+          "numeric": [
+            {
+              "label": "h1",
+              "value": 250,
+              "unit": "kb/s"
+            },
+            {
+              "label": "h2",
+              "value": 750,
+              "unit": "kb/s"
+            }
+          ],
+          "solution": "Total load 1600 kb/s > 1000 kb/s: the bottleneck is overloaded. A FIFO queue with drop-tail does not distinguish flows: in the fluid approximation each flow loses the same fraction of its packets, so throughput is **proportional to the offered load**:\n\n$$x_1 = 1000\\cdot\\frac{400}{1600} = 250, \\qquad x_2 = 1000\\cdot\\frac{1200}{1600} = 750 \\text{ kb/s}$$\n\nLoss probability ≈ $1 - 1000/1600 = 37.5\\%$ for both flows. The aggressive flow gets more: FIFO is unfair."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "**WRR** with weights 4 (h1) : 1 (h2), input loads h1 = 1000 kb/s, h2 = 800 kb/s. Expected throughput?",
+          "numeric": [
+            {
+              "label": "h1",
+              "value": 800,
+              "unit": "kb/s"
+            },
+            {
+              "label": "h2",
+              "value": 200,
+              "unit": "kb/s"
+            }
+          ],
+          "solution": "Guaranteed shares: $h_1$: $1000\\cdot 4/5 = 800$ kb/s, $h_2$: $1000\\cdot 1/5 = 200$ kb/s. Both flows ask for more than their share (1000 > 800 and 800 > 200), so there is no unused capacity to redistribute: **800 and 200 kb/s**. (If a flow asked for less than its share, the WRR — work-conserving — would give the leftover to the other flow.)"
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "**Strict priority** (h1 high priority), input loads h1 = 1000 kb/s, h2 = 800 kb/s. Expected throughput?",
+          "numeric": [
+            {
+              "label": "h1",
+              "value": 1000,
+              "unit": "kb/s"
+            },
+            {
+              "label": "h2",
+              "value": 0,
+              "unit": "kb/s",
+              "abs_tol": 10
+            }
+          ],
+          "solution": "The high-priority queue is always served first: h1 alone saturates the 1000 kb/s bottleneck, so h1 gets **1000 kb/s** and h2 gets (almost) **0**: **starvation** of the low-priority flow. In the measurement h2 may still get a few kb/s because of packetization and short idle periods of h1's source."
+        },
+        {
+          "label": "D",
+          "type": "open",
+          "text": "What is the max-min fair allocation for loads h1 = 400, h2 = 1200 kb/s? Which scheduler gives it in general when the bottleneck is overloaded, and is there any difference among schedulers in underload?",
+          "solution": "- **Max-min**: equal share 500 each, but h1 needs only 400 → h1 = **400**, the remaining 600 go to h2 → h2 = **600 kb/s**.\n- **RR** gives the max-min allocation whenever the bottleneck is overloaded (equal share, unused share of a light flow redistributed, packets of equal size). FIFO does not (here 250/750). WRR and SP reach it only by coincidence, when the favoured flow asks for less than its share (here h1 = 400 < 800, so WRR and SP also give 400/600; with h1 = 1000 they would not).\n- **Underload** (total < 1000 kb/s): no difference, every flow gets its offered load: all these schedulers are work-conserving and queues stay almost empty, so the scheduler choice matters only under overload."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 2, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai",
+      "admin_notes": "Expected values are ideal fluid values (no header overhead, no packetization). Measured iperf3 rates in the lab are a few percent lower; FIFO split assumes losses proportional to offered load."
+    },
+    {
+      "id": "q2",
+      "status": "draft",
+      "topics": [
+        "scheduling"
+      ],
+      "points": 8,
+      "text": "**Deficit Round Robin (DRR).**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "What problem does DRR solve? What type of scheduler is it?",
+          "solution": "- **Best-effort**, work-conserving scheduler that approximates **Processor Sharing** (equal service to all active flows, close to max-min fairness) with **per-flow queues** → flow isolation.\n- Plain **Round Robin** serves one packet per queue per round: it is fair in *packets*, not in *bits*. With variable packet sizes a flow with 1500-byte packets gets much more bandwidth than a flow with 64-byte packets. Accounting for packet size exactly (like WFQ) is complex.\n- DRR keeps the simplicity of RR (O(1) per packet) and is fair in bits over a round."
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "How does it work? Write the pseudo-code and run a short example.",
+          "solution": "One FIFO queue and one **deficit counter** $D[i]$ per flow; a **quantum** $Q$ (bytes).\n\n```\nfor each round, for i in active queues:\n    D[i] = D[i] + Q\n    while queue[i] not empty and size(head of queue[i]) <= D[i]:\n        transmit head packet; D[i] = D[i] - size\n    if queue[i] empty: D[i] = 0\n```\n\n- A queue that could not send because its head packet was too large keeps the credit (the **deficit**) and is compensated in the next round.\n- Reset to 0 when the queue empties: an idle flow cannot accumulate credit.\n- An **active list** holds only non-empty queues, so empty queues are not visited.\n\nExample, $Q = 500$ B. A: 200, 700, 300; B: 400, 400; C: 1200.\n- Round 1: A sends 200 ($D_A$=300, 700 waits); B sends 400 ($D_B$=100); C: 1200 > 500 waits ($D_C$=500).\n- Round 2: A: $D_A$=800, sends 700 → 100; B: 600, sends 400 → empty → 0; C: 1000 < 1200 waits.\n- Round 3: A: 600, sends 300 → 0; C: 1500, sends 1200 → 0.\nOrder: A200, B400, A700, B400, A300, C1200."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Properties, choice of the quantum, comparison with RR, WRR and WFQ.",
+          "solution": "- **Fair only on a time scale longer than a round** (round time depends on number of flows and packet sizes); in the short term some flows get more. Small packets or high link speed shorten the round.\n- **Quantum**: too small → a queue must be visited many times before it can send a large packet (wasted work; with $Q \\ge L_{max}$ every visit sends at least one packet, O(1) per packet); too large → short-term unfairness (a flow sends a big batch at once).\n- **Weighted DRR** (quantum proportional to weight) approximates GPS like WRR but works with variable packet sizes.\n- vs RR: fair in bits instead of packets. vs WRR: handles variable sizes without knowing the average packet size. vs WFQ: much simpler (no virtual time, no sorting), but weaker delay guarantees and only long-term fairness."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 2, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q3",
+      "status": "draft",
+      "topics": [
+        "congestion"
+      ],
+      "points": 8,
+      "text": "**Max-min fairness.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Define a max-min fair allocation and state its key property. Why is maximizing network utilization not enough?",
+          "solution": "- **Definition**: an allocation is max-min fair if it **maximizes the rate of the flows receiving the minimum allocation** (then, recursively, of the next smallest, …).\n- **Property**: to increase the rate of any flow you must decrease the rate of another flow that already has a **smaller or equal** rate. No flow can gain at the expense of a richer one.\n- Congestion control has two often conflicting goals: **maximum utilization** and **fairness**. Slides example: links A = 10, B = 45, C = 10 Mb/s, flows 1 and 2 on A and C, flow 3 on B. Max utilization: flow 1 = 10, flow 2 = 0, flow 3 = 45 (55 Mb/s carried, flow 2 starves). Max-min: 5, 5, 40 Mb/s.\n- It cannot be computed locally: a **global network view** is needed."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Water-filling example: link L1 = 10 Mb/s carries F1 and F2; link L2 = 8 Mb/s carries F2, F3 and F4. Compute the max-min fair rates of F1 and F2 (Mb/s).",
+          "numeric": [
+            {
+              "label": "F1",
+              "value": 7.333333333333333,
+              "unit": "Mb/s"
+            },
+            {
+              "label": "F2",
+              "value": 2.6666666666666665,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "**Water filling**: start from 0, raise all unsatisfied flows by the same amount until a link saturates; freeze the flows crossing it; repeat.\n\n- Fair shares: L1: 10/2 = 5; L2: 8/3 ≈ 2.67 → **L2 saturates first** at 8/3: F2 = F3 = F4 = 8/3 ≈ 2.67 Mb/s (frozen).\n- Only F1 is left, on L1: it takes what remains: 10 − 8/3 = 22/3 ≈ **7.33 Mb/s**.\n\nCheck: L1: 7.33 + 2.67 = 10 ✓; L2: 3 × 2.67 = 8 ✓."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How can a network obtain (or approximate) a max-min allocation in practice?",
+          "solution": "- **Centralized water filling**: needs topology, capacities, flows and routes; must be **re-run at every topology or flow change** — fine for a controller (e.g. SDN, traffic engineering), not for packet time scales.\n- **Schedulers**: a network of **Processor Sharing / RR / DRR** nodes with per-flow queues gives rates close to max-min (exactly max-min downstream of each flow's bottleneck) **without any congestion control**, provided dropping is fair too. FIFO does not (aggressive flows win).\n- **Explicit-rate congestion control**: ATM ABR with ERICA computes a fair share $B_{FS} = B_{ABR}/N_{ABR}$ per link and writes the minimum along the path in backward RM cells, $\\max\\{B_{FS}, B_{VC_i}\\}$ targets a max-min allocation.\n- Binary feedback (FECN/BECN, TCP) is not max-min: more active flows receive more signals, flows with short RTT react faster and get more."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 2, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "q4",
+      "status": "draft",
+      "topics": [
+        "sdn",
+        "switching"
+      ],
+      "points": 8,
+      "text": "**Forwarding behaviour of an IP router, an Ethernet switch and an SDN switch.**\n\n*Answer as in the oral: what type of algorithm it is, its goals, how it works (input, output), how it compares with the alternatives, its properties, pros and cons, implementation issues.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "open",
+          "text": "Compare the three devices: switching type, address used for forwarding, how the tables are built, what happens when the address is not found.",
+          "solution": "| | Ethernet (L2) switch | IP (L3) router | SDN switch |\n|---|---|---|---|\n| Switching | packet, datagram | packet, datagram | flow-based (match–action) |\n| Forwarding key | destination **MAC** | destination **IP** (longest prefix match) | any set of header fields (port, MAC, VLAN, EtherType, IP, protocol, TCP/UDP ports) with masks |\n| How the table is built | locally, **backward learning** on source MAC | distributed routing (link state, distance vector, policy-based BGP) → routing table → forwarding table | installed by the **controller** (flow_mod) or pre-installed |\n| Not found | **flood** on all ports except the input one | **default route**, or drop (+ ICMP) | **table miss**: send to controller (*packet_in*) or drop |\n| Table content | MAC → output port (with timer) | prefix/mask → next hop, output port | rule, priority, actions, counters |\n\n(A VC switch — Frame Relay, ATM, MPLS — looks up (input port, input label) → (output port, output label) and drops unknown labels.)"
+        },
+        {
+          "label": "B",
+          "type": "open",
+          "text": "Describe the Ethernet switch procedure in detail (learning and forwarding). Why is the spanning tree needed?",
+          "solution": "- **Backward learning**: when a frame from MAC_S arrives on PORT_X, store (MAC_S, PORT_X) with a timer; the timer adapts to topology changes and keeps the table small.\n- **Forwarding** of a correct frame with unicast destination MAC_D received on PORT_X (wrong frames dropped):\n  - MAC_D found on PORT_X → drop (destination on the same segment);\n  - found on PORT_Y → forward on PORT_Y;\n  - not found → flood on all ports except PORT_X.\n  - Broadcast/multicast → all ports except PORT_X (within the VLAN).\n- Flooding and learning only work on a **loop-free** topology: with a loop, broadcast frames circulate forever and tables oscillate. The **spanning tree** protocol builds a logical tree by disabling ports."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How does an SDN switch emulate a router, a switch, a firewall or a NAT? What does a controller do when a new flow arrives (reactive mode)?",
+          "solution": "- Flow entry = **rule** (header fields + masks) + **priority** (to disambiguate overlapping rules) + **actions** (forward to port(s), flood, drop, modify fields, send to controller, normal pipeline) + **counters** (packets, bytes).\n  - Router: match longest destination IP prefix → forward (and rewrite MACs, decrement TTL).\n  - L2 switch: match destination MAC → forward or flood.\n  - Firewall: match IP addresses and TCP/UDP ports → permit/drop.\n  - NAT: match IP + port → rewrite address and port.\n  One generic device \"unifies the boxes\".\n- **Reactive mode**: the first packet of a flow causes a table miss → **packet_in** (header or whole packet, or buffer id) to the controller → the controller application decides (routing, access control, load balancing) → **flow_mod** to install the rule in the switches on the path, **packet_out** to send the pending packet. Next packets are forwarded at line rate. Cost: setup delay for every new flow, controller load and control traffic."
+        }
+      ],
+      "source": "AI-generated CNDC oral simulation 2, written from the course slides and lab guides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    }
+  ]
+}

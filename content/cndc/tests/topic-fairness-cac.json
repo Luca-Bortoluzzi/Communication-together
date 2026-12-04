@@ -1,0 +1,257 @@
+{
+  "id": "topic-fairness-cac",
+  "kind": "practice",
+  "title": "CNDC exercises: max-min fairness, congestion control and CAC",
+  "focus": [
+    "congestion",
+    "cac-routing"
+  ],
+  "duration_min": 45,
+  "total_points": 32,
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "congestion"
+      ],
+      "points": 8,
+      "text": "**Max-min fairness by water filling.** Links: L1 = 10 Mb/s, L2 = 8 Mb/s, L3 = 12 Mb/s. Flows and routes: F1: L1; F2: L1, L2; F3: L2, L3; F4: L3; F5: L1, L3; F6: L2.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "choice",
+          "text": "Which link saturates first?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "L1"
+            },
+            {
+              "id": "b",
+              "text": "L2"
+            },
+            {
+              "id": "c",
+              "text": "L3"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Equal shares: L1: 10/3 = 3.33 (F1, F2, F5); L2: 8/3 = **2.67** (F2, F3, F6); L3: 12/3 = 4 (F3, F4, F5). L2 has the smallest fair share: it saturates first, freezing F2, F3, F6 at 8/3."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Max-min fair rates of F1, F2 and F4 (Mb/s).",
+          "numeric": [
+            {
+              "label": "F1",
+              "value": 3.6666666666666665,
+              "unit": "Mb/s"
+            },
+            {
+              "label": "F2",
+              "value": 2.6666666666666665,
+              "unit": "Mb/s"
+            },
+            {
+              "label": "F4",
+              "value": 5.666666666666667,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "1. All flows grow to 8/3 ≈ 2.67: L2 saturated → **F2 = F3 = F6 = 8/3**.\n2. Remaining: L1 has $10 - 8/3 = 22/3$ for F1, F5 → share 11/3 ≈ 3.67; L3 has $12 - 8/3 = 28/3$ for F4, F5 → 14/3 ≈ 4.67. L1 saturates: **F1 = F5 = 11/3**.\n3. F4 alone on L3: $12 - 8/3 - 11/3 = 17/3 ≈$ **5.67**.\n\nCheck: L1 = 11/3 + 8/3 + 11/3 = 10 ✓, L2 = 8 ✓, L3 = 8/3 + 17/3 + 11/3 = 12 ✓."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Verify the max-min property on F4 and explain why a network of RR schedulers would reach (approximately) the same rates.",
+          "solution": "- L3 is saturated, so F4 (5.67) could grow only by taking rate from F3 (2.67) or F5 (3.67), which both have a **smaller** rate. Max-min forbids exactly this (increasing a flow by decreasing a flow with a smaller or equal rate), so the allocation is max-min. Each flow has a **bottleneck link** (saturated, where it has the largest rate): F2, F3, F6 → L2; F1, F5 → L1; F4 → L3.\n- With per-flow queues and RR/PS in every node, each link gives equal shares and redistributes what light flows do not use: rates converge to max-min (exactly downstream of each flow's bottleneck), without congestion control, provided drops are fair. FIFO would favour the flows that send more."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "congestion"
+      ],
+      "points": 8,
+      "text": "**Rate-based congestion control.**\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "A Frame Relay source with CIR = 64 kb/s uses FECN (rate-based). It starts at CIR; in the next three measuring intervals more than 50% of the frames have FECN = 1, then in two intervals less than 50%. Rate after the three decreases and after the two increases (kb/s)?",
+          "numeric": [
+            {
+              "label": "after 3 decreases",
+              "value": 42.875,
+              "unit": "kb/s"
+            },
+            {
+              "label": "after 2 increases",
+              "value": 48.40185546875,
+              "unit": "kb/s"
+            }
+          ],
+          "solution": "Decrease $R \\leftarrow 0.875R$: $64\\cdot0.875^3 = $ **42.875 kb/s**. Increase $R \\leftarrow 1.0625R$: $42.875\\cdot1.0625^2 \\approx$ **48.40 kb/s**. Slow, multiplicative steps, one per measuring interval (≈ 2 RTT)."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "With BECN instead, the source at 64 kb/s receives one frame with BECN = 1. New rate (kb/s)?",
+          "numeric": [
+            {
+              "label": "rate",
+              "value": 8,
+              "unit": "kb/s"
+            }
+          ],
+          "solution": "BECN reacts immediately to a single frame: $R_N = R_O/8 = $ **8 kb/s** (then it increases again on frames with BECN = 0). Faster and more drastic than FECN."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "ATM ABR with ERICA: link $C = 150$ Mb/s, target $R_T = 0.95\\,C$, background (CBR/VBR) load $L_B = 60$ Mb/s, three active ABR connections with current loads 20, 10 and 30 Mb/s. Compute the explicit rate $B_{FS,i}$ for connections 1 and 3 (Mb/s).",
+          "numeric": [
+            {
+              "label": "conn 1",
+              "value": 27.5,
+              "unit": "Mb/s"
+            },
+            {
+              "label": "conn 3",
+              "value": 41.25,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "- $B_{ABR} = R_T - L_B = 142.5 - 60 = 82.5$ Mb/s; fair share $B_{FS} = 82.5/3 = 27.5$.\n- $L_{ABR} = 60$; $B_{VC_i} = B_{ABR}\\,L_{ABR_i}/L_{ABR}$ = 27.5, 13.75, 41.25.\n- $B_{FS,i} = \\max\\{B_{FS}, B_{VC_i}\\}$ = **27.5**, 27.5, **41.25** Mb/s.\n\nThe node writes $B_{FS,i}$ in the ER field of the backward RM cell only if smaller than the value already there; the source adapts to the minimum along the path. The max lets under-loaded connections rise to the fair share and keeps the link busy, targeting max-min fairness."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "cac-routing"
+      ],
+      "points": 8,
+      "text": "**Peak, average and statistical CAC.** An output link of 150 Mb/s receives VBR calls with peak rate 6 Mb/s and average rate 1.5 Mb/s.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Peak-rate CAC: maximum number of calls and average link utilization.",
+          "numeric": [
+            {
+              "label": "calls",
+              "value": 25
+            },
+            {
+              "label": "utilization",
+              "value": 0.25,
+              "accept": [
+                25
+              ]
+            }
+          ],
+          "solution": "$\\lfloor 150/6 \\rfloor = $ **25** calls; average carried load $25\\cdot1.5 = 37.5$ Mb/s → utilization **25%** ($= B_M/B_P$). Safe (no loss) but wasteful."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Average-rate CAC: maximum number of calls and worst-case offered load (Mb/s).",
+          "numeric": [
+            {
+              "label": "calls",
+              "value": 100
+            },
+            {
+              "label": "worst case",
+              "value": 600,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "$150/1.5 = $ **100** calls; if all are at peak simultaneously: $100\\cdot6 = $ **600 Mb/s**, 4× the link → losses and delays out of control unless buffers are huge. Utilization close to 100%."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "Statistical view: 20 independent on-off sources, each sending at rate 1 when ON, ON with probability 0.2. Probability that more than 10 sources are active at once (overload of a link of capacity 10)?",
+          "numeric": [
+            {
+              "label": "P(N>10)",
+              "value": 0.0005634136976601914,
+              "abs_tol": 1e-05
+            }
+          ],
+          "solution": "$N \\sim \\text{Binomial}(20, 0.2)$:\n\n$$P(N > 10) = \\sum_{n=11}^{20}\\binom{20}{n}0.2^n\\,0.8^{20-n} \\approx 5.6\\cdot10^{-4}$$\n\n(computed numerically). Capacity 10 is the smallest giving an overflow probability below $10^{-3}$: half the peak allocation (20). Accepting a small, controlled overflow probability gives a large saving — the idea behind equivalent bandwidth ($B_M \\le B_{eq} \\le B_P$)."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "cac-routing",
+        "congestion"
+      ],
+      "points": 8,
+      "text": "**Burst-level characterization and equivalent bandwidth.** An on-off source transmits at $B_P = 2$ Mb/s during ON periods of mean 0.4 s and is silent during OFF periods of mean 1.6 s.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Activity coefficient $\\alpha$, average rate $B_M$ (Mb/s) and burstiness $\\beta = B_P/B_M$.",
+          "numeric": [
+            {
+              "label": "alpha",
+              "value": 0.2
+            },
+            {
+              "label": "B_M",
+              "value": 0.4,
+              "unit": "Mb/s"
+            },
+            {
+              "label": "beta",
+              "value": 5
+            }
+          ],
+          "solution": "$\\alpha = \\dfrac{0.4}{0.4 + 1.6} = 0.2$; $B_M = \\alpha B_P = 0.4$ Mb/s; $\\beta = B_P/B_M = 5$."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Standard deviation of the bit rate (Mb/s).",
+          "numeric": [
+            {
+              "label": "sigma",
+              "value": 0.8,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "$\\sigma_B^2 = B_M(B_P - B_M) = 0.4\\cdot1.6 = 0.64$ (Mb/s)² → $\\sigma_B = $ **0.8 Mb/s**. The rate is either 0 or 2: a Bernoulli variable scaled by $B_P$."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Where does the equivalent bandwidth of this source lie, and on what does it depend?",
+          "solution": "- $B_M = 0.4 \\le B_{eq} \\le B_P = 2$ Mb/s in most cases: $B_{eq}$ is the rate to allocate so that the call's QoS target (mainly loss probability) is met, given a traffic model, the buffer size and the other calls.\n- Closer to $B_P$ with long bursts (relative to the buffer), a small buffer, strict loss targets, few multiplexed calls; closer to $B_M$ with many small sources (statistical multiplexing) and large buffers. It can exceed $B_P$ only with very tight delay constraints, never fall below $B_M$.\n- Fluid example: buffer $B$ drained at rate $e$ → worst-case delay $B/e$; $B_{eq}$ is the smallest $e$ that keeps the loss probability below the target: it gives rate, loss and delay guarantees together. Hard to extend to a chain of links (multiplexing changes the traffic shape); per-class precomputation keeps on-line CAC simple."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    }
+  ]
+}

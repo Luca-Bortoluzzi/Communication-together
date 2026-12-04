@@ -1,0 +1,275 @@
+{
+  "id": "topic-internet-qos",
+  "kind": "practice",
+  "title": "CNDC exercises: RED, DiffServ markers and IntServ",
+  "focus": [
+    "buffer-management",
+    "internet-qos"
+  ],
+  "duration_min": 45,
+  "total_points": 32,
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "buffer-management"
+      ],
+      "points": 8,
+      "text": "**RED drop probability.** A RED queue uses $min_{th} = 20$, $max_{th} = 60$ packets and $p_{max} = 0.1$, with a linear drop probability between the thresholds.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Drop probability when the average queue is 15, 40 and 50 packets.",
+          "numeric": [
+            {
+              "label": "avg 15",
+              "value": 0,
+              "abs_tol": 0.001
+            },
+            {
+              "label": "avg 40",
+              "value": 0.05
+            },
+            {
+              "label": "avg 50",
+              "value": 0.075
+            }
+          ],
+          "solution": "$p = p_{max}\\,\\dfrac{avg - min_{th}}{max_{th} - min_{th}}$ between the thresholds, 0 below $min_{th}$:\n- 15 < 20 → **0**;\n- 40 → $0.1\\cdot20/40 = $ **0.05**;\n- 50 → $0.1\\cdot30/40 = $ **0.075**."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Average 90 packets: drop probability with standard RED and with gentle RED (linear from $p_{max}$ at $max_{th}$ to 1 at $2\\,max_{th}$).",
+          "numeric": [
+            {
+              "label": "RED",
+              "value": 1
+            },
+            {
+              "label": "gentle RED",
+              "value": 0.55
+            }
+          ],
+          "solution": "- Standard RED: $avg \\ge max_{th}$ → every packet dropped: **1**.\n- Gentle RED: $p = p_{max} + (1 - p_{max})\\dfrac{avg - max_{th}}{max_{th}} = 0.1 + 0.9\\cdot\\dfrac{30}{60} = $ **0.55**. The smooth curve avoids the jump to 1 that makes RED oscillate with many TCP flows."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "The average is updated with an EWMA of weight $w = 0.01$. Current average 30, instantaneous queue 80: new average?",
+          "numeric": [
+            {
+              "label": "avg",
+              "value": 30.5
+            }
+          ],
+          "solution": "$avg \\leftarrow (1-w)\\,avg + w\\,q = 0.99\\cdot30 + 0.01\\cdot80 = $ **30.5**. The low-pass filter reacts slowly to a burst (the queue at 80 barely moves the average), so short bursts are not punished while persistent congestion is."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai",
+      "admin_notes": "The slides show the RED curve only graphically and say \"low-pass numeric filter\"; the EWMA form avg ← (1−w)avg + w·q is the standard one from Floyd–Jacobson. Gentle RED's linear segment to 1 at 2·max_th is as drawn in the slides."
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "internet-qos",
+        "policing"
+      ],
+      "points": 8,
+      "text": "**srTCM (single rate three colour marker), colour-blind.** CIR = 1000 B/s, CBS = 3000 B, EBS = 2000 B. Both buckets are full at $t = 0$; tokens are added at CIR to bucket C, and to bucket E only when C is full. Packets (time s, size B): (0, 1500), (0, 1500), (0.5, 1500), (1.0, 1000), (1.0, 1500), (3.0, 2500).\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "How many packets are green, yellow and red?",
+          "numeric": [
+            {
+              "label": "green",
+              "value": 3
+            },
+            {
+              "label": "yellow",
+              "value": 1
+            },
+            {
+              "label": "red",
+              "value": 2
+            }
+          ],
+          "solution": "Rule: if $TB_C \\ge B$ → green ($TB_C -= B$); else if $TB_E \\ge B$ → yellow ($TB_E -= B$); else red.\n\n| t | size | $TB_C$ before | $TB_E$ before | colour | $TB_C$, $TB_E$ after |\n|---|---|---|---|---|---|\n| 0 | 1500 | 3000 | 2000 | G | 1500, 2000 |\n| 0 | 1500 | 1500 | 2000 | G | 0, 2000 |\n| 0.5 | 1500 | 500 | 2000 | Y | 500, 500 |\n| 1.0 | 1000 | 1000 | 500 | G | 0, 500 |\n| 1.0 | 1500 | 0 | 500 | R | 0, 500 |\n| 3.0 | 2500 | 2000 | 500 | R | 2000, 500 |\n\n**3 green, 1 yellow, 2 red.**"
+        },
+        {
+          "label": "B",
+          "type": "choice",
+          "text": "Why is the last packet (t = 3 s, 2500 B) red even though 2 s have passed?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Because it is larger than CBS"
+            },
+            {
+              "id": "b",
+              "text": "Because 2 s at CIR refill bucket C only to 2000 B, and bucket E (500 B) is not refilled while C is not full"
+            },
+            {
+              "id": "c",
+              "text": "Because a red packet at t = 1 s makes the marker drop all following packets"
+            },
+            {
+              "id": "d",
+              "text": "Because EBS is smaller than the packet"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "From t = 1 to t = 3 s, $1000\\cdot2 = 2000$ tokens go to C (from 0 to 2000; C is not yet full, so E stays at 500). 2500 B fit neither in C (2000) nor in E (500) → red. Size alone is not the reason: 2500 < CBS = 3000, it would be green with a full C bucket."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "How would a colour-aware marker and a trTCM differ, and what does the network do with the colours?",
+          "solution": "- **Colour-aware**: packets arrive already coloured (e.g. by the customer); a packet can only keep or worsen its colour: green requires $TB_C \\ge B$ *and* colour green; yellow requires $TB_E \\ge B$ and colour green or yellow; otherwise red.\n- **trTCM** (two rates: PIR/PBS, CIR/CBS): red if it exceeds the peak bucket P, yellow if it exceeds the committed bucket C, green otherwise — it polices the peak rate separately, while srTCM has one rate and two burst sizes.\n- Colours map to DSCPs / AF **drop precedences**: e.g. red dropped at the edge, yellow forwarded as best effort or with high drop precedence (WRED drops it first under congestion), green protected."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "internet-qos",
+        "policing"
+      ],
+      "points": 8,
+      "text": "**trTCM (two rate three colour marker), colour-blind.** PIR = 4000 B/s, PBS = 2500 B, CIR = 1000 B/s, CBS = 2000 B; both buckets full at $t = 0$. Packets (time s, size B): (0, 1000), (0, 1000), (0, 1000), (0.5, 1500), (1.0, 1000).\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "How many packets are green, yellow and red?",
+          "numeric": [
+            {
+              "label": "green",
+              "value": 3
+            },
+            {
+              "label": "yellow",
+              "value": 1
+            },
+            {
+              "label": "red",
+              "value": 1
+            }
+          ],
+          "solution": "Rule: if $TB_P < B$ → red; else if $TB_C < B$ → yellow ($TB_P -= B$); else green ($TB_P -= B$, $TB_C -= B$). Buckets refill at PIR and CIR up to PBS and CBS.\n\n| t | size | $TB_P$ | $TB_C$ | colour |\n|---|---|---|---|---|\n| 0 | 1000 | 2500 | 2000 | G → 1500, 1000 |\n| 0 | 1000 | 1500 | 1000 | G → 500, 0 |\n| 0 | 1000 | 500 | 0 | **R** (exceeds peak) |\n| 0.5 | 1500 | 2500 (capped) | 500 | **Y** → 1000, 500 |\n| 1.0 | 1000 | 2500 (capped) | 1000 | G → 1500, 0 |\n\n**3 green, 1 yellow, 1 red.**"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Value of the committed bucket $TB_C$ just before the packet at $t = 0.5$ s, and of the peak bucket after it (bytes).",
+          "numeric": [
+            {
+              "label": "TB_C before",
+              "value": 500,
+              "unit": "B"
+            },
+            {
+              "label": "TB_P after",
+              "value": 1000,
+              "unit": "B"
+            }
+          ],
+          "solution": "$TB_C$: 0 at t = 0, + $1000\\cdot0.5 = 500$ → **500** < 1500 → yellow. $TB_P$: 500 + $4000\\cdot0.5 = 2500$ (capped at PBS) → yellow consumes only P → **1000**."
+        },
+        {
+          "label": "C",
+          "type": "open",
+          "text": "Why does the third packet at t = 0 become red while the one at 0.5 s is only yellow?",
+          "solution": "At $t = 0$ three back-to-back packets (3000 B) exceed the **peak** burst PBS = 2500 B: the third does not fit in bucket P → red (out of the peak profile). At 0.5 s the P bucket has refilled at 4000 B/s (the flow is within the peak rate) but the C bucket, refilling only at 1000 B/s, has 500 B: within the peak, above the committed rate → yellow."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "internet-qos"
+      ],
+      "points": 8,
+      "text": "**IntServ Guaranteed Quality: rate, bucket and slack.** A flow with token bucket $r = 1.5$ Mb/s, $b = 300$ kbit requests guaranteed service; the R-spec leaving the sender has $R_{in} = 3$ Mb/s and slack $S = 0.5$ s. Each router allocates a rate $\\rho$ and a buffer $\\beta$ and updates $R_{out} = \\min(R_{in}, \\rho)$, $S_{out} = S_{in} - \\beta/\\rho$. A router accepts only if $\\rho \\ge r$, $\\beta \\ge b$ and $S_{out} \\ge 0$. Router 1: $\\rho = 2$ Mb/s, $\\beta = 400$ kbit; router 2: $\\rho = 2.5$ Mb/s, $\\beta = 500$ kbit; router 3: $\\rho = 1.5$ Mb/s, $\\beta = 300$ kbit.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Slack after router 1 and after router 2 (s).",
+          "numeric": [
+            {
+              "label": "S after R1",
+              "value": 0.3,
+              "unit": "s"
+            },
+            {
+              "label": "S after R2",
+              "value": 0.1,
+              "unit": "s"
+            }
+          ],
+          "solution": "$\\beta/\\rho$ is the maximum delay in the router (buffer drained at $\\rho$): R1: $400/2000 = 0.2$ s → $S = 0.5 - 0.2 = $ **0.3 s**. R2: $500/2500 = 0.2$ s → $S = $ **0.1 s**."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "$R_{out}$ after router 2 (Mb/s).",
+          "numeric": [
+            {
+              "label": "R_out",
+              "value": 2,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "$R_{out} = \\min(3, 2, 2.5) = $ **2 Mb/s**: the R-spec carries the smallest rate allocated so far."
+        },
+        {
+          "label": "C",
+          "type": "choice",
+          "text": "Is the reservation accepted?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes, all routers satisfy the rate and bucket bounds"
+            },
+            {
+              "id": "b",
+              "text": "No, router 2 fails the bucket bound"
+            },
+            {
+              "id": "c",
+              "text": "No, router 3 fails the delay bound (negative slack)"
+            },
+            {
+              "id": "d",
+              "text": "No, router 3 fails the rate bound"
+            }
+          ],
+          "correct": [
+            "c"
+          ],
+          "solution": "Router 3: $\\rho = 1.5 \\ge r$ ✓, $\\beta = 300 \\ge b$ ✓, but $S_{out} = 0.1 - 300/1500 = 0.1 - 0.2 = -0.1 < 0$ ✗: the end-to-end delay requirement would be violated → **rejected**. Upstream routers could have created more slack by reserving a higher rate (smaller $\\beta/\\rho$): this is the role of the slack — anticipation with respect to the required end-to-end delay that later routers can consume."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai",
+      "admin_notes": "The router update rule Sout = Sin − β/ρ and the acceptance conditions are taken literally from the slide \"GQ service: R-Spec\" (a simplified model of RFC 2212)."
+    }
+  ]
+}

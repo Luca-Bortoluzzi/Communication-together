@@ -9,7 +9,8 @@ solutions for open questions. No account: your attempts and results stay in your
 
 **Current exams:** ML4N (Machine Learning for Networking), SPMA (Signal Processing:
 Methods and Algorithms), IVPL (Image and Video Processing and Learning, notes only for now),
-CS (Communication Systems, exam information only for now).
+CS (Communication Systems, exam information only for now), CNDC (Computer Network Design
+and Control, oral-exam simulations and numeric exercise sets).
 
 ## For students
 Open the site, pick an exam, start a test. Answers are saved as you type (you can

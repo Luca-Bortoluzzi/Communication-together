@@ -1,0 +1,278 @@
+{
+  "id": "topic-scheduling",
+  "kind": "practice",
+  "title": "CNDC exercises: scheduling",
+  "focus": [
+    "scheduling"
+  ],
+  "duration_min": 45,
+  "total_points": 32,
+  "exercises": [
+    {
+      "id": "ex1",
+      "status": "draft",
+      "topics": [
+        "scheduling"
+      ],
+      "points": 8,
+      "text": "**Weighted Round Robin.** Five always-backlogged flows with equal packet size share a 9 Mb/s link with WRR weights 4, 2, 1, 1, 1.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Rate obtained by flow 1 and by flow 3 (Mb/s).",
+          "numeric": [
+            {
+              "label": "flow 1",
+              "value": 4,
+              "unit": "Mb/s"
+            },
+            {
+              "label": "flow 3",
+              "value": 1,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "Cycle = $4+2+1+1+1 = 9$ packets; flow $i$ gets $C\\,w_i/\\sum w = 9\\cdot w_i/9$: flow 1 **4 Mb/s**, flow 2 2 Mb/s, flows 3–5 **1 Mb/s** each."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "Flow 1 becomes idle. New rate of flow 2 and of flow 3 (Mb/s)?",
+          "numeric": [
+            {
+              "label": "flow 2",
+              "value": 3.6,
+              "unit": "Mb/s"
+            },
+            {
+              "label": "flow 3",
+              "value": 1.8,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "WRR is work-conserving: the cycle shrinks to $2+1+1+1 = 5$: flow 2 gets $9\\cdot2/5 = $ **3.6 Mb/s**, flows 3–5 $9/5 = $ **1.8 Mb/s** — as in GPS, the excess is redistributed in proportion to the weights."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "On a 155.52 Mb/s ATM link (53-byte cells), 200 flows have weight 1 and 100 flows have weight 5. How long is one WRR cycle (ms)?",
+          "numeric": [
+            {
+              "label": "cycle",
+              "value": 1.9084362139917694,
+              "unit": "ms"
+            }
+          ],
+          "solution": "Cell time $= 53\\cdot8/155.52\\,\\text{Mb/s} = 2.726\\ \\mu$s. Cycle $= 200\\cdot1 + 100\\cdot5 = 700$ cells → $700 \\cdot 2.726\\ \\mu\\text{s} \\approx$ **1.91 ms**. A weight-1 flow waits up to a whole cycle between two of its cells: with many flows or very different weights the service becomes bursty and delays grow (slides: 45 Mb/s, 5500-cell cycle = 51.8 ms)."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex2",
+      "status": "draft",
+      "topics": [
+        "scheduling"
+      ],
+      "points": 8,
+      "text": "**Deficit Round Robin.** Quantum $Q = 500$ bytes, queues visited in the order A, B, C. At $t = 0$ the queues hold (head first): A: 200, 700, 300 B; B: 400, 400 B; C: 1200 B. A packet is sent while its size is ≤ the deficit counter; a counter is reset to 0 when its queue empties.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Deficit counter of A at the end of round 1, and of C at the end of round 2 (bytes).",
+          "numeric": [
+            {
+              "label": "D_A after round 1",
+              "value": 300,
+              "unit": "B"
+            },
+            {
+              "label": "D_C after round 2",
+              "value": 1000,
+              "unit": "B"
+            }
+          ],
+          "solution": "- Round 1: A: $D=500$, sends 200 → 300; 700 > 300 waits. **$D_A = 300$**. B: 500, sends 400 → 100. C: 500 < 1200 → waits, $D_C = 500$.\n- Round 2: A: 800, sends 700 → 100. B: 600, sends 400 → empty → 0. C: 1000 < 1200 → waits, **$D_C = 1000$**.\n- Round 3: A: 600, sends 300 → empty → 0. C: 1500, sends 1200 → empty → 0."
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "In which round is C's packet transmitted?",
+          "numeric": [
+            {
+              "label": "round",
+              "value": 3
+            }
+          ],
+          "solution": "C needs $\\lceil 1200/500 \\rceil = 3$ quanta: it is sent in **round 3**. Its deficit grows 500 → 1000 → 1500 and it is compensated for the rounds in which its packet was too large."
+        },
+        {
+          "label": "C",
+          "type": "choice",
+          "text": "What is the transmission order?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "A200, B400, C1200, A700, B400, A300"
+            },
+            {
+              "id": "b",
+              "text": "A200, B400, A700, B400, A300, C1200"
+            },
+            {
+              "id": "c",
+              "text": "A200, A700, B400, B400, A300, C1200"
+            },
+            {
+              "id": "d",
+              "text": "A200, B400, A700, C1200, B400, A300"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "From the rounds above: A200, B400 (round 1), A700, B400 (round 2), A300, C1200 (round 3). Byte totals per flow after round 3: A 1200, B 800, C 1200 — DRR is fair in bytes over several rounds, unlike RR which would be fair in packets."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex3",
+      "status": "draft",
+      "topics": [
+        "scheduling"
+      ],
+      "points": 8,
+      "text": "**GPS and WFQ.** Three flows share a link of rate 1 (packet sizes are given in time units at full link rate). Weights: A 0.5, B 0.3, C 0.2. At $t = 0$ A has two packets of size 1, B one packet of size 1, C one packet of size 2; nothing else arrives.\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Finishing times of B's packet, of A's second packet and of C's packet in the fluid **GPS** system.",
+          "numeric": [
+            {
+              "label": "B1",
+              "value": 3.3333333333333335
+            },
+            {
+              "label": "A2",
+              "value": 3.8
+            },
+            {
+              "label": "C1",
+              "value": 5
+            }
+          ],
+          "solution": "All active: rates 0.5, 0.3, 0.2.\n- A1 ends at $t = 1/0.5 = 2$ (A stays active with A2).\n- B1 ends at $t = 1/0.3 = $ **3.33**. By then A has received $0.5\\cdot3.33 = 1.667$ (A2 has 0.333 left), C has 0.667.\n- From 3.33 only A and C: rates $0.5/0.7 = 5/7$ and $2/7$. A2 needs $0.333/(5/7) = 0.467$ → ends at **3.8**; C now has $0.667 + 0.467\\cdot2/7 = 0.8$.\n- C alone at rate 1: $1.2$ left → ends at **5**."
+        },
+        {
+          "label": "B",
+          "type": "choice",
+          "text": "In which order does **WFQ** transmit the packets?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "a",
+              "text": "A1, A2, B1, C1"
+            },
+            {
+              "id": "b",
+              "text": "A1, B1, A2, C1"
+            },
+            {
+              "id": "c",
+              "text": "B1, A1, A2, C1"
+            },
+            {
+              "id": "d",
+              "text": "A1, B1, C1, A2"
+            }
+          ],
+          "correct": [
+            "b"
+          ],
+          "solution": "Tags (all arrive at $V = 0$): $F = F_{prev} + L/\\phi$: A1 $= 2$, A2 $= 4$, B1 $= 1/0.3 = 3.33$, C1 $= 2/0.2 = 10$. Smallest tag first: **A1, B1, A2, C1** — the GPS completion order."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "When does A2 finish in WFQ? By how much at most can a WFQ packet finish later than in GPS here?",
+          "numeric": [
+            {
+              "label": "A2 finish",
+              "value": 3
+            },
+            {
+              "label": "max lateness",
+              "value": 2
+            }
+          ],
+          "solution": "WFQ sends A1 in [0,1], B1 in [1,2], **A2 in [2,3]**, C1 in [3,5]. A2 finishes at 3, *earlier* than in GPS (3.8): WFQ can serve packets too early (→ WF2Q). The bound: a packet finishes at most $L_{max}/C = $ **2** time units after its GPS time (here C1 ends at 5 in both)."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai"
+    },
+    {
+      "id": "ex4",
+      "status": "draft",
+      "topics": [
+        "scheduling"
+      ],
+      "points": 8,
+      "text": "**WFQ end-to-end delay bound.** A flow constrained by a token bucket with $B = 100$ kbit and rate $R = 1$ Mb/s (reserved at every node) crosses $n = 4$ WFQ schedulers, each with output rate $C_i = 100$ Mb/s; maximum packet size $P_{max} = 12$ kbit. Use the slide bound $D \\le \\dfrac{B + n P_{max}}{R} + \\sum_{i=1}^{n} \\dfrac{P_{max}}{C_i}$ (fixed delays excluded).\n\n*Numbers are worked out with the algorithms exactly as defined in the slides; in the oral you will be asked to explain them, often on a small example like this one.*",
+      "parts": [
+        {
+          "label": "A",
+          "type": "numeric",
+          "text": "Maximum queueing delay (ms).",
+          "numeric": [
+            {
+              "label": "D",
+              "value": 148.48,
+              "unit": "ms",
+              "accept": [
+                136.48
+              ]
+            }
+          ],
+          "solution": "$$\\frac{100 + 4\\cdot12}{1000}\\text{ s} + 4\\cdot\\frac{12}{100\\,000}\\text{ s} = 148\\text{ ms} + 0.48\\text{ ms} = 148.48\\text{ ms}$$\n\n(The original Parekh–Gallager bound has $(n-1)P_{max}$ instead of $nP_{max}$: 136.48 ms, also accepted.)"
+        },
+        {
+          "label": "B",
+          "type": "numeric",
+          "text": "In the ideal GPS network the bound is $B/R$. What is it (ms)?",
+          "numeric": [
+            {
+              "label": "D_GPS",
+              "value": 100,
+              "unit": "ms"
+            }
+          ],
+          "solution": "$B/R = 100\\,\\text{kbit} / 1\\,\\text{Mb/s} = $ **100 ms**: the burst drains at the reserved rate; packetization adds the $P_{max}$ terms in WFQ."
+        },
+        {
+          "label": "C",
+          "type": "numeric",
+          "text": "Which rate $R$ must be reserved so that the WFQ bound is at most 100 ms (Mb/s)?",
+          "numeric": [
+            {
+              "label": "R",
+              "value": 1.4871382636655945,
+              "unit": "Mb/s"
+            }
+          ],
+          "solution": "$$\\frac{148\\,\\text{kbit}}{R} + 0.48\\text{ ms} \\le 100\\text{ ms} \\;\\Rightarrow\\; R \\ge \\frac{148\\,\\text{kbit}}{99.52\\text{ ms}} \\approx 1.487\\text{ Mb/s}$$\n\n**Bandwidth–delay coupling**: to lower the delay of a flow you must reserve more rate than its average, wasting capacity for low-rate, delay-sensitive flows (one motivation for EDD-like schedulers)."
+        }
+      ],
+      "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
+      "solution_author": "ai",
+      "admin_notes": "C uses the slide form of the bound (n·Pmax); with (n−1)·Pmax the answer would be 136 kbit / 99.52 ms ≈ 1.367 Mb/s, not in accept."
+    }
+  ]
+}
