@@ -11,7 +11,7 @@
   "exercises": [
     {
       "id": "ex1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "buffer-management"
       ],
@@ -74,7 +74,7 @@
     },
     {
       "id": "ex2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "internet-qos",
         "policing"
@@ -142,7 +142,7 @@
     },
     {
       "id": "ex3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "internet-qos",
         "policing"
@@ -200,7 +200,7 @@
     },
     {
       "id": "ex4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "internet-qos"
       ],

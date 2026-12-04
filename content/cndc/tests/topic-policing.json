@@ -10,7 +10,7 @@
   "exercises": [
     {
       "id": "ex1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "policing"
       ],
@@ -77,7 +77,7 @@
     },
     {
       "id": "ex2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "policing"
       ],
@@ -139,7 +139,7 @@
     },
     {
       "id": "ex3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "policing"
       ],
@@ -208,7 +208,7 @@
     },
     {
       "id": "ex4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "policing"
       ],

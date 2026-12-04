@@ -7,7 +7,7 @@
   "exercises": [
     {
       "id": "q1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "lab",
         "sdn"
@@ -39,7 +39,7 @@
     },
     {
       "id": "q2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "buffer-management"
       ],
@@ -70,7 +70,7 @@
     },
     {
       "id": "q3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "cac-routing"
       ],
@@ -101,7 +101,7 @@
     },
     {
       "id": "q4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "sdn"
       ],

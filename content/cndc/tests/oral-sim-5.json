@@ -7,7 +7,7 @@
   "exercises": [
     {
       "id": "q1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "lab",
         "sdn"
@@ -39,7 +39,7 @@
     },
     {
       "id": "q2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "scheduling"
       ],
@@ -70,7 +70,7 @@
     },
     {
       "id": "q3",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "policing"
       ],
@@ -101,7 +101,7 @@
     },
     {
       "id": "q4",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "management"
       ],
