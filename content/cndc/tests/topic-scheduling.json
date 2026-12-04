@@ -201,18 +201,18 @@
         {
           "label": "C",
           "type": "numeric",
-          "text": "When does A2 finish in WFQ? By how much at most can a WFQ packet finish later than in GPS here?",
+          "text": "When does A2 finish in WFQ? What is the theoretical bound $L_{max}/C$ on how much later than in GPS a WFQ packet can finish?",
           "numeric": [
             {
               "label": "A2 finish",
               "value": 3
             },
             {
-              "label": "max lateness",
+              "label": "bound L_max/C",
               "value": 2
             }
           ],
-          "solution": "WFQ sends A1 in [0,1], B1 in [1,2], **A2 in [2,3]**, C1 in [3,5]. A2 finishes at 3, *earlier* than in GPS (3.8): WFQ can serve packets too early (→ WF2Q). The bound: a packet finishes at most $L_{max}/C = $ **2** time units after its GPS time (here C1 ends at 5 in both)."
+          "solution": "WFQ sends A1 in [0,1], B1 in [1,2], **A2 in [2,3]**, C1 in [3,5]. A2 finishes at 3, *earlier* than in GPS (3.8): WFQ can serve packets too early (→ WF2Q). The bound: a packet finishes at most $L_{max}/C = 2/1 = $ **2** time units after its GPS time. In this example the actual lateness is 0: every packet finishes earlier than or together with GPS (C1 ends at 5 in both)."
         }
       ],
       "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
@@ -264,15 +264,18 @@
             {
               "label": "R",
               "value": 1.4871382636655945,
-              "unit": "Mb/s"
+              "unit": "Mb/s",
+              "accept": [
+                1.3666
+              ]
             }
           ],
-          "solution": "$$\\frac{148\\,\\text{kbit}}{R} + 0.48\\text{ ms} \\le 100\\text{ ms} \\;\\Rightarrow\\; R \\ge \\frac{148\\,\\text{kbit}}{99.52\\text{ ms}} \\approx 1.487\\text{ Mb/s}$$\n\n**Bandwidth–delay coupling**: to lower the delay of a flow you must reserve more rate than its average, wasting capacity for low-rate, delay-sensitive flows (one motivation for EDD-like schedulers)."
+          "solution": "$$\\frac{148\\,\\text{kbit}}{R} + 0.48\\text{ ms} \\le 100\\text{ ms} \\;\\Rightarrow\\; R \\ge \\frac{148\\,\\text{kbit}}{99.52\\text{ ms}} \\approx 1.487\\text{ Mb/s}$$\n\n**Bandwidth–delay coupling**: to lower the delay of a flow you must reserve more rate than its average, wasting capacity for low-rate, delay-sensitive flows (one motivation for EDD-like schedulers).\n\n(With the $(n-1)P_{max}$ form of the bound: $136\\,\\text{kbit}/99.52\\text{ ms} \\approx 1.367$ Mb/s, also accepted.)"
         }
       ],
       "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
       "solution_author": "ai",
-      "admin_notes": "C uses the slide form of the bound (n·Pmax); with (n−1)·Pmax the answer would be 136 kbit / 99.52 ms ≈ 1.367 Mb/s, not in accept."
+      "admin_notes": "A and C both accept the Parekh–Gallager (n−1)·Pmax variant (136.48 ms, 1.367 Mb/s) alongside the slide form n·Pmax."
     }
   ]
 }

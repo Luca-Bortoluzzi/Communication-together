@@ -69,7 +69,7 @@
               "unit": "Mbit"
             }
           ],
-          "solution": "Now the peak is $\\rho_1 = 5$ Mb/s, so the bucket empties at $\\rho_1 - \\rho_2 = 3$ Mb/s:\n\n$$t_{burst} = \\frac{b}{\\rho_1-\\rho_2} = \\frac{1}{3} \\approx 0.333 \\text{ s}, \\qquad \\rho_1 t_{burst} = \\frac{5}{3} \\approx 1.67 \\text{ Mbit}$$\n\nThe cascade controls **average rate** ($\\rho_2$), **peak rate** ($\\rho_1$) and **burst duration** — like an IntServ T-spec (r, b, p) or ATM SCR/MBS + PCR."
+          "solution": "Now the peak is $\\rho_1 = 5$ Mb/s, so the bucket empties at $\\rho_1 - \\rho = 3$ Mb/s:\n\n$$t_{burst} = \\frac{b}{\\rho_1-\\rho} = \\frac{1}{3} \\approx 0.333 \\text{ s}, \\qquad \\rho_1 t_{burst} = \\frac{5}{3} \\approx 1.67 \\text{ Mbit}$$\n\nThe cascade controls **average rate** ($\\rho$), **peak rate** ($\\rho_1$) and **burst duration** — like an IntServ T-spec (r, b, p) or ATM SCR/MBS + PCR."
         }
       ],
       "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
@@ -200,7 +200,7 @@
           "label": "C",
           "type": "open",
           "text": "What would a shaper do with the same arrivals, and what is the role of $\\tau$?",
-          "solution": "- A **shaper** delays each non-conformant cell until it becomes conformant ($t = TAT - \\tau$) instead of dropping/tagging it: the cell at 15 leaves at 17 (TAT → 27), and so on; the output stream respects the contract at the cost of delay.\n- $\\tau$ is the tolerance: CDVT for a PCR check (cell clumping due to multiplexing), $IBT + CDVT$ for an SCR check (allowed bursts). $\\tau = 0$ would force exact spacing $T$; larger $\\tau$ admits bursts of $\\approx 1 + \\tau/(T - T_{min})$ cells."
+          "solution": "- A **shaper** delays each non-conformant cell until it becomes conformant ($t = TAT - \\tau$) instead of dropping/tagging it: the cell at 15 leaves at 17 and $TAT \\leftarrow \\max(20, 17) + 10 = 30$, and so on; the output stream respects the contract at the cost of delay.\n- $\\tau$ is the tolerance: CDVT for a PCR check (cell clumping due to multiplexing), $IBT + CDVT$ for an SCR check (allowed bursts). $\\tau = 0$ would force exact spacing $T$; larger $\\tau$ admits bursts of $\\approx 1 + \\tau/(T - T_{min})$ cells."
         }
       ],
       "source": "AI-generated CNDC exercise set, written from the course slides (A. Bianco, 2026/27)",
@@ -257,7 +257,8 @@
               "unit": "cells",
               "accept": [
                 27
-              ]
+              ],
+              "rel_tol": 0.005
             }
           ],
           "solution": "$$MBS = 1 + \\frac{IBT}{1/SCR - 1/PCR} = 1 + \\frac{8}{0.4 - 0.1} = 1 + 26.67 = 27.67$$\n\nso at most **27** whole cells can be sent back-to-back at PCR. A higher SCR shortens the gap $1/SCR - 1/PCR$, so the same tolerance allows a longer burst."

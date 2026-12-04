@@ -25,7 +25,7 @@
           "label": "B",
           "type": "open",
           "text": "Two flows share a link, one with 1500-byte packets and one with 100-byte packets, both always backlogged. What throughput split do you expect with RR, with DRR, and how does the DRR quantum affect the result?",
-          "solution": "- **RR** serves one packet per flow per round: fair in packets, so the bit-rate split is proportional to packet size: $1500/(1500+100) \\approx 94\\%$ vs $6\\%$.\n- **DRR** gives each flow the same quantum of bytes per round: about **50/50** of the link rate in the long term (fair in bits).\n- **Quantum**: with $Q \\ge 1500$ B each visit sends at least one packet, and the split is fair over each round. With a small quantum (e.g. 100 B) the large-packet flow needs 15 rounds of credit before sending: still fair in the long term but with more work per packet and burstier service; a very large quantum makes rounds long → short-term unfairness (one flow sends a long batch while the other waits)."
+          "solution": "- **RR** serves one packet per flow per round: fair in packets, so the bit-rate split is proportional to packet size: $1500/(1500+100) \\approx 94\\%$ vs $6\\%$.\n- **DRR** gives each flow the same quantum of bytes per round: about **50/50** of the link rate in the long term (fair in bits).\n- **Quantum**: with $Q \\ge 1500$ B each visit sends at least one packet, and the split is fair over each round. With a small quantum (e.g. 100 B) the large-packet flow needs 15 rounds of credit before sending: still fair in the long term but with more queue visits (more work per packet); a very large quantum makes rounds long → short-term unfairness (one flow sends a long batch while the other waits)."
         },
         {
           "label": "C",

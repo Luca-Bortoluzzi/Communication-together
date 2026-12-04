@@ -54,7 +54,7 @@
         {
           "label": "C",
           "type": "numeric",
-          "text": "**Strict priority** (h1 high priority), input loads h1 = 1000 kb/s, h2 = 800 kb/s. Expected throughput?",
+          "text": "**Strict priority** (h1 high priority), input loads h1 = 1200 kb/s, h2 = 800 kb/s. Expected throughput?",
           "numeric": [
             {
               "label": "h1",
@@ -68,7 +68,7 @@
               "abs_tol": 10
             }
           ],
-          "solution": "The high-priority queue is always served first: h1 alone saturates the 1000 kb/s bottleneck, so h1 gets **1000 kb/s** and h2 gets (almost) **0**: **starvation** of the low-priority flow. In the measurement h2 may still get a few kb/s because of packetization and short idle periods of h1's source."
+          "solution": "The high-priority queue is always served first: h1 alone (1200 kb/s offered) saturates the 1000 kb/s bottleneck, so h1 gets **1000 kb/s** and h2 gets (almost) **0**: **starvation** of the low-priority flow. In the measurement h2 may still get a few kb/s because of packetization and short idle periods of h1's source."
         },
         {
           "label": "D",
@@ -125,7 +125,7 @@
           "label": "A",
           "type": "open",
           "text": "Define a max-min fair allocation and state its key property. Why is maximizing network utilization not enough?",
-          "solution": "- **Definition**: an allocation is max-min fair if it **maximizes the rate of the flows receiving the minimum allocation** (then, recursively, of the next smallest, …).\n- **Property**: to increase the rate of any flow you must decrease the rate of another flow that already has a **smaller or equal** rate. No flow can gain at the expense of a richer one.\n- Congestion control has two often conflicting goals: **maximum utilization** and **fairness**. Slides example: links A = 10, B = 45, C = 10 Mb/s, flows 1 and 2 on A and C, flow 3 on B. Max utilization: flow 1 = 10, flow 2 = 0, flow 3 = 45 (55 Mb/s carried, flow 2 starves). Max-min: 5, 5, 40 Mb/s.\n- It cannot be computed locally: a **global network view** is needed."
+          "solution": "- **Definition**: an allocation is max-min fair if it **maximizes the rate of the flows receiving the minimum allocation** (then, recursively, of the next smallest, …).\n- **Property**: to increase the rate of any flow you must decrease the rate of another flow that already has a **smaller or equal** rate. No flow can gain at the expense of a richer one.\n- Congestion control has two often conflicting goals: **maximum utilization** and **fairness**. Slides example: links A = 10, B = 45, C = 10 Mb/s; flows 1 and 2 share A, flow 1 continues on C, flow 2 continues on B where it shares the link with flow 3. Max utilization: flow 1 = 10, flow 2 = 0, flow 3 = 45 (55 Mb/s carried, flow 2 starves). Max-min: 5, 5, 40 Mb/s.\n- It cannot be computed locally: a **global network view** is needed."
         },
         {
           "label": "B",

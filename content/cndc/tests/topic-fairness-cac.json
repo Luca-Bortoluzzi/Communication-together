@@ -153,7 +153,9 @@
           "numeric": [
             {
               "label": "calls",
-              "value": 25
+              "value": 25,
+              "rel_tol": 0,
+              "abs_tol": 0.5
             },
             {
               "label": "utilization",
@@ -172,7 +174,9 @@
           "numeric": [
             {
               "label": "calls",
-              "value": 100
+              "value": 100,
+              "rel_tol": 0,
+              "abs_tol": 0.5
             },
             {
               "label": "worst case",
