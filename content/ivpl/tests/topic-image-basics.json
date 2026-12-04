@@ -10,7 +10,7 @@
   "exercises": [
     {
       "id": "q1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "image-basics"
       ],
@@ -27,7 +27,7 @@
           "label": "B",
           "type": "open",
           "text": "Why do image and video coders convert RGB to YCbCr? Compare 4:4:4, 4:2:2 and 4:2:0 (samples per block of 4 pixels and bytes per pixel).",
-          "solution": "- $Y$ carries the brightness (the black-and-white image), $C_b, C_r$ the colour. The eye is far more sensitive to luminance detail than to colour detail, so the chrominances can be stored at **lower resolution** with no visible loss; in RGB every channel contains brightness and none can be reduced.\n- Per 4 pixels (1 byte per sample):\n  - **4:4:4**: 4 Y + 4 Cb + 4 Cr = 12 samples → 3 bytes/pixel.\n  - **4:2:2**: chroma halved horizontally: 4 + 2 + 2 = 8 → 2 bytes/pixel.\n  - **4:2:0**: chroma halved horizontally and vertically: 4 + 1 + 1 = 6 → 1.5 bytes/pixel (half of 4:4:4). A 1920×1080 frame then takes about 3.1 MB.\n- JPEG and all video coders use it before the transform stage."
+          "solution": "- $Y$ carries the brightness (the black-and-white image), $C_b, C_r$ the colour. The eye is far more sensitive to luminance detail than to colour detail, so the chrominances can be stored at **lower resolution** with no visible loss; in RGB every channel contains brightness and none can be reduced.\n- Per 4 pixels (1 byte per sample):\n  - **4:4:4**: 4 Y + 4 Cb + 4 Cr = 12 samples → 3 bytes/pixel.\n  - **4:2:2**: chroma halved horizontally: 4 + 2 + 2 = 8 → 2 bytes/pixel.\n  - **4:2:0**: chroma halved horizontally and vertically: 4 + 1 + 1 = 6 → 1.5 bytes/pixel (half of 4:4:4). A 1920×1080 frame then takes about 3.1 MB.\n- JPEG and video coders normally use it (typically 4:2:0) before the transform stage."
         },
         {
           "label": "C",
@@ -41,7 +41,7 @@
     },
     {
       "id": "q2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "image-basics"
       ],

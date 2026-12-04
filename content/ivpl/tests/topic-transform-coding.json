@@ -10,7 +10,7 @@
   "exercises": [
     {
       "id": "q1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "transform-coding"
       ],
@@ -20,14 +20,14 @@
         {
           "label": "A",
           "type": "open",
-          "text": "An 8×8 block has these non-zero DCT coefficients: $F(0,0) = 305$, $F(0,1) = -30$, $F(1,0) = 25$, $F(0,2) = 9$, $F(1,1) = -7$, $F(2,0) = 6$. The standard QF 50 matrix has $Q(0,0) = 16$, $Q(0,1) = 11$, $Q(1,0) = 12$, $Q(0,2) = 10$, $Q(1,1) = 12$, $Q(2,0) = 14$. Compute the quantized coefficients and the values rebuilt by the decoder.",
+          "text": "An 8×8 block has these non-zero DCT coefficients: $F(0,0) = 305$, $F(0,1) = -30$, $F(1,0) = 25$, $F(0,2) = 9$, $F(1,1) = -7$, $F(2,0) = 6$. The standard QF 50 matrix has $Q(0,0) = 16$, $Q(0,1) = 11$, $Q(1,0) = 12$, $Q(0,2) = 10$, $Q(1,1) = 12$, $Q(2,0) = 14$. Compute the quantized coefficients and the dequantized coefficients rebuilt by the decoder.",
           "solution": "$F_q = \\mathrm{round}(F/Q)$, $F_r = F_q\\cdot Q$:\n\n| $(u,v)$ | $F$ | $F/Q$ | $F_q$ | $F_r$ | error |\n|---|---|---|---|---|---|\n| (0,0) | 305 | 19.06 | 19 | 304 | 1 |\n| (0,1) | −30 | −2.73 | −3 | −33 | 3 |\n| (1,0) | 25 | 2.08 | 2 | 24 | 1 |\n| (0,2) | 9 | 0.90 | 1 | 10 | −1 |\n| (1,1) | −7 | −0.58 | −1 | −12 | 5 |\n| (2,0) | 6 | 0.43 | 0 | 0 | 6 |\n\nEvery error is at most $Q/2$; $F(2,0)$ is lost entirely. All other 58 coefficients are 0."
         },
         {
           "label": "B",
           "type": "open",
           "text": "Write the zig-zag sequence and the symbols JPEG sends for this block, if the DC of the previous block was 23.",
-          "solution": "- Zig-zag order (0,0), (0,1), (1,0), (2,0), (1,1), (0,2), (0,3)…: $19,\\ -3,\\ 2,\\ 0,\\ -1,\\ 1,\\ 0,\\ 0,\\ \\dots$\n- **DC**: differential coding, $19 - 23 = -4$.\n- **AC** as (RUNLENGTH, SIZE)(AMPLITUDE), SIZE = bits for the amplitude ($|1| \\to 1$, $|2|,|3| \\to 2$):\n  - $-3$: (0, 2)(−3)\n  - $2$: (0, 2)(2)\n  - $-1$ after one zero: (1, 1)(−1)\n  - $1$: (0, 1)(1)\n  - then **EOB**: all remaining zeros in a single symbol.\n- The symbols are then Huffman coded: a few dozen bits instead of $64\\times8 = 512$."
+          "solution": "- Zig-zag order (0,0), (0,1), (1,0), (2,0), (1,1), (0,2), (0,3)…: $19,\\ -3,\\ 2,\\ 0,\\ -1,\\ 1,\\ 0,\\ 0,\\ \\dots$\n- **DC**: differential coding, $19 - 23 = -4$, sent as (SIZE 3)(−4).\n- **AC** as (RUNLENGTH, SIZE)(AMPLITUDE), SIZE = bits for the amplitude ($|1| \\to 1$, $|2|,|3| \\to 2$):\n  - $-3$: (0, 2)(−3)\n  - $2$: (0, 2)(2)\n  - $-1$ after one zero: (1, 1)(−1)\n  - $1$: (0, 1)(1)\n  - then **EOB**: all remaining zeros in a single symbol.\n- The symbols are then Huffman coded: a few dozen bits instead of $64\\times8 = 512$."
         },
         {
           "label": "C",
@@ -41,7 +41,7 @@
     },
     {
       "id": "q2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "transform-coding"
       ],
@@ -58,7 +58,7 @@
           "label": "B",
           "type": "open",
           "text": "Why does transform coding quantize DCT coefficients instead of pixels? Mention decorrelation and approximation.",
-          "solution": "- Pixels are strongly **correlated** and all equally important: quantizing them directly gives the same error everywhere and saves little.\n- After an orthonormal transform: (1) **decorrelation**: coefficients are nearly independent, each carries new information; (2) **approximation**: few coefficients hold most of the energy. So the small (mostly high-frequency) coefficients can be quantized coarsely, many become 0, and the error stays small. Since the transform is orthonormal, the squared error in the coefficients equals the squared error in the pixels.\n- The quantized coefficients have low entropy and long zero runs → efficient entropy coding."
+          "solution": "- Pixels are strongly **correlated** and all equally important: quantizing them directly gives the same error everywhere and saves little.\n- After an orthonormal transform: (1) **decorrelation**: coefficients are nearly uncorrelated, each carries new information; (2) **approximation**: few coefficients hold most of the energy. So the small (mostly high-frequency) coefficients can be quantized coarsely, many become 0, and the error stays small. Since the transform is orthonormal, the squared error in the coefficients equals the squared error in the pixels.\n- The quantized coefficients have low entropy and long zero runs → efficient entropy coding."
         },
         {
           "label": "C",

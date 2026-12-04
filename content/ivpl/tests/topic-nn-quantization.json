@@ -10,7 +10,7 @@
   "exercises": [
     {
       "id": "q1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "nn-quantization",
         "compression"
@@ -42,7 +42,7 @@
     },
     {
       "id": "q2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "nn-quantization"
       ],
@@ -65,7 +65,7 @@
           "label": "C",
           "type": "open",
           "text": "Two ways to use a quantized network at inference: only quantized weights, or integer arithmetic. When is each one needed?",
-          "solution": "- **Weights only**: store $w_q$ (saves storage and download size), dequantize to float and compute in floating point. Needs an FPU; no speed-up in the arithmetic.\n- **Integer arithmetic**: weights and activations are quantized and the products are computed with integers. Needed on chips without an FPU and much faster/more energy-efficient (e.g. 624 int8 TOPS vs 156 TF32 on an A100, as in the course figures), but activations must be quantized too, which adds error."
+          "solution": "- **Weights only**: store $w_q$ (saves storage and download size), dequantize to float and compute in floating point. Needs an FPU; no speed-up in the arithmetic.\n- **Integer arithmetic**: weights and activations are quantized and the products are computed with integers. Needed on chips without an FPU and much faster/more energy-efficient (e.g. on an A100, 624 TOPS in int8 vs 156 TFLOPS in floating point (TF32; the course table labels it float32)), but activations must be quantized too, which adds error."
         }
       ],
       "source": "AI-generated IVPL topic simulation, written from the course summaries",

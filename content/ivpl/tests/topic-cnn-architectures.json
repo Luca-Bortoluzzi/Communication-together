@@ -10,7 +10,7 @@
   "exercises": [
     {
       "id": "q1",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "cnn-architectures"
       ],
@@ -27,7 +27,7 @@
           "label": "B",
           "type": "open",
           "text": "How many weights would the last layer need with flattening instead of global average pooling? What else does GAP give?",
-          "solution": "- Flatten: $16\\cdot16\\cdot64 = 16\\,384$ values → FC with $16\\,384\\cdot10 + 10 = 163\\,850$ parameters, almost 7 times the whole rest of the network.\n- GAP averages each feature map, so the classifier sees one number per channel: far fewer parameters (less overfitting), and the network accepts **any input size**, because the FC no longer depends on $H\\times W$."
+          "solution": "- Flatten: $16\\cdot16\\cdot64 = 16\\,384$ values → FC with $16\\,384\\cdot10 = 163\\,840$ weights ($163\\,850$ parameters with the 10 biases), almost 7 times the whole rest of the network.\n- GAP averages each feature map, so the classifier sees one number per channel: far fewer parameters (less overfitting), and the network accepts **any input size**, because the FC no longer depends on $H\\times W$."
         },
         {
           "label": "C",
@@ -41,7 +41,7 @@
     },
     {
       "id": "q2",
-      "status": "draft",
+      "status": "published",
       "topics": [
         "cnn-architectures"
       ],
@@ -64,7 +64,7 @@
           "label": "C",
           "type": "open",
           "text": "Describe a Transformer encoder block and how a Vision Transformer turns an image into tokens. Compare with a ResNet block.",
-          "solution": "- **Block**: multi-head attention → add the input (skip) → LayerNorm → feed-forward network applied to each token (FCs with a non-linearity) → skip → LayerNorm; repeated many times.\n- **ViT**: split the image into patches, each flattened into a token: $224\\times224$ with $16\\times16$ patches → 196 tokens of $16\\cdot16\\cdot3 = 768$ values (plus positional information).\n- Both use **skip connections** ($y = x + \\mathcal F(x)$) so the gradient flows through many blocks. A ResNet block mixes only neighbouring pixels (local convolutions); attention lets every token interact with every other one from the first layer."
+          "solution": "- **Block**: multi-head attention → add the input (skip) → LayerNorm → feed-forward network applied to each token (FCs with a non-linearity) → skip → LayerNorm; repeated many times.\n- **ViT**: split the image into patches, each flattened into a token: $224\\times224$ with $16\\times16$ patches → 196 tokens of $16\\cdot16\\cdot3 = 768$ values (plus positional information).\n- Both use **skip connections** ($y = x + \\mathcal F(x)$) so the gradient flows through many blocks. A ResNet block mixes only neighbouring pixels (local convolutions); attention lets every token interact with every other one from the first layer.\n- A **ResNet block** is conv → BN → ReLU → conv → BN, added to the input, then ReLU; a Transformer block uses attention + FFN with LayerNorm instead of convolutions with BatchNorm."
         }
       ],
       "source": "AI-generated IVPL topic simulation, written from the course summaries",
